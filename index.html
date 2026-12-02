@@ -310,6 +310,7 @@ iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:18px}
 #settingsBtn:active{transform:rotate(60deg) scale(.92)}
 #dlBar.busy i{width:100%;animation:pulse 1.2s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+#pwInput{flex:1;min-width:140px;padding:12px;border:2px solid #BBDEFB;border-radius:10px;font-size:15px}
 </style>
 </head>
 <body>
@@ -336,7 +337,13 @@ Tiếng Anh 4
 
 <div id="modeBar"><span id="modeNote"></span><button id="modeBtn"></button></div>
 
-<div class="card dl" id="dlCard">
+<div id="unlockBox" style="display:none;margin-top:20px">
+  <button id="unlockBtn" class="libbtn">🔒 Tải video về máy</button>
+  <div id="pwRow" class="dlrow" style="display:none"><input type="password" id="pwInput" placeholder="Nhập mật khẩu" autocomplete="off"><button id="pwOk">Mở</button></div>
+  <div id="pwMsg" style="color:#D32F2F;font-size:14px;margin-top:6px"></div>
+</div>
+
+<div class="card dl" id="dlCard" style="display:none">
   <h3>⬇️ Tải video về máy</h3>
   <div id="dlLink" style="font-size:13px;color:#607D8B;word-break:break-all"></div>
   <div class="dlrow">
@@ -554,6 +561,7 @@ const fileUrl = name => API_BASE + '/files/' + encodeURIComponent(name);
 
 let shown='', forceOnline=false, hasLocal=false;
 let library=[], libDir='', serverOn=false;
+let unlocked=false, pw='';
 
 // ---------- Hỏi máy chủ: có những video nào đã tải ----------
 async function loadLibrary(){
@@ -594,7 +602,9 @@ function applyMode(){
       videoFrame.src = link ? cleanVideoUrl(link) : "";
     }
   }
-  $('dlCard').style.display = (useLocal || !serverOn) ? "none" : "";
+  const canDl = !useLocal && serverOn;
+  $('dlCard').style.display = (canDl && unlocked) ? "" : "none";
+  $('unlockBox').style.display = (canDl && !unlocked) ? "" : "none";
   note.textContent = useLocal ? "💾 Đang phát video đã tải trên máy" :
     (serverOn ? "" : "ℹ️ Chưa kết nối máy chủ tải (chạy start.bat để tải video về máy).");
   mb.style.display = hasLocal ? "inline-block" : "none";
@@ -626,7 +636,25 @@ function showLink(){
   $('dlLink').textContent = u ? "Link bắt được: " + u : "Unit này chưa có video để tải.";
   $('dlMp4').disabled = $('dlMp3').disabled = !u;
 }
-unitSelect.addEventListener('change', () => { forceOnline=false; shown=''; openVideo(); showLink(); });
+unitSelect.addEventListener('change', () => { forceOnline=false; shown=''; lockDownload(); openVideo(); showLink(); });
+
+// ---------- Mật khẩu mở phần tải ----------
+function lockDownload(){
+  unlocked=false; pw='';
+  $('pwRow').style.display='none'; $('pwInput').value=''; $('pwMsg').textContent='';
+}
+$('unlockBtn').onclick = () => { $('pwRow').style.display='flex'; $('pwInput').focus(); };
+async function tryUnlock(){
+  const v=$('pwInput').value; if(!v) return;
+  $('pwMsg').textContent='';
+  try{
+    const r=await fetch(API_BASE+'/auth?pw='+encodeURIComponent(v),{cache:'no-store'});
+    if(!r.ok){ $('pwMsg').textContent='Sai mật khẩu.'; $('pwInput').select(); return; }
+    unlocked=true; pw=v; $('pwInput').value=''; $('pwRow').style.display='none'; applyMode();
+  }catch(e){ $('pwMsg').textContent='Không kết nối được máy chủ (chạy start.bat).'; }
+}
+$('pwOk').onclick = tryUnlock;
+$('pwInput').addEventListener('keydown', e => { if(e.key==='Enter') tryUnlock(); });
 
 // ---------- Tải (máy chủ tự lưu vào thư mục video) ----------
 function setStatus(m, err){ $('dlStatus').textContent=m; $('dlStatus').className = err?'error':''; }
@@ -638,9 +666,10 @@ async function download(fmt){
     setStatus("Đang tải " + fmt.toUpperCase() + " về máy, vui lòng đợi (có thể vài phút)…");
     const q = fmt==='mp4' ? $('dlQ').value : $('dlA').value;
     let res;
-    try{ res = await fetch(API_BASE + `/download?url=${encodeURIComponent(url)}&format=${fmt}&q=${q}&prefix=${encodeURIComponent(unitPrefix())}`); }
+    try{ res = await fetch(API_BASE + `/download?url=${encodeURIComponent(url)}&format=${fmt}&q=${q}&prefix=${encodeURIComponent(unitPrefix())}&pw=${encodeURIComponent(pw)}`); }
     catch(e){ throw new Error("Chưa bật máy chủ tải trên máy này. Hãy chạy start.bat (giữ cửa sổ đen mở) rồi bấm tải lại. Nếu trình duyệt hỏi quyền truy cập thiết bị/mạng nội bộ, chọn Cho phép."); }
     const j = await res.json().catch(()=>({}));
+    if(res.status===403){ lockDownload(); applyMode(); }
     if(!res.ok) throw new Error(j.error || "Tải thất bại");
     setStatus("✅ Đã lưu: " + j.name);
     await loadLibrary(); renderList(); forceOnline=false; shown=''; applyMode();
