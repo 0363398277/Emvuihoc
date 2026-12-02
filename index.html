@@ -308,6 +308,8 @@ iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:18px}
 #settingsBtn{position:fixed;top:12px;right:12px;z-index:90;width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:#455A64;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:.3s}
 #settingsBtn:hover{transform:rotate(60deg);box-shadow:0 6px 18px rgba(0,0,0,.35)}
 #settingsBtn:active{transform:rotate(60deg) scale(.92)}
+#dlBar.busy i{width:100%;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
 </style>
 </head>
 <body>
@@ -355,7 +357,6 @@ Tiếng Anh 4
   <h3>⚙️ Cài đặt · 🎞️ Video đã tải</h3>
   <div id="folderInfo"></div>
   <div class="dlrow" style="margin-top:0">
-    <button id="pickDir" class="gray">📁 Chọn thư mục lưu</button>
     <button id="reloadLib" class="gray">🔄 Làm mới</button>
   </div>
   <div id="libList"></div>
@@ -546,50 +547,56 @@ loadLessons();
 
 <script>
 (function(){
-// Nếu trang không chạy cùng máy chủ tải (yt-dlp) thì điền địa chỉ vào đây, ví dụ "http://localhost:8000"
 // Mở từ localhost -> gọi cùng máy chủ. Mở từ GitHub (hoặc file) -> gọi máy chủ trên PC của bạn.
 const API_BASE = ["localhost","127.0.0.1"].includes(location.hostname) ? "" : "http://localhost:8000";
 const $ = id => document.getElementById(id);
+const fileUrl = name => API_BASE + '/files/' + encodeURIComponent(name);
 
-// ---------- Video: tự mở khi chọn Unit ----------
-let shown='', forceOnline=false, hasLocal=false, localUrl=null;
+let shown='', forceOnline=false, hasLocal=false;
+let library=[], libDir='', serverOn=false;
+
+// ---------- Hỏi máy chủ: có những video nào đã tải ----------
+async function loadLibrary(){
+  try{
+    const ctl=new AbortController(), t=setTimeout(()=>ctl.abort(),3000);
+    const r=await fetch(API_BASE+'/library',{cache:'no-store',signal:ctl.signal}); clearTimeout(t);
+    if(!r.ok) throw 0;
+    const j=await r.json(); library=j.files||[]; libDir=j.dir||''; serverOn=true;
+  }catch(e){ library=[]; libDir=''; serverOn=false; }
+  return serverOn;
+}
 
 function unitPrefix(){
   return (data[unitSelect.value].title.replace(/^[^\w]+/,'') + ' - ').replace(/[\\/:*?"<>|]/g,'-');
 }
-async function findLocal(){
-  const dir = await getDir(false); if(!dir) return null;
-  const pre = unitPrefix();
-  for await (const [n,h] of dir.entries())
-    if(h.kind==='file' && n.startsWith(pre) && /\.(mp4|webm)$/i.test(n)) return h;
-  return null;
+function findLocal(){
+  const pre=unitPrefix();
+  return library.find(f => f.name.startsWith(pre) && /\.(mp4|webm)$/i.test(f.name)) || null;
 }
-// Kiểm tra video của Unit đang chọn: có bản đã tải -> phát bản trên máy, chưa có -> phát link + hiện phần tải
-async function applyMode(){
+
+// Có bản đã tải -> phát bản trên máy, chưa có -> phát YouTube + hiện phần tải
+function applyMode(){
   if(videoBox.style.display==="none") return;
   const unitKey=unitSelect.value, link=data[unitKey].video;
-  const h = await findLocal().catch(()=>null);
-  if(unitKey!==unitSelect.value) return;               // đã đổi Unit trong lúc kiểm tra
-  hasLocal=!!h;
+  const f=findLocal();
+  hasLocal=!!f;
   const useLocal = hasLocal && !forceOnline;
-  const key = useLocal ? 'local:'+unitKey+':'+h.name : 'yt:'+unitKey;
+  const key = useLocal ? 'local:'+unitKey+':'+f.name : 'yt:'+unitKey;
   const lv=$('localVideo'), note=$('modeNote'), mb=$('modeBtn');
   if(key!==shown){
     shown=key;
-    if(localUrl){ URL.revokeObjectURL(localUrl); localUrl=null; }
     if(useLocal){
       videoFrame.src=""; videoFrame.style.display="none";
-      localUrl=URL.createObjectURL(await h.getFile());
-      lv.src=localUrl; lv.style.display="block";
+      lv.src=fileUrl(f.name); lv.style.display="block";
     }else{
-      lv.pause(); lv.removeAttribute('src'); lv.style.display="none";
+      lv.pause(); lv.removeAttribute('src'); lv.load(); lv.style.display="none";
       videoFrame.style.display="";
       videoFrame.src = link ? cleanVideoUrl(link) : "";
     }
   }
-  $('dlCard').style.display = useLocal ? "none" : "";
+  $('dlCard').style.display = (useLocal || !serverOn) ? "none" : "";
   note.textContent = useLocal ? "💾 Đang phát video đã tải trên máy" :
-    (needPerm ? "🔒 Mở ⚙️ Cài đặt để cấp quyền thư mục và kiểm tra video đã tải." : "");
+    (serverOn ? "" : "ℹ️ Chưa kết nối máy chủ tải (chạy start.bat để tải video về máy).");
   mb.style.display = hasLocal ? "inline-block" : "none";
   mb.textContent = useLocal ? "🌐 Xem bằng link YouTube" : "💾 Xem bản đã tải";
 }
@@ -621,109 +628,59 @@ function showLink(){
 }
 unitSelect.addEventListener('change', () => { forceOnline=false; shown=''; openVideo(); showLink(); });
 
-// ---------- Lưu trữ: thư mục do người dùng chọn (hoặc bộ nhớ riêng của trình duyệt) ----------
-function idb(){ return new Promise((res,rej)=>{ const r=indexedDB.open('eng4',1);
-  r.onupgradeneeded=()=>r.result.createObjectStore('h'); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
-async function idbGet(k){ const db=await idb(); return new Promise(res=>{ const q=db.transaction('h').objectStore('h').get(k); q.onsuccess=()=>res(q.result); q.onerror=()=>res(null); }); }
-async function idbSet(k,v){ const db=await idb(); return new Promise(res=>{ const t=db.transaction('h','readwrite'); t.objectStore('h').put(v,k); t.oncomplete=()=>res(); t.onerror=()=>res(); }); }
-
-let dirHandle=null, usingOpfs=false, needPerm=false;
-async function getDir(ask){
-  if(!dirHandle){ try{ dirHandle = await idbGet('dir'); }catch(e){} }
-  if(dirHandle){
-    let p='granted';
-    if(dirHandle.queryPermission){
-      p = await dirHandle.queryPermission({mode:'readwrite'});
-      if(p!=='granted' && ask) p = await dirHandle.requestPermission({mode:'readwrite'});
-    }
-    needPerm = p!=='granted'; return needPerm ? null : dirHandle;
-  }
-  if(navigator.storage && navigator.storage.getDirectory){
-    dirHandle = await navigator.storage.getDirectory(); usingOpfs=true; return dirHandle;
-  }
-  return null;
-}
-$('pickDir').onclick = async () => {
-  if(!window.showDirectoryPicker){ alert("Trình duyệt này không cho chọn thư mục. Hãy dùng Chrome hoặc Edge trên máy tính."); return; }
-  try{
-    dirHandle = await showDirectoryPicker({id:'eng4', mode:'readwrite'});
-    usingOpfs=false; await idbSet('dir', dirHandle); await refreshList(); shown=''; applyMode();
-  }catch(e){}
-};
-$('reloadLib').onclick = async () => { await refreshList(true); applyMode(); };
-if(!window.showDirectoryPicker) $('pickDir').style.display='none';
-
-// ---------- Tải ----------
+// ---------- Tải (máy chủ tự lưu vào thư mục video) ----------
 function setStatus(m, err){ $('dlStatus').textContent=m; $('dlStatus').className = err?'error':''; }
 async function download(fmt){
   const url = watchUrl(); if(!url) return;
   const btns=[$('dlMp4'),$('dlMp3')]; btns.forEach(b=>b.disabled=true);
-  const bar=$('dlBar'), fill=bar.firstElementChild; bar.style.display='block'; fill.style.width='0';
+  const bar=$('dlBar'); bar.style.display='block'; bar.classList.add('busy');
   try{
-    const dir = await getDir(true);
-    if(!dir) throw new Error("Chưa có thư mục lưu. Hãy mở ⚙️ Cài đặt và bấm “Chọn thư mục lưu”.");
-    setStatus("Đang xử lý " + fmt.toUpperCase() + ", vui lòng đợi…");
+    setStatus("Đang tải " + fmt.toUpperCase() + " về máy, vui lòng đợi (có thể vài phút)…");
     const q = fmt==='mp4' ? $('dlQ').value : $('dlA').value;
     let res;
-    try{ res = await fetch(API_BASE + `/download?url=${encodeURIComponent(url)}&format=${fmt}&q=${q}`); }
+    try{ res = await fetch(API_BASE + `/download?url=${encodeURIComponent(url)}&format=${fmt}&q=${q}&prefix=${encodeURIComponent(unitPrefix())}`); }
     catch(e){ throw new Error("Chưa bật máy chủ tải trên máy này. Hãy chạy start.bat (giữ cửa sổ đen mở) rồi bấm tải lại. Nếu trình duyệt hỏi quyền truy cập thiết bị/mạng nội bộ, chọn Cho phép."); }
-    if(!res.ok){ const er = await res.json().catch(()=>({})); throw new Error(er.error || "Tải thất bại"); }
-
-    const cd = res.headers.get('Content-Disposition') || '';
-    const m = cd.match(/filename\*=UTF-8''(.+)/);
-    let name = m ? decodeURIComponent(m[1]) : 'video.' + fmt;
-    const unitName = data[unitSelect.value].title.replace(/^[^\w]+/,'');
-    name = (unitName + ' - ' + name).replace(/[\\/:*?"<>|]/g,'-');
-
-    const fh = await dir.getFileHandle(name,{create:true});
-    const w = await fh.createWritable();
-    const total = +res.headers.get('Content-Length') || 0;
-    const reader = res.body.getReader(); let got=0;
-    while(true){
-      const {done,value} = await reader.read(); if(done) break;
-      await w.write(value); got += value.length;
-      if(total) fill.style.width = (got/total*100)+'%';
-      setStatus("Đang tải… " + (got/1048576).toFixed(1) + " MB");
-    }
-    await w.close(); fill.style.width='100%';
-    setStatus("✅ Đã lưu: " + name);
-    await refreshList(); forceOnline=false; shown=''; await applyMode();
+    const j = await res.json().catch(()=>({}));
+    if(!res.ok) throw new Error(j.error || "Tải thất bại");
+    setStatus("✅ Đã lưu: " + j.name);
+    await loadLibrary(); renderList(); forceOnline=false; shown=''; applyMode();
     $('modeNote').textContent = "✅ Đã tải xong – đang phát bản trên máy.";
   }catch(e){ setStatus(e.message,true); }
-  finally{ btns.forEach(b=>b.disabled=false); showLink(); setTimeout(()=>bar.style.display='none',1500); }
+  finally{ btns.forEach(b=>b.disabled=false); showLink(); bar.classList.remove('busy'); bar.style.display='none'; }
 }
 $('dlMp4').onclick = () => download('mp4');
 $('dlMp3').onclick = () => download('mp3');
 
-// ---------- Thư viện video đã tải ----------
-let curUrl=null;
-async function refreshList(ask){
+// ---------- Danh sách video đã tải ----------
+function renderList(){
   const list=$('libList'); list.innerHTML='';
-  const dir = await getDir(!!ask);
-  if(!dir){ $('folderInfo').textContent = "Chưa có quyền truy cập thư mục. Bấm “Làm mới” hoặc “Chọn thư mục lưu”."; return; }
-  $('folderInfo').textContent = "📁 Đang lưu tại: " + (usingOpfs ? "bộ nhớ riêng của trình duyệt (bấm “Chọn thư mục lưu” để dùng thư mục thật)" : dir.name);
-  const files=[];
-  for await (const [name,h] of dir.entries()) if(h.kind==='file' && /\.(mp4|mp3|webm|m4a)$/i.test(name)) files.push([name,h]);
-  files.sort((a,b)=>a[0].localeCompare(b[0],'vi',{numeric:true}));
-  if(!files.length){ list.innerHTML='<div style="color:#78909C;margin-top:8px">Chưa có video nào được tải.</div>'; return; }
-  files.forEach(([name,h])=>{
+  if(!serverOn){ $('folderInfo').textContent = "Chưa kết nối máy chủ. Hãy chạy start.bat rồi bấm “Làm mới”."; return; }
+  $('folderInfo').textContent = "📁 Đang lưu tại: " + libDir;
+  if(!library.length){ list.innerHTML='<div style="color:#78909C;margin-top:8px">Chưa có video nào được tải.</div>'; return; }
+  library.forEach(({name})=>{
     const row=document.createElement('div'); row.className='item';
     row.innerHTML='<span class="name"></span><button>▶ Xem</button><button class="del">🗑</button>';
-    row.querySelector('.name').textContent=(/\.mp3$/i.test(name)?'🎵 ':'🎬 ')+name;
-    row.children[1].onclick=async()=>{
-      const f=await h.getFile(); if(curUrl) URL.revokeObjectURL(curUrl); curUrl=URL.createObjectURL(f);
+    row.querySelector('.name').textContent=(/\.(mp3|m4a)$/i.test(name)?'🎵 ':'🎬 ')+name;
+    row.children[1].onclick=()=>{
       const isAudio=/\.(mp3|m4a)$/i.test(name);
-      const el=document.createElement(isAudio?'audio':'video'); el.controls=true; el.autoplay=true; el.src=curUrl;
+      const el=document.createElement(isAudio?'audio':'video'); el.controls=true; el.autoplay=true; el.src=fileUrl(name);
       const box=$('localPlayer'); box.innerHTML=''; box.appendChild(el); el.scrollIntoView({behavior:'smooth',block:'center'});
     };
-    row.children[2].onclick=async()=>{ if(confirm('Xóa "'+name+'"?')){ await dir.removeEntry(name); await refreshList(); shown=''; applyMode(); } };
+    row.children[2].onclick=async()=>{
+      if(!confirm('Xóa "'+name+'"?')) return;
+      const lv=$('localVideo'); lv.pause(); lv.removeAttribute('src'); lv.load(); $('localPlayer').innerHTML=''; shown='';
+      try{ const r=await fetch(fileUrl(name),{method:'DELETE'}); if(!r.ok) throw 0; }
+      catch(e){ alert('Không xóa được file (có thể đang được mở).'); }
+      await loadLibrary(); renderList(); applyMode();
+    };
     list.appendChild(row);
   });
 }
+$('reloadLib').onclick = async () => { await loadLibrary(); renderList(); applyMode(); };
 
 // ---------- Cài đặt (cửa sổ) ----------
 const modal=$('settingsModal');
-$('settingsBtn').onclick = async () => { modal.classList.add('open'); await refreshList(true); applyMode(); };
+$('settingsBtn').onclick = async () => { modal.classList.add('open'); await loadLibrary(); renderList(); applyMode(); };
 function closeSettings(){
   modal.classList.remove('open');
   const m=$('localPlayer').querySelector('video,audio'); if(m) m.pause();
@@ -732,8 +689,12 @@ $('closeSettings').onclick = closeSettings;
 modal.addEventListener('click', e => { if(e.target===modal) closeSettings(); });
 document.addEventListener('keydown', e => { if(e.key==='Escape') closeSettings(); });
 
-// Khởi động
-openVideo(); showLink(); refreshList();
+// ---------- Khởi động: tự hỏi máy chủ, có video đã tải thì phát luôn ----------
+(async () => {
+  await loadLibrary();
+  openVideo(); showLink(); renderList();
+  if(!serverOn) setTimeout(async () => { if(await loadLibrary()){ showLink(); renderList(); applyMode(); } }, 2500);
+})();
 })();
 </script>
 </body>
