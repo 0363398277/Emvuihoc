@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiếng Anh 4 Global Success</title>
+<style>
+
+*{box-sizing:border-box}body{font-family:Segoe UI,sans-serif;background:#eef5fb;max-width:80%;margin:auto;padding:20px}
+h1{
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+    color:#1565C0;
+
+    font-size:42px;
+
+    font-weight:800;
+
+}
+
+h1 span{
+
+    font-size:46px;
+
+    margin-right:8px;
+
+}
+
+h1 small{
+
+    display:block;
+
+    margin-top:6px;
+
+    font-size:22px;
+
+    color:#64B5F6;
+
+    font-weight:600;
+
+}
+.top{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.top button{
+
+    padding:14px 24px;
+
+    border:none;
+
+    border-radius:40px;
+
+    background:linear-gradient(135deg,#ff9800,#f57c00);
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+    box-shadow:0 6px 18px rgba(255,152,0,.35);
+
+}
+.top button:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 10px 25px rgba(255,152,0,.45);
+
+}
+.top button:active{
+
+    transform:scale(.95);
+
+}
+.card{background:#fff;padding:18px;border-radius:14px;box-shadow:0 4px 15px rgba(0,0,0,.12)}
+label{display:block;margin:12px 0 6px;font-weight:bold}
+select{
+
+    width:100%;
+
+    padding:14px;
+
+    font-size:16px;
+
+    border:2px solid #BBDEFB;
+
+    border-radius:12px;
+
+    background:white;
+
+    transition:.25s;
+
+}
+select:focus{
+
+    border-color:#2196F3;
+
+    outline:none;
+
+    box-shadow:0 0 0 4px rgba(33,150,243,.15);
+
+}
+iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:18px}
+.buttons{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:12px;
+    margin-top:20px;
+}
+
+.buttons button{
+
+    width:100%;
+
+    min-height:60px;
+
+    padding:15px 18px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:linear-gradient(135deg,#42A5F5,#1E88E5);
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    text-align:left;
+
+    transition:.25s;
+
+    display:flex;
+
+    align-items:center;
+
+}
+.buttons button:hover{
+
+    background:linear-gradient(135deg,#64B5F6,#2196F3);
+
+    box-shadow:0 10px 22px rgba(30,136,229,.30);
+
+}
+
+.buttons button:active{
+
+    transform:scale(.97);
+
+}
+
+#videoBtn{
+
+    display:block;
+
+    width:100%;
+
+    margin:20px 0;
+
+    padding:16px 24px;
+
+    border:none;
+
+    border-radius:15px;
+
+    background:linear-gradient(135deg,#FF3D3D,#D50000);
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+    box-shadow:0 8px 22px rgba(229,57,53,.35);
+
+}
+
+#videoBtn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 12px 28px rgba(229,57,53,.45);
+
+    background:linear-gradient(135deg,#FF5252,#E53935);
+
+}
+
+#videoBtn:active{
+
+    transform:scale(.97);
+
+}
+
+#videoBox{
+    display:none;
+    margin-top:15px;
+}
+.card{
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:24px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+/* Mobile */
+@media (max-width:768px){
+
+    body{
+        max-width:100%;
+        padding:12px;
+    }
+
+    h1{
+        font-size:30px;
+    }
+
+    h1 span{
+        font-size:34px;
+    }
+
+    h1 small{
+        font-size:18px;
+    }
+
+    .buttons{
+        grid-template-columns:1fr;
+        gap:10px;
+    }
+
+    .buttons button{
+        min-height:52px;
+        padding:12px 14px;
+        font-size:15px;
+        border-radius:10px;
+    }
+
+}
+
+.lesson-title {
+    grid-column: 1 / -1;
+
+    margin-top: 12px;
+    padding: 12px 16px;
+
+    background: #E3F2FD;
+    color: #1565C0;
+
+    border-radius: 10px;
+
+    font-size: 18px;
+    font-weight: 700;
+}
+
+
+
+/* ===== Tải video & thư viện ===== */
+.dl{margin-top:20px}
+.dl h3{margin:0 0 12px;color:#1565C0}
+.dlrow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.dlrow select{flex:1;min-width:140px;width:auto}
+.dlrow button,.libbtn{padding:12px 18px;border:0;border-radius:10px;font-size:15px;font-weight:600;color:#fff;cursor:pointer;background:linear-gradient(135deg,#43A047,#2E7D32)}
+.dlrow button.alt{background:linear-gradient(135deg,#8E24AA,#6A1B9A)}
+.dlrow button.gray,.libbtn.gray{background:#78909C}
+.dlrow button:disabled{opacity:.5;cursor:wait}
+#dlStatus{margin-top:10px;font-size:14px;color:#546E7A;min-height:20px}
+#dlStatus.error{color:#D32F2F}
+#dlBar{height:6px;background:#E3F2FD;border-radius:4px;overflow:hidden;margin-top:8px;display:none}
+#dlBar i{display:block;height:100%;width:0;background:#43A047}
+#folderInfo{font-size:13px;color:#607D8B;margin-bottom:8px}
+.item{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:#F5F9FF;margin-top:8px}
+.item .name{flex:1;font-size:15px;word-break:break-word}
+.item button{border:0;border-radius:8px;padding:8px 12px;cursor:pointer;color:#fff;font-weight:600;background:#1E88E5}
+.item button.del{background:#E53935}
+#localPlayer video{width:100%;aspect-ratio:16/9;border-radius:12px;margin-top:12px;background:#000}
+#localPlayer audio{width:100%;margin-top:12px}
+
+#localVideo{width:100%;aspect-ratio:16/9;border-radius:12px;margin-top:18px;background:#000}
+#modeBar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-8px 0 12px}
+#modeNote{flex:1;font-size:14px;color:#2E7D32;font-weight:600}
+#modeBtn{display:none;padding:8px 14px;border:0;border-radius:20px;background:#78909C;color:#fff;font-weight:600;cursor:pointer}
+
+#settingsModal{display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.5);align-items:center;justify-content:center;padding:16px}
+#settingsModal.open{display:flex}
+.modal-box{position:relative;width:100%;max-width:720px;max-height:90vh;overflow:auto;background:#fff;border-radius:18px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.modal-box .dl{margin-top:0}
+#closeSettings{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:#ECEFF1;color:#455A64;font-size:18px;cursor:pointer}
+
+#settingsBtn{position:fixed;top:12px;right:12px;z-index:90;width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:#455A64;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:.3s}
+#settingsBtn:hover{transform:rotate(60deg);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#settingsBtn:active{transform:rotate(60deg) scale(.92)}
+#dlBar.busy i{width:100%;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+#pwInput{flex:1;min-width:140px;padding:12px;border:2px solid #BBDEFB;border-radius:10px;font-size:15px}
+
+/* ===== Dịch đa ngôn ngữ ===== */
+#trCard{margin-bottom:20px}
+.trrow{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap;align-items:center}
+.trrow select{flex:1;min-width:130px;width:auto}
+.trswap{width:46px;height:46px;border:0;border-radius:50%;background:#E3F2FD;color:#1565C0;font-size:22px;font-weight:700;cursor:pointer}
+.trswap:active{transform:rotate(180deg)}
+#trInput{width:100%;padding:14px;font-size:20px;font-family:inherit;border:2px solid #BBDEFB;border-radius:12px;resize:vertical}
+#trInput:focus{border-color:#2196F3;outline:none;box-shadow:0 0 0 4px rgba(33,150,243,.15)}
+.trbtn{padding:12px 18px;border:0;border-radius:10px;font-size:16px;font-weight:600;color:#fff;cursor:pointer;background:linear-gradient(135deg,#42A5F5,#1E88E5)}
+.trbtn:disabled{opacity:.5;cursor:wait}
+.trgray{background:#78909C}
+.trgreen{background:linear-gradient(135deg,#43A047,#2E7D32)}
+#trResult{margin-top:6px;padding:16px;border-radius:12px;background:#F1F8E9;border-left:5px solid #43A047;font-size:26px;font-weight:700;color:#1B5E20;word-break:break-word}
+#trMsg{min-height:18px;margin-top:8px;font-size:14px;color:#546E7A}
+#trMsg.error{color:#D32F2F}
+.trhead{display:flex;justify-content:space-between;align-items:center;margin:16px 0 6px;font-weight:700;color:#455A64}
+.trhead button{border:0;background:none;color:#78909C;font-size:13px;cursor:pointer;padding:4px 8px}
+.trh{display:flex;align-items:center;gap:8px;padding:8px 12px;margin-top:6px;border-radius:10px;background:#F5F9FF;cursor:pointer}
+.trh span{flex:1;word-break:break-word}
+.trh em{color:#1565C0;font-style:normal;font-weight:700}
+.trh button{border:0;background:#E3F2FD;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:16px}
+@media(max-width:768px){#trResult{font-size:22px}.trbtn{flex:1}}
+
+/* ===== Khung video + thanh điều khiển nằm DƯỚI video (không che hình) ===== */
+#stage{margin-top:18px}
+#screen{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px 12px 0 0;overflow:hidden}
+#screen iframe,#screen #localVideo{position:absolute;inset:0;width:100%;height:100%;margin:0;aspect-ratio:auto;border-radius:0;background:#000}
+#shield{position:absolute;inset:0;z-index:2;cursor:pointer;display:none}
+#ctrl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;background:#12263f;color:#fff;border-radius:0 0 12px 12px}
+#ctrl button,#ctrl select{height:38px;border:0;border-radius:8px;background:#1E88E5;color:#fff;font-size:16px;font-weight:700;cursor:pointer;padding:0 12px}
+#ctrl select{width:auto;padding:0 6px;font-size:14px;background:#2d4666}
+#cTime{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#cSeek{flex:1;min-width:120px;accent-color:#64B5F6}
+#stage:fullscreen{display:flex;flex-direction:column;margin:0;background:#000}
+#stage:fullscreen #screen{flex:1;aspect-ratio:auto;border-radius:0}
+#stage:fullscreen #ctrl{border-radius:0}
+#stage:-webkit-full-screen{display:flex;flex-direction:column;margin:0;background:#000}
+#stage:-webkit-full-screen #screen{flex:1;aspect-ratio:auto;border-radius:0}
+#stage:-webkit-full-screen #ctrl{border-radius:0}
+#stage.yt #screen{border-radius:12px}
+#stage.yt #ctrl{display:none}
+@media(max-width:768px){#cSeek{order:9;flex:1 1 100%}}
+
+/* ===== Nút + bảng dịch nổi giữa màn hình ===== */
+#trOpenBtn{position:fixed;top:12px;right:68px;z-index:90;height:46px;padding:0 18px;border:0;border-radius:23px;background:#fff;color:#1565C0;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:.2s}
+#trOpenBtn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#trModal{display:none;position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.35);align-items:center;justify-content:center;padding:16px}
+#trModal.open{display:flex}
+.tr-box{position:relative;width:100%;max-width:560px;max-height:90vh;overflow:auto;background:#fff;border-radius:18px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.tr-box h3{margin:0 44px 12px 0;color:#1565C0}
+#trClose{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:#ECEFF1;color:#455A64;font-size:18px;cursor:pointer}
+
+/* ===== Giao diện nhóm Kiến thức / Bài học ===== */
+.buttons{gap:14px}
+.lesson-title{display:flex;align-items:center;gap:10px;margin-top:22px;padding:14px 18px;border-radius:14px;font-size:19px;font-weight:800;letter-spacing:.2px;border-left:6px solid var(--c1);background:linear-gradient(90deg,var(--bg1),#fff);color:var(--c2);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.lesson-title:first-child{margin-top:0}
+.lesson-title .cnt{margin-left:auto;min-width:28px;height:28px;padding:0 9px;border-radius:14px;background:var(--c1);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.lesson-title.t-know{--c1:#1E88E5;--c2:#0D47A1;--bg1:#E3F2FD}
+.lesson-title.t-lesson{--c1:#FB8C00;--c2:#E65100;--bg1:#FFF3E0}
+.lesson-title.t-other{--c1:#43A047;--c2:#1B5E20;--bg1:#E8F5E9}
+.buttons button.card-btn{display:flex;align-items:center;gap:14px;min-height:68px;padding:12px 16px;border-radius:16px;background:#fff;color:#263238;border:2px solid var(--bd);box-shadow:0 3px 10px rgba(0,0,0,.06);font-size:16px;font-weight:700;text-align:left;transition:.2s}
+.buttons button.card-btn .ic{flex:none;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;background:var(--bg1);color:var(--c2);font-weight:800}
+.buttons button.card-btn .tx{flex:1;line-height:1.3}
+.buttons button.card-btn .go{flex:none;color:var(--c1);font-size:20px;font-weight:800;transition:.2s}
+.buttons button.card-btn:hover{background:var(--bg1);border-color:var(--c1);transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.12)}
+.buttons button.card-btn:hover .go{transform:translateX(4px)}
+.buttons button.card-btn:active{transform:scale(.97)}
+.buttons button.card-btn.t-know{--c1:#1E88E5;--c2:#0D47A1;--bg1:#E3F2FD;--bd:#BBDEFB}
+.buttons button.card-btn.t-lesson{--c1:#FB8C00;--c2:#E65100;--bg1:#FFF3E0;--bd:#FFE0B2}
+.buttons button.card-btn.t-other{--c1:#43A047;--c2:#1B5E20;--bg1:#E8F5E9;--bd:#C8E6C9}
+@media (max-width:768px){.lesson-title{font-size:17px;padding:12px 14px}.buttons button.card-btn{min-height:60px;padding:10px 12px;font-size:15px}.buttons button.card-btn .ic{width:40px;height:40px;font-size:21px}}
+
+/* ===== Nhóm Kiến thức / Bài học: tiêu đề gọn + danh sách sổ xuống (đè lên nội dung) ===== */
+.card{padding:16px}
+.card label{margin:0 0 6px}
+#unitSelect{padding:10px 14px}
+#lessonButtons{display:flex;gap:10px;margin-top:12px;grid-template-columns:none}
+.lg{position:relative;flex:1 1 0;min-width:0}
+.lg-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;border:0;border-radius:12px;color:#fff;font-size:16px;font-weight:700;cursor:pointer;transition:.2s;background:linear-gradient(135deg,#42A5F5,#1E88E5);box-shadow:0 4px 12px rgba(30,136,229,.28)}
+.lg.c2 .lg-head{background:linear-gradient(135deg,#66BB6A,#2E7D32);box-shadow:0 4px 12px rgba(46,125,50,.28)}
+.lg-head:hover{transform:translateY(-1px)}
+.lg-head i{font-style:normal;font-size:13px;transition:transform .2s}
+.lg.open .lg-head i{transform:rotate(180deg)}
+.lg-menu{display:none;position:absolute;top:calc(100% + 6px);left:0;min-width:100%;width:max-content;max-width:min(360px,90vw);max-height:60vh;overflow:auto;z-index:50;background:#fff;border-radius:12px;padding:6px;box-shadow:0 12px 30px rgba(0,0,0,.22);border:1px solid #E3F2FD}
+.lg.open .lg-menu{display:block}
+.lg:last-child .lg-menu{left:auto;right:0}
+#lessonButtons .lg-menu button{display:block;width:100%;min-height:0;padding:10px 12px;margin:0;border:0;border-radius:8px;background:none;color:#1A237E;font-size:15px;font-weight:600;text-align:left;box-shadow:none;cursor:pointer}
+#lessonButtons .lg-menu button:hover{background:#E3F2FD;box-shadow:none}
+.lg.c2 .lg-menu button{color:#1B5E20}
+.lg.c2 .lg-menu button:hover{background:#E8F5E9}
+@media(max-width:768px){.lg-head{font-size:14px;padding:10px 12px}.lg-menu{max-width:86vw}}
+</style>
+</head>
+<body>
+<button id="settingsBtn" title="Cài đặt" aria-label="Cài đặt">⚙️</button>
+<h1>
+<span>📘</span>
+Tiếng Anh 4
+<small>Global Success</small>
+</h1>
+<div class="top">
+<button onclick="location.href='https://online.flipbuilder.com/sdtta/nhxm/'">📚 Sách học English</button>
+<button onclick="location.href='English_quiz.html'">🎯 Đấu Trường English</button>
+</div>
+<button id="trOpenBtn" title="Dịch từ & nghe phát âm" aria-label="Mở bảng dịch">🌐 Dịch</button>
+<div id="trModal"><div class="tr-box" role="dialog" aria-modal="true" aria-labelledby="trTitle">
+<button id="trClose" aria-label="Đóng">✕</button>
+<h3 id="trTitle">🌐 Dịch từ & nghe phát âm</h3>
+<div class="trrow">
+<select id="trFrom" aria-label="Ngôn ngữ gốc"></select>
+<button id="trSwap" class="trswap" title="Đổi chiều dịch" aria-label="Đổi chiều dịch">⇄</button>
+<select id="trTo" aria-label="Dịch sang"></select>
+</div>
+<textarea id="trInput" rows="2" placeholder="Gõ từ hoặc câu cần dịch (ví dụ: friendly, Thailand, xin chào)…"></textarea>
+<label for="trVoice" style="margin:12px 0 4px">🎙️ Giọng đọc (cho ngôn ngữ dịch sang)</label>
+<select id="trVoice"></select>
+<div class="trrow">
+<button id="trGo" class="trbtn">🔍 Dịch</button>
+<button id="trSpeakSrc" class="trbtn trgray">🔊 Nghe từ gốc</button>
+<button id="trClear" class="trbtn trgray">✕ Xóa</button>
+</div>
+<div id="trOut" style="display:none">
+<div id="trResult"></div>
+<div class="trrow">
+<button id="trSpeak" class="trbtn trgreen">🔊 Nghe bản dịch</button>
+<button id="trSlow" class="trbtn trgreen">🐢 Nghe chậm</button>
+</div>
+</div>
+<div id="trMsg"></div>
+<div id="trHistWrap" style="display:none">
+<div class="trhead">Đã tra gần đây <button id="trHistClear">Xóa lịch sử</button></div>
+<div id="trHist"></div>
+</div>
+</div></div>
+<div class="card">
+<label>Chọn Unit</label>
+<select id="unitSelect"></select>
+<div id="lessonButtons" class="buttons"></div>
+</div>
+<button id="videoBtn">🎬 Xem video bài học</button>
+<div id="videoBox" style="display:none;">
+  <div id="stage" class="yt">
+    <div id="screen">
+      <iframe id="videoFrame" allow="encrypted-media; picture-in-picture; fullscreen"></iframe>
+      <video id="localVideo" playsinline style="display:none"></video>
+      <div id="shield" title="Bấm để phát / tạm dừng"></div>
+    </div>
+    <div id="ctrl">
+      <button id="cPlay" aria-label="Phát / Tạm dừng">▶</button>
+      <span id="cTime">0:00 / 0:00</span>
+      <input type="range" id="cSeek" min="0" max="1000" value="0" aria-label="Tua video">
+      <button id="cMute" aria-label="Bật / tắt tiếng">🔊</button>
+      <select id="cRate" aria-label="Tốc độ"><option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option></select>
+      <button id="cFs" aria-label="Toàn màn hình">⛶</button>
+    </div>
+  </div>
+</div>
+
+<div id="modeBar"><span id="modeNote"></span><button id="modeBtn"></button></div>
+
+<div id="unlockBox" style="display:none;margin-top:20px">
+  <button id="unlockBtn" class="libbtn">🔒 Tải video về máy</button>
+  <div id="pwRow" class="dlrow" style="display:none"><input type="password" id="pwInput" placeholder="Nhập mật khẩu" autocomplete="off"><button id="pwOk">Mở</button></div>
+  <div id="pwMsg" style="color:#D32F2F;font-size:14px;margin-top:6px"></div>
+</div>
+
+<div class="card dl" id="dlCard" style="display:none">
+  <h3>⬇️ Tải video về máy</h3>
+  <div id="dlLink" style="font-size:13px;color:#607D8B;word-break:break-all"></div>
+  <div class="dlrow">
+    <select id="dlQ"><option value="">MP4 - Tốt nhất</option><option value="1080">MP4 - 1080p</option><option value="720" selected>MP4 - 720p</option><option value="480">MP4 - 480p</option><option value="360">MP4 - 360p</option></select>
+    <button id="dlMp4">Tải MP4</button>
+  </div>
+  <div class="dlrow">
+    <select id="dlA"><option value="320">MP3 - 320 kbps</option><option value="192" selected>MP3 - 192 kbps</option><option value="128">MP3 - 128 kbps</option><option value="64">MP3 - 64 kbps</option></select>
+    <button id="dlMp3" class="alt">Tải MP3</button>
+  </div>
+  <div id="dlBar"><i></i></div>
+  <div id="dlStatus"></div>
+</div>
+
+<div id="settingsModal"><div class="modal-box">
+<button id="closeSettings" aria-label="Đóng">✕</button>
+<div class="dl">
+  <h3>⚙️ Cài đặt · 🎞️ Video đã tải</h3>
+  <div id="folderInfo"></div>
+  <div class="dlrow" style="margin-top:0">
+    <button id="reloadLib" class="gray">🔄 Làm mới</button>
+  </div>
+  <div id="libList"></div>
+  <div id="localPlayer"></div>
+</div>
+</div></div>
+
+<script>
+const data = {
+    starter: {
+        title: "📘 Starter",
+        video: "https://www.youtube.com/embed/Qiutyy5p2ts",
+
+        lessons: {
+
+            "📖 Bài học": [
+                {
+                    title: "📝 Lesson A",
+                    url: "Starter - Lesson A.html"
+                },
+                {
+                    title: "📝 Lesson B",
+                    url: "Starter - Lesson B.html"
+                },
+                {
+                    title: "📝 Lesson C",
+                    url: "Starter - Lesson C.html"
+                }
+            ]
+        }
+    },
+
+    unit1: {
+        title: "📘 Unit 1: My friends",
+        video: "https://www.youtube.com/embed/SstYK8l-A_g",
+
+        lessons: {
+
+            "📖 Kiến thức": [
+                {
+                    title: "📚 1. Từ vựng.",
+                    url: "Unit 1 - TV.html"
+                },
+                {
+                    title: "📚 2. Ngữ pháp.",
+                    url: "Unit 1 - NP.html"
+                }
+            ],
+
+            "📖 Bài học": [
+                {
+                    title: "📝 Lesson 1",
+                    url: "Unit 1 - Lesson 1.html"
+                },
+                {
+                    title: "📝 Lesson 2",
+                    url: "Unit 1 - Lesson 2.html"
+                },
+                {
+                    title: "📝 Lesson 3",
+                    url: "Unit 1 - Lesson 3.html"
+                }
+            ]
+        }
+    },
+
+    unit2: {
+        title: "📘 Unit 2: Time and daily routines",
+        video: "https://www.youtube.com/embed/36oPTfuqQys",
+
+        lessons: {
+
+            "📖 Kiến thức": [
+                {
+                    title: "📚 1. Từ vựng.",
+                    url: "Unit 2 - TV.html"
+                },
+                {
+                    title: "📚 2. Ngữ pháp.",
+                    url: "Unit 2 - NP.html"
+                }
+            ],
+
+            "📖 Bài học": [
+                {
+                    title: "📝 Lesson 1",
+                    url: "Unit 2 - Lesson 1.html"
+                },
+                {
+                    title: "📝 Lesson 2",
+                    url: "Unit 2 - Lesson 2.html"
+                },
+                {
+                    title: "📝 Lesson 3",
+                    url: "Unit 2 - Lesson 3.html"
+                }
+            ]
+        }
+    },
+
+    unit3: {
+        title: "📘 Unit 3: My week",
+        video: "https://www.youtube.com/embed/sbS3_QXcYic",
+
+        lessons: {
+
+            "📖 Kiến thức": [
+                {
+                    title: "📚 1. Từ vựng.",
+                    url: "Unit 3 - TV.html"
+                },
+                {
+                    title: "📚 2. Ngữ pháp.",
+                    url: "Unit 3 - NP.html"
+                }
+            ],
+
+            "📖 Bài học": [
+                {
+                    title: "📝 Lesson 1",
+                    url: "Unit 3 - Lesson 1.html"
+                },
+                {
+                    title: "📝 Lesson 2",
+                    url: "Unit 3 - Lesson 2.html"
+                },
+                {
+                    title: "📝 Lesson 3",
+                    url: "Unit 3 - Lesson 3.html"
+                }
+            ]
+        }
+    },
+
+    unit4: {
+        title: "📘 Unit 4: My birthday party",
+        video: "https://www.youtube.com/embed/rP4IdBaJJkY",
+
+        lessons: {
+
+            "📖 Kiến thức": [
+                {
+                    title: "📚 1. Từ vựng.",
+                    url: "Unit 4 - TV.html"
+                },
+                {
+                    title: "📚 2. Ngữ pháp.",
+                    url: "Unit 4 - NP.html"
+                }
+            ],
+
+            "📖 Bài học": [
+                {
+                    title: "📝 Lesson 1",
+                    url: "Unit 4 - Lesson 1.html"
+                },
+                {
+                    title: "📝 Lesson 2",
+                    url: "Unit 4 - Lesson 2.html"
+                },
+                {
+                    title: "📝 Lesson 3",
+                    url: "Unit 4 - Lesson 3.html"
+                }
+            ]
+        }
+    },
+
+    unit5: {
+        title: "📘 Unit 5: Things we can do",
+        video: "https://www.youtube.com/embed/ZGK60kVy1rw",
+
+        lessons: {
+
+            "📖 Kiến thức": [
+                {
+                    title: "📚 1. Từ vựng.",
+                    url: "Unit 5 - TV.html"
+                },
+                {
+                    title: "📚 2. Ngữ pháp.",
+                    url: "Unit 5 - NP.html"
+                }
+            ],
+
+            "📖 Bài học": [
+                {
+                    title: "📝 Lesson 1",
+                    url: "Unit 5 - Lesson 1.html"
+                },
+                {
+                    title: "📝 Lesson 2",
+                    url: "Unit 5 - Lesson 2.html"
+                },
+                {
+                    title: "📝 Lesson 3",
+                    url: "Unit 5 - Lesson 3.html"
+                }
+            ]
+        }
+    },
+
+    review1extensionactivities: {
+        title: "📘 Review 1 & Extension activities",
+        video: "https://www.youtube.com/embed/SikCJJ_-LBc",
+
+        lessons: {
+
+            "📖 Bài học": [
+                {
+                    title: "📝 Review 1",
+                    url: "Review 1 & Extension activities - Review 1.html"
+                },
+                {
+                    title: "📝 Extension activities",
+                    url: "Review 1 & Extension activities - Extension activities.html"
+                }
+            ]
+        }
+    },
+
+    unit6: {
+        title: "📘 Unit 6: Our school facilities",
+        video: "https://www.youtube.com/embed/q0Vn2o07hYk",
+
+        lessons: {
+
+            "📖 Kiến thức": [
+                {
+                    title: "📚 1. Từ vựng.",
+                    url: "Unit 6 - TV.html"
+                },
+                {
+                    title: "📚 2. Ngữ pháp.",
+                    url: "Unit 6 - NP.html"
+                }
+            ],
+
+            "📖 Bài học": [
+                {
+                    title: "📝 Lesson 1",
+                    url: "Unit 6 - Lesson 1.html"
+                },
+                {
+                    title: "📝 Lesson 2",
+                    url: "Unit 6 - Lesson 2.html"
+                },
+                {
+                    title: "📝 Lesson 3",
+                    url: "Unit 6 - Lesson 3.html"
+                }
+            ]
+        }
+    },
+
+    unit7: {
+        title: "📘 Unit 7: Our timetables",
+        video: "https://www.youtube.com/embed/ro0aOBYN5eU",
+
+        lessons: {
+
+            "📖 Kiến thức": [
+                {
+                    title: "📚 1. Từ vựng.",
+                    url: "Unit 7 - TV.html"
+                },
+                {
+                    title: "📚 2. Ngữ pháp.",
+                    url: "Unit 7 - NP.html"
+                }
+            ],
+
+            "📖 Bài học": [
+                {
+                    title: "📝 Lesson 1",
+                    url: "Unit 7 - Lesson 1.html"
+                },
+                {
+                    title: "📝 Lesson 2",
+                    url: "Unit 7 - Lesson 2.html"
+                },
+                {
+                    title: "📝 Lesson 3",
+                    url: "Unit 7 - Lesson 3.html"
+                }
+            ]
+        }
+    },
+
+    unit8: {
+        title: "📘 Unit 8: My favourite subjects",
+        video: "https://www.youtube.com/embed/MSxXdbC7IvY",
+
+        lessons: {
+
+            "📖 Kiến thức": [
+                {
+                    title: "📚 1. Từ vựng.",
+                    url: "Unit 8 - TV.html"
+                },
+                {
+                    title: "📚 2. Ngữ pháp.",
+                    url: "Unit 8 - NP.html"
+                }
+            ],
+
+            "📖 Bài học": [
+                {
+                    title: "📝 Lesson 1",
+                    url: "Unit 8 - Lesson 1.html"
+                },
+                {
+                    title: "📝 Lesson 2",
+                    url: "Unit 8 - Lesson 2.html"
+                },
+                {
+                    title: "📝 Lesson 3",
+                    url: "Unit 8 - Lesson 3.html"
+                }
+            ]
+        }
+    },
+
+    unit9: {
+        title: "📘 Unit 9: Our sports day",
+        video: "https://www.youtube.com/embed/2MhJ2M48VyQ",
+
+        lessons: {
+
+            "📖 Kiến thức": [
+                {
+                    title: "📚 1. Từ vựng.",
+                    url: "Unit 9 - TV.html"
+                },
+                {
+                    title: "📚 2. Ngữ pháp.",
+                    url: "Unit 9 - NP.html"
+                }
+            ],
+
+            "📖 Bài học": [
+                {
+                    title: "📝 Lesson 1",
+                    url: "Unit 9 - Lesson 1.html"
+                },
+                {
+                    title: "📝 Lesson 2",
+                    url: "Unit 9 - Lesson 2.html"
+                },
+                {
+                    title: "📝 Lesson 3",
+                    url: "Unit 9 - Lesson 3.html"
+                }
+            ]
+        }
+    },
+
+    unit10: {
+        title: "📘 Unit 10: Our summer holiday",
+        video: "https://www.youtube.com/embed/sYEsizXNRbs",
+
+        lessons: {
+
+            "📖 Kiến thức": [
+                {
+                    title: "📚 1. Từ vựng.",
+                    url: "Unit 10 - TV.html"
+                },
+                {
+                    title: "📚 2. Ngữ pháp.",
+                    url: "Unit 10 - NP.html"
+                }
+            ],
+
+            "📖 Bài học": [
+                {
+                    title: "📝 Lesson 1",
+                    url: "Unit 10 - Lesson 1.html"
+                },
+                {
+                    title: "📝 Lesson 2",
+                    url: "Unit 10 - Lesson 2.html"
+                },
+                {
+                    title: "📝 Lesson 3",
+                    url: "Unit 10 - Lesson 3.html"
+                }
+            ]
+        }
+    },
+
+    review2extensionactivities: {
+        title: "📘 Review 2 & Extension activities",
+        video: "https://www.youtube.com/embed/5-IcO4VbjgQ",
+
+        lessons: {
+
+            "📖 Bài học": [
+                {
+                    title: "📝 Review 2",
+                    url: "Review 2 & Extension activities - Review 2.html"
+                },
+                {
+                    title: "📝 Extension activities",
+                    url: "Review 2 & Extension activities - Extension activities.html"
+                }
+            ]
+        }
+    }
+};
+//ghi chú: link youtube (video: "https://www.youtube.com/embed/.......",)
+//ta lấy sau dầu = của link youtube thật (https://www.youtube.com/watch?v=SstYK8l-A_g&t=87s) => SstYK8l-A_g
+// ghép chung ta có (video: "https://www.youtube.com/embed/SstYK8l-A_g",)
+</script>
+
+<script>
+const unitSelect = document.getElementById('unitSelect');
+const videoFrame = document.getElementById('videoFrame');
+const videoBox = document.getElementById('videoBox');
+const videoBtn = document.getElementById('videoBtn');
+const lessonButtons = document.getElementById('lessonButtons');
+
+
+// ===============================
+// Tạo danh sách Unit
+// ===============================
+for (const key in data) {
+    const op = document.createElement('option');
+
+    op.value = key;
+    op.textContent = data[key].title;
+
+    unitSelect.appendChild(op);
+}
+
+
+// ===============================
+// Khôi phục Unit đã chọn
+// ===============================
+const savedUnit = localStorage.getItem('unit');
+
+if (savedUnit && data[savedUnit]) {
+    unitSelect.value = savedUnit;
+}
+
+
+// ===============================
+// Hiển thị tất cả Lesson
+// ===============================
+function loadLessons() {
+
+    const unit = data[unitSelect.value];
+
+    // Lưu Unit
+    localStorage.setItem('unit', unitSelect.value);
+
+    // Đóng video khi đổi Unit
+    videoFrame.src = "";
+    videoBox.style.display = "none";
+
+    updateVideoButton();
+
+    // Xóa danh sách cũ
+    lessonButtons.innerHTML = "";
+
+    // Mỗi nhóm = 1 tiêu đề, bấm vào sổ danh sách xuống
+    let idx = 0;
+    Object.keys(unit.lessons).forEach(lessonName => {
+
+        const list = unit.lessons[lessonName];
+        if (!list.length) return;
+
+        idx++;
+        const group = document.createElement('div');
+        group.className = "lg" + (idx % 2 === 0 ? " c2" : "");
+
+        const head = document.createElement('button');
+        head.type = "button";
+        head.className = "lg-head";
+        head.innerHTML = "<span></span><i>▼</i>";
+        head.firstChild.textContent = lessonName;
+
+        const menu = document.createElement('div');
+        menu.className = "lg-menu";
+
+        list.forEach(item => {
+            const button = document.createElement('button');
+            button.textContent = item.title;
+            button.onclick = () => { location.href = item.url; };
+            menu.appendChild(button);
+        });
+
+        head.onclick = e => {
+            e.stopPropagation();
+            const wasOpen = group.classList.contains('open');
+            closeMenus();
+            if (!wasOpen) group.classList.add('open');
+        };
+
+        group.append(head, menu);
+        lessonButtons.appendChild(group);
+
+    });
+}
+
+function closeMenus() {
+    lessonButtons.querySelectorAll('.lg.open').forEach(g => g.classList.remove('open'));
+}
+document.addEventListener('click', e => { if (!e.target.closest('.lg')) closeMenus(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus(); });
+
+
+// ===============================
+// Đổi Unit
+// ===============================
+unitSelect.onchange = loadLessons;
+
+
+// ===============================
+// Làm sạch link YouTube (giảm quảng cáo/gợi ý khi tạm dừng)
+// Hỗ trợ: embed/ID, watch?v=ID, youtu.be/ID, shorts/ID và playlist
+// ===============================
+function cleanVideoUrl(url) {
+
+    const params = "rel=0&modestbranding=1&playsinline=1";
+    const base = "https://www.youtube-nocookie.com/embed/";
+
+    const listMatch = url.match(/[?&]list=([\w-]+)/);
+
+    // Link playlist: embed/videoseries?list=...
+    if (url.includes("videoseries") && listMatch) {
+        return base + "videoseries?list=" + listMatch[1] + "&" + params;
+    }
+
+    // Link video đơn
+    const idMatch = url.match(/(?:embed\/|watch\?v=|youtu\.be\/|shorts\/)([\w-]{11})/);
+
+    if (idMatch) {
+        return base + idMatch[1] + "?" + params +
+               (listMatch ? "&list=" + listMatch[1] : "");
+    }
+
+    // Không nhận dạng được thì giữ nguyên
+    return url;
+}
+
+
+// ===============================
+// Video
+// ===============================
+videoBtn.onclick = function () {
+
+    if (videoBox.style.display === "none") {
+
+        const video = data[unitSelect.value].video;
+
+        if (!video) {
+            alert("Unit này chưa có video.");
+            return;
+        }
+
+        videoFrame.src = cleanVideoUrl(video);
+
+        videoBox.style.display = "block";
+
+        videoBtn.textContent =
+            "❌ Đóng video " + unitSelect.value;
+
+        setTimeout(() => {
+
+            videoBox.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        }, 200);
+
+    } else {
+
+        videoFrame.src = "";
+
+        videoBox.style.display = "none";
+
+        updateVideoButton();
+
+    }
+
+};
+
+
+// ===============================
+// Cập nhật tên nút video
+// ===============================
+function updateVideoButton() {
+
+    const unitName = unitSelect.value;
+
+    videoBtn.textContent =
+        "🎬 Xem video " + unitName;
+}
+
+
+// ===============================
+// Khởi động
+// ===============================
+loadLessons();
+
+</script>
+
+<script>
+(function(){
+// Mở từ localhost -> gọi cùng máy chủ. Mở từ GitHub (hoặc file) -> gọi máy chủ trên PC của bạn.
+const API_BASE = ["localhost","127.0.0.1"].includes(location.hostname) ? "" : "http://localhost:8000";
+const $ = id => document.getElementById(id);
+const fileUrl = name => API_BASE + '/files/' + encodeURIComponent(name);
+
+let shown='', forceOnline=false, hasLocal=false;
+let library=[], libDir='', serverOn=false;
+let unlocked=false, pw='';
+
+// ---------- Hỏi máy chủ: có những video nào đã tải ----------
+async function loadLibrary(){
+  try{
+    const ctl=new AbortController(), t=setTimeout(()=>ctl.abort(),3000);
+    const r=await fetch(API_BASE+'/library',{cache:'no-store',signal:ctl.signal}); clearTimeout(t);
+    if(!r.ok) throw 0;
+    const j=await r.json(); library=j.files||[]; libDir=j.dir||''; serverOn=true;
+  }catch(e){ library=[]; libDir=''; serverOn=false; }
+  return serverOn;
+}
+
+function unitPrefix(){
+  return (data[unitSelect.value].title.replace(/^[^\w]+/,'') + ' - ').replace(/[\\/:*?"<>|]/g,'-');
+}
+function findLocal(){
+  const pre=unitPrefix();
+  return library.find(f => f.name.startsWith(pre) && /\.(mp4|webm)$/i.test(f.name)) || null;
+}
+
+// Có bản đã tải -> phát bản trên máy, chưa có -> phát YouTube + hiện phần tải
+function applyMode(){
+  if(videoBox.style.display==="none") return;
+  const unitKey=unitSelect.value, link=data[unitKey].video;
+  const f=findLocal();
+  hasLocal=!!f;
+  const useLocal = hasLocal && !forceOnline;
+  const key = useLocal ? 'local:'+unitKey+':'+f.name : 'yt:'+unitKey;
+  const lv=$('localVideo'), note=$('modeNote'), mb=$('modeBtn');
+  if(key!==shown){
+    shown=key;
+    if(useLocal){
+      videoFrame.src=""; videoFrame.style.display="none";
+      lv.src=fileUrl(f.name); lv.style.display="block";
+    }else{
+      lv.pause(); lv.removeAttribute('src'); lv.load(); lv.style.display="none";
+      videoFrame.style.display="";
+      videoFrame.src = link ? cleanVideoUrl(link) : "";
+    }
+  }
+  const canDl = !useLocal && serverOn;
+  $('dlCard').style.display = (canDl && unlocked) ? "" : "none";
+  $('unlockBox').style.display = (canDl && !unlocked) ? "" : "none";
+  note.textContent = useLocal ? "💾 Đang phát video đã tải trên máy" :
+    (serverOn ? "" : "ℹ️ Chưa kết nối máy chủ tải (chạy start.bat để tải video về máy).");
+  mb.style.display = hasLocal ? "inline-block" : "none";
+  mb.textContent = useLocal ? "🌐 Xem bằng link YouTube" : "💾 Xem bản đã tải";
+}
+$('modeBtn').onclick = () => { forceOnline = hasLocal && !forceOnline ? true : false; shown=''; applyMode(); };
+
+function openVideo(){
+  const v = data[unitSelect.value].video;
+  videoBox.style.display = "block";
+  videoBtn.textContent = "❌ Đóng video " + unitSelect.value;
+  if(!v) videoBtn.textContent = "❌ Đóng (Unit này chưa có link video)";
+  applyMode();
+}
+function closeVideo(){
+  videoFrame.src=""; $('localVideo').pause(); shown='';
+  videoBox.style.display="none";
+  videoBtn.textContent = "🎬 Xem video " + unitSelect.value;
+}
+videoBtn.onclick = () => videoBox.style.display==="none" ? openVideo() : closeVideo();
+
+function watchUrl(){
+  const v = data[unitSelect.value].video || "";
+  const m = v.match(/(?:embed\/|watch\?v=|youtu\.be\/|shorts\/)([\w-]{11})/);
+  return m ? "https://www.youtube.com/watch?v=" + m[1] : "";
+}
+function showLink(){
+  const u = watchUrl();
+  $('dlLink').textContent = u ? "Link bắt được: " + u : "Unit này chưa có video để tải.";
+  $('dlMp4').disabled = $('dlMp3').disabled = !u;
+}
+unitSelect.addEventListener('change', () => { forceOnline=false; shown=''; lockDownload(); openVideo(); showLink(); });
+
+// ---------- Mật khẩu mở phần tải ----------
+function lockDownload(){
+  unlocked=false; pw='';
+  $('pwRow').style.display='none'; $('pwInput').value=''; $('pwMsg').textContent='';
+}
+$('unlockBtn').onclick = () => { $('pwRow').style.display='flex'; $('pwInput').focus(); };
+async function tryUnlock(){
+  const v=$('pwInput').value; if(!v) return;
+  $('pwMsg').textContent='';
+  try{
+    const r=await fetch(API_BASE+'/auth?pw='+encodeURIComponent(v),{cache:'no-store'});
+    if(!r.ok){ $('pwMsg').textContent='Sai mật khẩu.'; $('pwInput').select(); return; }
+    unlocked=true; pw=v; $('pwInput').value=''; $('pwRow').style.display='none'; applyMode();
+  }catch(e){ $('pwMsg').textContent='Không kết nối được máy chủ (chạy start.bat).'; }
+}
+$('pwOk').onclick = tryUnlock;
+$('pwInput').addEventListener('keydown', e => { if(e.key==='Enter') tryUnlock(); });
+
+// ---------- Tải (máy chủ tự lưu vào thư mục video) ----------
+function setStatus(m, err){ $('dlStatus').textContent=m; $('dlStatus').className = err?'error':''; }
+async function download(fmt){
+  const url = watchUrl(); if(!url) return;
+  const btns=[$('dlMp4'),$('dlMp3')]; btns.forEach(b=>b.disabled=true);
+  const bar=$('dlBar'); bar.style.display='block'; bar.classList.add('busy');
+  try{
+    setStatus("Đang tải " + fmt.toUpperCase() + " về máy, vui lòng đợi (có thể vài phút)…");
+    const q = fmt==='mp4' ? $('dlQ').value : $('dlA').value;
+    let res;
+    try{ res = await fetch(API_BASE + `/download?url=${encodeURIComponent(url)}&format=${fmt}&q=${q}&prefix=${encodeURIComponent(unitPrefix())}&pw=${encodeURIComponent(pw)}`); }
+    catch(e){ throw new Error("Chưa bật máy chủ tải trên máy này. Hãy chạy start.bat (giữ cửa sổ đen mở) rồi bấm tải lại. Nếu trình duyệt hỏi quyền truy cập thiết bị/mạng nội bộ, chọn Cho phép."); }
+    const j = await res.json().catch(()=>({}));
+    if(res.status===403){ lockDownload(); applyMode(); }
+    if(!res.ok) throw new Error(j.error || "Tải thất bại");
+    setStatus("✅ Đã lưu: " + j.name);
+    await loadLibrary(); renderList(); forceOnline=false; shown=''; applyMode();
+    $('modeNote').textContent = "✅ Đã tải xong – đang phát bản trên máy.";
+  }catch(e){ setStatus(e.message,true); }
+  finally{ btns.forEach(b=>b.disabled=false); showLink(); bar.classList.remove('busy'); bar.style.display='none'; }
+}
+$('dlMp4').onclick = () => download('mp4');
+$('dlMp3').onclick = () => download('mp3');
+
+// ---------- Danh sách video đã tải ----------
+function renderList(){
+  const list=$('libList'); list.innerHTML='';
+  if(!serverOn){ $('folderInfo').textContent = "Chưa kết nối máy chủ. Hãy chạy start.bat rồi bấm “Làm mới”."; return; }
+  $('folderInfo').textContent = "📁 Đang lưu tại: " + libDir;
+  if(!library.length){ list.innerHTML='<div style="color:#78909C;margin-top:8px">Chưa có video nào được tải.</div>'; return; }
+  library.forEach(({name})=>{
+    const row=document.createElement('div'); row.className='item';
+    row.innerHTML='<span class="name"></span><button>▶ Xem</button><button class="del">🗑</button>';
+    row.querySelector('.name').textContent=(/\.(mp3|m4a)$/i.test(name)?'🎵 ':'🎬 ')+name;
+    row.children[1].onclick=()=>{
+      const isAudio=/\.(mp3|m4a)$/i.test(name);
+      const el=document.createElement(isAudio?'audio':'video'); el.controls=true; el.autoplay=true; el.src=fileUrl(name);
+      const box=$('localPlayer'); box.innerHTML=''; box.appendChild(el); el.scrollIntoView({behavior:'smooth',block:'center'});
+    };
+    row.children[2].onclick=async()=>{
+      if(!confirm('Xóa "'+name+'"?')) return;
+      const lv=$('localVideo'); lv.pause(); lv.removeAttribute('src'); lv.load(); $('localPlayer').innerHTML=''; shown='';
+      try{ const r=await fetch(fileUrl(name),{method:'DELETE'}); if(!r.ok) throw 0; }
+      catch(e){ alert('Không xóa được file (có thể đang được mở).'); }
+      await loadLibrary(); renderList(); applyMode();
+    };
+    list.appendChild(row);
+  });
+}
+$('reloadLib').onclick = async () => { await loadLibrary(); renderList(); applyMode(); };
+
+// ---------- Cài đặt (cửa sổ) ----------
+const modal=$('settingsModal');
+$('settingsBtn').onclick = async () => { modal.classList.add('open'); await loadLibrary(); renderList(); applyMode(); };
+function closeSettings(){
+  modal.classList.remove('open');
+  const m=$('localPlayer').querySelector('video,audio'); if(m) m.pause();
+}
+$('closeSettings').onclick = closeSettings;
+modal.addEventListener('click', e => { if(e.target===modal) closeSettings(); });
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeSettings(); });
+
+// ---------- Khởi động: tự hỏi máy chủ, có video đã tải thì phát luôn ----------
+(async () => {
+  await loadLibrary();
+  openVideo(); showLink(); renderList();
+  if(!serverOn) setTimeout(async () => { if(await loadLibrary()){ showLink(); renderList(); applyMode(); } }, 2500);
+})();
+})();
+</script>
+<script>
+/* ===== Dịch đa ngôn ngữ + phát âm (MyMemory + giọng đọc của trình duyệt) ===== */
+(function(){
+const $=id=>document.getElementById(id);
+const LANGS=[
+ ['vi','Tiếng Việt','vi-VN'],['en','Tiếng Anh','en-GB'],['zh-CN','Tiếng Trung','zh-CN'],
+ ['ja','Tiếng Nhật','ja-JP'],['ko','Tiếng Hàn','ko-KR'],['th','Tiếng Thái','th-TH'],
+ ['fr','Tiếng Pháp','fr-FR'],['de','Tiếng Đức','de-DE'],['es','Tiếng Tây Ban Nha','es-ES'],
+ ['ru','Tiếng Nga','ru-RU'],['ms','Tiếng Mã Lai','ms-MY'],['id','Tiếng Indonesia','id-ID']
+];
+const info=c=>LANGS.find(l=>l[0]===c)||LANGS[1];
+const from=$('trFrom'), to=$('trTo'), input=$('trInput'), msg=$('trMsg');
+
+from.innerHTML='<option value="auto">🔎 Tự nhận biết</option>'+LANGS.map(l=>`<option value="${l[0]}">${l[1]}</option>`).join('');
+to.innerHTML=LANGS.map(l=>`<option value="${l[0]}">${l[1]}</option>`).join('');
+from.value='auto'; to.value='vi';
+
+let last={src:'',srcLang:'en',out:'',outLang:'vi'};
+
+function detect(t){
+  if(/[\u3040-\u30ff]/.test(t)) return 'ja';
+  if(/[\uac00-\ud7af]/.test(t)) return 'ko';
+  if(/[\u4e00-\u9fff]/.test(t)) return 'zh-CN';
+  if(/[\u0e00-\u0e7f]/.test(t)) return 'th';
+  if(/[\u0400-\u04ff]/.test(t)) return 'ru';
+  if(/[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]/i.test(t)) return 'vi';
+  return 'en';
+}
+function setMsg(t,err){ msg.textContent=t||''; msg.className=err?'error':''; }
+
+/* ---------- phát âm (giọng máy + giọng online dự phòng) ---------- */
+let voices=[], token=0, curAudio=null;
+const voiceSel=$('trVoice');
+let prefs={}; try{ prefs=JSON.parse(localStorage.getItem('trVoicePref')||'{}'); }catch(e){}
+const normLang=l=>(l||'').replace('_','-').toLowerCase();
+const vKey=v=>v.name+'|'+v.lang;
+function voicesFor(code){
+  const loc=normLang(info(code)[2]), pre=loc.slice(0,2);
+  return voices.filter(v=>normLang(v.lang).startsWith(pre))
+    .sort((x,y)=>(normLang(y.lang)===loc)-(normLang(x.lang)===loc));
+}
+function loadVoices(){
+  if(!('speechSynthesis' in window)) return;
+  voices=speechSynthesis.getVoices()||[];
+  refreshVoices();
+}
+if('speechSynthesis' in window){
+  loadVoices(); speechSynthesis.onvoiceschanged=loadVoices;
+  let tries=0; const iv=setInterval(()=>{ if(voices.length||++tries>10) clearInterval(iv); else loadVoices(); },400);
+}
+const decodeHtml=t=>{ const x=document.createElement('textarea'); x.innerHTML=t; return x.value; };
+
+/* ô chọn giọng: tự chọn / giọng có trong máy / giọng online */
+function refreshVoices(){
+  const code=to.value, list=voicesFor(code);
+  voiceSel.innerHTML='';
+  const add=(v,t)=>{ const o=document.createElement('option'); o.value=v; o.textContent=t; voiceSel.appendChild(o); };
+  add('auto','⚙️ Tự chọn (khuyên dùng)');
+  list.forEach(v=>add(vKey(v),'🖥️ '+v.name+' ('+v.lang+')'));
+  add('online','☁️ Giọng online (cần Internet)');
+  const p=prefs[code];
+  voiceSel.value=[...voiceSel.options].some(o=>o.value===p)?p:'auto';
+}
+voiceSel.onchange=()=>{
+  prefs[to.value]=voiceSel.value;
+  try{ localStorage.setItem('trVoicePref',JSON.stringify(prefs)); }catch(e){}
+  if(last.out&&last.outLang===to.value) speak(last.out,last.outLang);
+};
+to.addEventListener('change',refreshVoices);
+
+function stopSpeak(){
+  token++;
+  if('speechSynthesis' in window) speechSynthesis.cancel();
+  if(curAudio){ curAudio.pause(); curAudio=null; }
+}
+function chunk(t,max){
+  const sents=t.match(/[^.!?。！？\n]+[.!?。！？]*/g)||[t], out=[]; let cur='';
+  sents.forEach(x=>{ x=x.trim(); if(!x) return;
+    if(cur&&(cur+' '+x).length>max){ out.push(cur); cur=x; } else cur=cur?cur+' '+x:x; });
+  if(cur) out.push(cur);
+  return out.flatMap(p=>{
+    if(p.length<=max) return [p];
+    const r=[]; let c='';
+    p.split(/\s+/).forEach(w=>{ if(c&&(c+' '+w).length>max){ r.push(c); c=w; } else c=c?c+' '+w:w; });
+    if(c) r.push(c); return r;
+  });
+}
+function speakOnline(text,code,slow,my){
+  const parts=chunk(text,180), clients=['tw-ob','gtx']; let i=0, c=0;
+  const play=()=>{
+    if(my!==token||i>=parts.length){ curAudio=null; return; }
+    const a=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client='+clients[c]+'&tl='+encodeURIComponent(code)+'&q='+encodeURIComponent(parts[i]));
+    a.playbackRate=slow?0.65:1;
+    a.onended=()=>{ i++; play(); };
+    a.onerror=()=>{
+      if(my!==token) return;
+      if(c<clients.length-1){ c++; play(); }
+      else{ curAudio=null; setMsg('Giọng online bị chặn khi chạy trên web. Hãy dùng trình duyệt Microsoft Edge (có sẵn giọng Việt) hoặc cài giọng Việt trong Windows rồi chọn ở ô 🎙️ Giọng đọc.',true); }
+    };
+    curAudio=a;
+    a.play().catch(err=>{ if(my===token&&err&&err.name==='NotAllowedError') setMsg('Trình duyệt chặn tự phát âm thanh, hãy bấm 🔊 Nghe bản dịch.',true); });
+  };
+  play();
+}
+function speakLocal(text,code,slow,voice,my){
+  const parts=chunk(text,180); let started=false, failed=false;
+  const fallback=()=>{ if(failed||my!==token) return; failed=true; speechSynthesis.cancel(); speakOnline(text,code,slow,my); };
+  parts.forEach(p=>{
+    const u=new SpeechSynthesisUtterance(p);
+    u.lang=voice?voice.lang:info(code)[2]; if(voice) u.voice=voice;
+    u.rate=slow?0.55:0.9;
+    u.onstart=()=>{ started=true; };
+    u.onerror=e=>{ if(e.error==='canceled'||e.error==='interrupted') return; fallback(); };
+    speechSynthesis.speak(u);
+  });
+  setTimeout(()=>{ if(!started&&!speechSynthesis.speaking) fallback(); },2500);
+}
+function speak(text,code,opts){
+  text=(text||'').trim(); if(!text) return;
+  const slow=!!(opts&&opts.slow);
+  stopSpeak(); const my=token;
+  const pref=prefs[code]||'auto', list=voicesFor(code), hasTTS='speechSynthesis' in window;
+  let voice=null, mode='online';
+  if(pref!=='online'&&hasTTS){
+    voice=pref!=='auto'?list.find(v=>vKey(v)===pref):null;
+    if(!voice&&list.length) voice=list[0];
+    if(voice) mode='local';
+  }
+  if(mode==='online'&&pref==='auto') setMsg('Máy chưa có giọng đọc '+info(code)[1]+', đang dùng giọng online.');
+  // đợi một nhịp sau cancel() để Chrome không bỏ qua lệnh đọc
+  setTimeout(()=>{
+    if(my!==token) return;
+    if(mode==='local') speakLocal(text,code,slow,voice,my); else speakOnline(text,code,slow,my);
+  },120);
+}
+function unlockSpeech(){ // iOS/Safari: "mở khóa" âm thanh ngay trong lúc bấm nút
+  if(!('speechSynthesis' in window)) return;
+  const u=new SpeechSynthesisUtterance(' '); u.volume=0; speechSynthesis.speak(u);
+}
+
+/* ---------- dịch ---------- */
+async function viaMyMemory(text,src,dst){
+  const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+encodeURIComponent(src+'|'+dst));
+  const j=await r.json();
+  if(String(j.responseStatus)!=='200') throw new Error('mymemory '+j.responseStatus);
+  const o=decodeHtml(j.responseData.translatedText||'');
+  if(!o||/MYMEMORY WARNING/i.test(o)) throw new Error('mymemory quota');
+  return o;
+}
+async function viaGoogle(text,src,dst){
+  const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl='+encodeURIComponent(src)+'&tl='+encodeURIComponent(dst)+'&dt=t&q='+encodeURIComponent(text));
+  if(!r.ok) throw new Error('google '+r.status);
+  const j=await r.json();
+  return j[0].map(x=>x[0]).join('');
+}
+async function doTranslate(text,src,dst){
+  const errs=[];
+  for(const fn of [viaMyMemory,viaGoogle]){
+    try{ const o=await fn(text,src,dst); if(o) return o; }catch(e){ errs.push(e); console.warn('Dịch lỗi:',fn.name,e); }
+  }
+  if(errs.every(e=>e instanceof TypeError)) throw new TypeError('blocked');
+  throw new Error('Không dịch được: các dịch vụ dịch đang từ chối hoặc hết lượt hôm nay. Hãy thử lại sau.');
+}
+async function translate(){
+  const text=input.value.trim();
+  if(!text){ setMsg('Hãy gõ từ cần dịch.',true); input.focus(); return; }
+  let src=from.value==='auto'?detect(text):from.value;
+  let dst=to.value;
+  if(src===dst){
+    if(from.value==='auto'){ dst=src==='vi'?'en':'vi'; to.value=dst; } else { setMsg('Ngôn ngữ gốc và ngôn ngữ dịch đang giống nhau.',true); return; }
+  }
+  unlockSpeech();
+  const btn=$('trGo'); btn.disabled=true; setMsg('Đang dịch…');
+  try{
+    const out=await doTranslate(text,src,dst);
+    last={src:text,srcLang:src,out:out,outLang:dst}; refreshVoices();
+    $('trResult').textContent=out; $('trOut').style.display='block'; setMsg('');
+    addHist(last);
+    speak(out,dst);
+  }catch(e){
+    setMsg(e instanceof TypeError?'Không kết nối được dịch vụ dịch: mất mạng, hoặc bị tiện ích chặn quảng cáo / mạng chặn. Hãy thử tắt tiện ích chặn cho trang này.':e.message,true);
+  }finally{ btn.disabled=false; }
+}
+
+/* ---------- lịch sử ---------- */
+let hist=[]; try{ hist=JSON.parse(localStorage.getItem('trHist')||'[]'); }catch(e){}
+function saveHist(){ try{ localStorage.setItem('trHist',JSON.stringify(hist)); }catch(e){} }
+function addHist(h){
+  hist=hist.filter(x=>!(x.src===h.src&&x.outLang===h.outLang));
+  hist.unshift(h); hist=hist.slice(0,12); saveHist(); renderHist();
+}
+function renderHist(){
+  $('trHistWrap').style.display=hist.length?'block':'none';
+  const box=$('trHist'); box.innerHTML='';
+  hist.forEach(h=>{
+    const row=document.createElement('div'); row.className='trh';
+    const s=document.createElement('span'); s.textContent=h.src+' → '; const em=document.createElement('em'); em.textContent=h.out; s.appendChild(em);
+    const b=document.createElement('button'); b.textContent='🔊'; b.title='Nghe bản dịch';
+    b.onclick=e=>{ e.stopPropagation(); speak(h.out,h.outLang); };
+    row.onclick=()=>{ input.value=h.src; from.value=h.srcLang; to.value=h.outLang; last=h; refreshVoices(); $('trResult').textContent=h.out; $('trOut').style.display='block'; setMsg(''); };
+    row.append(s,b); box.appendChild(row);
+  });
+}
+
+$('trGo').onclick=translate;
+input.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); translate(); } });
+$('trSpeak').onclick=()=>speak(last.out,last.outLang);
+$('trSlow').onclick=()=>speak(last.out,last.outLang,{slow:true});
+$('trSpeakSrc').onclick=()=>{ const t=input.value.trim(); if(!t){ setMsg('Hãy gõ từ cần nghe.',true); return; } speak(t,from.value==='auto'?detect(t):from.value); };
+$('trClear').onclick=()=>{ input.value=''; $('trOut').style.display='none'; setMsg(''); input.focus(); };
+$('trSwap').onclick=()=>{
+  const a=from.value==='auto'?last.srcLang:from.value, b=to.value;
+  from.value=b; to.value=a;
+  if(last.out){ input.value=last.out; }
+  refreshVoices();
+  $('trOut').style.display='none';
+};
+$('trHistClear').onclick=()=>{ hist=[]; saveHist(); renderHist(); };
+renderHist();
+refreshVoices();
+
+/* ---------- bảng dịch nổi giữa màn hình ---------- */
+const trModal=$('trModal');
+function openTr(){ trModal.classList.add('open'); setTimeout(()=>input.focus(),60); }
+function closeTr(){ trModal.classList.remove('open'); stopSpeak(); }
+$('trOpenBtn').onclick=openTr;
+$('trClose').onclick=closeTr;
+trModal.addEventListener('click',e=>{ if(e.target===trModal) closeTr(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&trModal.classList.contains('open')) closeTr(); });
+})();
+</script>
+<script>
+/* ===== Video đã tải về máy: thanh điều khiển riêng nằm DƯỚI video.
+        Video YouTube: dùng bộ chơi gốc của YouTube. ===== */
+(function(){
+const $=id=>document.getElementById(id);
+const lv=$('localVideo'), shield=$('shield'), stage=$('stage');
+const bPlay=$('cPlay'), bMute=$('cMute'), seek=$('cSeek'), time=$('cTime'), rateSel=$('cRate'), bFs=$('cFs');
+let dragging=false;
+const isLocal=()=>lv.style.display==='block';
+lv.addEventListener('loadedmetadata',()=>{ lv.playbackRate=+rateSel.value; });
+const fmt=t=>{ t=Math.max(0,Math.floor(t||0)); const h=Math.floor(t/3600), m=Math.floor(t%3600/60), s=t%60;
+  return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0'); };
+
+function tick(){
+  const loc=isLocal();
+  stage.classList.toggle('yt',!loc);          // YouTube: ẩn thanh riêng, dùng thanh của YouTube
+  shield.style.display=loc?'block':'none';
+  if(!loc) return;
+  bPlay.textContent=(!lv.paused&&!lv.ended)?'⏸':'▶';
+  bMute.textContent=lv.muted?'🔇':'🔊';
+  const d=lv.duration||0, c=lv.currentTime||0;
+  time.textContent=fmt(c)+' / '+fmt(d);
+  if(!dragging&&d>0) seek.value=Math.round(c/d*1000);
+}
+setInterval(tick,250);
+
+function toggle(){ lv.paused||lv.ended?lv.play():lv.pause(); setTimeout(tick,60); }
+bPlay.onclick=toggle;
+shield.onclick=toggle;
+bMute.onclick=()=>{ lv.muted=!lv.muted; tick(); };
+rateSel.onchange=()=>{ lv.playbackRate=+rateSel.value; };
+seek.addEventListener('input',()=>{ dragging=true; time.textContent=fmt(seek.value/1000*(lv.duration||0))+' / '+fmt(lv.duration||0); });
+seek.addEventListener('change',()=>{ if(lv.duration>0) lv.currentTime=seek.value/1000*lv.duration; dragging=false; });
+
+function toggleFs(){
+  const fsEl=document.fullscreenElement||document.webkitFullscreenElement;
+  if(fsEl){ (document.exitFullscreen||document.webkitExitFullscreen).call(document); }
+  else{
+    const req=stage.requestFullscreen||stage.webkitRequestFullscreen;
+    if(req) req.call(stage); else if(lv.webkitEnterFullscreen) lv.webkitEnterFullscreen();
+  }
+}
+bFs.onclick=toggleFs;
+shield.ondblclick=toggleFs;
+})();
+</script>
+</body>
+</html>
