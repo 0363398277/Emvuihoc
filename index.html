@@ -311,6 +311,58 @@ iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:18px}
 #dlBar.busy i{width:100%;animation:pulse 1.2s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
 #pwInput{flex:1;min-width:140px;padding:12px;border:2px solid #BBDEFB;border-radius:10px;font-size:15px}
+
+/* ===== Dịch đa ngôn ngữ ===== */
+#trCard{margin-bottom:20px}
+.trrow{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap;align-items:center}
+.trrow select{flex:1;min-width:130px;width:auto}
+.trswap{width:46px;height:46px;border:0;border-radius:50%;background:#E3F2FD;color:#1565C0;font-size:22px;font-weight:700;cursor:pointer}
+.trswap:active{transform:rotate(180deg)}
+#trInput{width:100%;padding:14px;font-size:20px;font-family:inherit;border:2px solid #BBDEFB;border-radius:12px;resize:vertical}
+#trInput:focus{border-color:#2196F3;outline:none;box-shadow:0 0 0 4px rgba(33,150,243,.15)}
+.trbtn{padding:12px 18px;border:0;border-radius:10px;font-size:16px;font-weight:600;color:#fff;cursor:pointer;background:linear-gradient(135deg,#42A5F5,#1E88E5)}
+.trbtn:disabled{opacity:.5;cursor:wait}
+.trgray{background:#78909C}
+.trgreen{background:linear-gradient(135deg,#43A047,#2E7D32)}
+#trResult{margin-top:6px;padding:16px;border-radius:12px;background:#F1F8E9;border-left:5px solid #43A047;font-size:26px;font-weight:700;color:#1B5E20;word-break:break-word}
+#trMsg{min-height:18px;margin-top:8px;font-size:14px;color:#546E7A}
+#trMsg.error{color:#D32F2F}
+.trhead{display:flex;justify-content:space-between;align-items:center;margin:16px 0 6px;font-weight:700;color:#455A64}
+.trhead button{border:0;background:none;color:#78909C;font-size:13px;cursor:pointer;padding:4px 8px}
+.trh{display:flex;align-items:center;gap:8px;padding:8px 12px;margin-top:6px;border-radius:10px;background:#F5F9FF;cursor:pointer}
+.trh span{flex:1;word-break:break-word}
+.trh em{color:#1565C0;font-style:normal;font-weight:700}
+.trh button{border:0;background:#E3F2FD;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:16px}
+@media(max-width:768px){#trResult{font-size:22px}.trbtn{flex:1}}
+
+/* ===== Khung video + thanh điều khiển nằm DƯỚI video (không che hình) ===== */
+#stage{margin-top:18px}
+#screen{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px 12px 0 0;overflow:hidden}
+#screen iframe,#screen #localVideo{position:absolute;inset:0;width:100%;height:100%;margin:0;aspect-ratio:auto;border-radius:0;background:#000}
+#shield{position:absolute;inset:0;z-index:2;cursor:pointer;display:none}
+#ctrl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;background:#12263f;color:#fff;border-radius:0 0 12px 12px}
+#ctrl button,#ctrl select{height:38px;border:0;border-radius:8px;background:#1E88E5;color:#fff;font-size:16px;font-weight:700;cursor:pointer;padding:0 12px}
+#ctrl select{width:auto;padding:0 6px;font-size:14px;background:#2d4666}
+#cTime{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#cSeek{flex:1;min-width:120px;accent-color:#64B5F6}
+#stage:fullscreen{display:flex;flex-direction:column;margin:0;background:#000}
+#stage:fullscreen #screen{flex:1;aspect-ratio:auto;border-radius:0}
+#stage:fullscreen #ctrl{border-radius:0}
+#stage:-webkit-full-screen{display:flex;flex-direction:column;margin:0;background:#000}
+#stage:-webkit-full-screen #screen{flex:1;aspect-ratio:auto;border-radius:0}
+#stage:-webkit-full-screen #ctrl{border-radius:0}
+#stage.yt #screen{border-radius:12px}
+#stage.yt #ctrl{display:none}
+@media(max-width:768px){#cSeek{order:9;flex:1 1 100%}}
+
+/* ===== Nút + bảng dịch nổi giữa màn hình ===== */
+#trOpenBtn{position:fixed;top:12px;right:68px;z-index:90;height:46px;padding:0 18px;border:0;border-radius:23px;background:#fff;color:#1565C0;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:.2s}
+#trOpenBtn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#trModal{display:none;position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.35);align-items:center;justify-content:center;padding:16px}
+#trModal.open{display:flex}
+.tr-box{position:relative;width:100%;max-width:560px;max-height:90vh;overflow:auto;background:#fff;border-radius:18px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.tr-box h3{margin:0 44px 12px 0;color:#1565C0}
+#trClose{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:#ECEFF1;color:#455A64;font-size:18px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -324,6 +376,36 @@ Tiếng Anh 4
 <button onclick="location.href='https://online.flipbuilder.com/sdtta/nhxm/'">📚 Sách học English</button>
 <button onclick="location.href='English_quiz.html'">🎯 Đấu Trường English</button>
 </div>
+<button id="trOpenBtn" title="Dịch từ & nghe phát âm" aria-label="Mở bảng dịch">🌐 Dịch</button>
+<div id="trModal"><div class="tr-box" role="dialog" aria-modal="true" aria-labelledby="trTitle">
+<button id="trClose" aria-label="Đóng">✕</button>
+<h3 id="trTitle">🌐 Dịch từ & nghe phát âm</h3>
+<div class="trrow">
+<select id="trFrom" aria-label="Ngôn ngữ gốc"></select>
+<button id="trSwap" class="trswap" title="Đổi chiều dịch" aria-label="Đổi chiều dịch">⇄</button>
+<select id="trTo" aria-label="Dịch sang"></select>
+</div>
+<textarea id="trInput" rows="2" placeholder="Gõ từ hoặc câu cần dịch (ví dụ: friendly, Thailand, xin chào)…"></textarea>
+<label for="trVoice" style="margin:12px 0 4px">🎙️ Giọng đọc (cho ngôn ngữ dịch sang)</label>
+<select id="trVoice"></select>
+<div class="trrow">
+<button id="trGo" class="trbtn">🔍 Dịch</button>
+<button id="trSpeakSrc" class="trbtn trgray">🔊 Nghe từ gốc</button>
+<button id="trClear" class="trbtn trgray">✕ Xóa</button>
+</div>
+<div id="trOut" style="display:none">
+<div id="trResult"></div>
+<div class="trrow">
+<button id="trSpeak" class="trbtn trgreen">🔊 Nghe bản dịch</button>
+<button id="trSlow" class="trbtn trgreen">🐢 Nghe chậm</button>
+</div>
+</div>
+<div id="trMsg"></div>
+<div id="trHistWrap" style="display:none">
+<div class="trhead">Đã tra gần đây <button id="trHistClear">Xóa lịch sử</button></div>
+<div id="trHist"></div>
+</div>
+</div></div>
 <div class="card">
 <label>Chọn Unit</label>
 <select id="unitSelect"></select>
@@ -331,8 +413,21 @@ Tiếng Anh 4
 </div>
 <button id="videoBtn">🎬 Xem video bài học</button>
 <div id="videoBox" style="display:none;">
-    <iframe id="videoFrame" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-    <video id="localVideo" controls playsinline style="display:none"></video>
+  <div id="stage" class="yt">
+    <div id="screen">
+      <iframe id="videoFrame" allow="encrypted-media; picture-in-picture; fullscreen"></iframe>
+      <video id="localVideo" playsinline style="display:none"></video>
+      <div id="shield" title="Bấm để phát / tạm dừng"></div>
+    </div>
+    <div id="ctrl">
+      <button id="cPlay" aria-label="Phát / Tạm dừng">▶</button>
+      <span id="cTime">0:00 / 0:00</span>
+      <input type="range" id="cSeek" min="0" max="1000" value="0" aria-label="Tua video">
+      <button id="cMute" aria-label="Bật / tắt tiếng">🔊</button>
+      <select id="cRate" aria-label="Tốc độ"><option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option></select>
+      <button id="cFs" aria-label="Toàn màn hình">⛶</button>
+    </div>
+  </div>
 </div>
 
 <div id="modeBar"><span id="modeNote"></span><button id="modeBtn"></button></div>
@@ -724,6 +819,283 @@ document.addEventListener('keydown', e => { if(e.key==='Escape') closeSettings()
   openVideo(); showLink(); renderList();
   if(!serverOn) setTimeout(async () => { if(await loadLibrary()){ showLink(); renderList(); applyMode(); } }, 2500);
 })();
+})();
+</script>
+<script>
+/* ===== Dịch đa ngôn ngữ + phát âm (MyMemory + giọng đọc của trình duyệt) ===== */
+(function(){
+const $=id=>document.getElementById(id);
+const LANGS=[
+ ['vi','Tiếng Việt','vi-VN'],['en','Tiếng Anh','en-GB'],['zh-CN','Tiếng Trung','zh-CN'],
+ ['ja','Tiếng Nhật','ja-JP'],['ko','Tiếng Hàn','ko-KR'],['th','Tiếng Thái','th-TH'],
+ ['fr','Tiếng Pháp','fr-FR'],['de','Tiếng Đức','de-DE'],['es','Tiếng Tây Ban Nha','es-ES'],
+ ['ru','Tiếng Nga','ru-RU'],['ms','Tiếng Mã Lai','ms-MY'],['id','Tiếng Indonesia','id-ID']
+];
+const info=c=>LANGS.find(l=>l[0]===c)||LANGS[1];
+const from=$('trFrom'), to=$('trTo'), input=$('trInput'), msg=$('trMsg');
+
+from.innerHTML='<option value="auto">🔎 Tự nhận biết</option>'+LANGS.map(l=>`<option value="${l[0]}">${l[1]}</option>`).join('');
+to.innerHTML=LANGS.map(l=>`<option value="${l[0]}">${l[1]}</option>`).join('');
+from.value='auto'; to.value='vi';
+
+let last={src:'',srcLang:'en',out:'',outLang:'vi'};
+
+function detect(t){
+  if(/[\u3040-\u30ff]/.test(t)) return 'ja';
+  if(/[\uac00-\ud7af]/.test(t)) return 'ko';
+  if(/[\u4e00-\u9fff]/.test(t)) return 'zh-CN';
+  if(/[\u0e00-\u0e7f]/.test(t)) return 'th';
+  if(/[\u0400-\u04ff]/.test(t)) return 'ru';
+  if(/[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]/i.test(t)) return 'vi';
+  return 'en';
+}
+function setMsg(t,err){ msg.textContent=t||''; msg.className=err?'error':''; }
+
+/* ---------- phát âm (giọng máy + giọng online dự phòng) ---------- */
+let voices=[], token=0, curAudio=null;
+const voiceSel=$('trVoice');
+let prefs={}; try{ prefs=JSON.parse(localStorage.getItem('trVoicePref')||'{}'); }catch(e){}
+const normLang=l=>(l||'').replace('_','-').toLowerCase();
+const vKey=v=>v.name+'|'+v.lang;
+function voicesFor(code){
+  const loc=normLang(info(code)[2]), pre=loc.slice(0,2);
+  return voices.filter(v=>normLang(v.lang).startsWith(pre))
+    .sort((x,y)=>(normLang(y.lang)===loc)-(normLang(x.lang)===loc));
+}
+function loadVoices(){
+  if(!('speechSynthesis' in window)) return;
+  voices=speechSynthesis.getVoices()||[];
+  refreshVoices();
+}
+if('speechSynthesis' in window){
+  loadVoices(); speechSynthesis.onvoiceschanged=loadVoices;
+  let tries=0; const iv=setInterval(()=>{ if(voices.length||++tries>10) clearInterval(iv); else loadVoices(); },400);
+}
+const decodeHtml=t=>{ const x=document.createElement('textarea'); x.innerHTML=t; return x.value; };
+
+/* ô chọn giọng: tự chọn / giọng có trong máy / giọng online */
+function refreshVoices(){
+  const code=to.value, list=voicesFor(code);
+  voiceSel.innerHTML='';
+  const add=(v,t)=>{ const o=document.createElement('option'); o.value=v; o.textContent=t; voiceSel.appendChild(o); };
+  add('auto','⚙️ Tự chọn (khuyên dùng)');
+  list.forEach(v=>add(vKey(v),'🖥️ '+v.name+' ('+v.lang+')'));
+  add('online','☁️ Giọng online (cần Internet)');
+  const p=prefs[code];
+  voiceSel.value=[...voiceSel.options].some(o=>o.value===p)?p:'auto';
+}
+voiceSel.onchange=()=>{
+  prefs[to.value]=voiceSel.value;
+  try{ localStorage.setItem('trVoicePref',JSON.stringify(prefs)); }catch(e){}
+  if(last.out&&last.outLang===to.value) speak(last.out,last.outLang);
+};
+to.addEventListener('change',refreshVoices);
+
+function stopSpeak(){
+  token++;
+  if('speechSynthesis' in window) speechSynthesis.cancel();
+  if(curAudio){ curAudio.pause(); curAudio=null; }
+}
+function chunk(t,max){
+  const sents=t.match(/[^.!?。！？\n]+[.!?。！？]*/g)||[t], out=[]; let cur='';
+  sents.forEach(x=>{ x=x.trim(); if(!x) return;
+    if(cur&&(cur+' '+x).length>max){ out.push(cur); cur=x; } else cur=cur?cur+' '+x:x; });
+  if(cur) out.push(cur);
+  return out.flatMap(p=>{
+    if(p.length<=max) return [p];
+    const r=[]; let c='';
+    p.split(/\s+/).forEach(w=>{ if(c&&(c+' '+w).length>max){ r.push(c); c=w; } else c=c?c+' '+w:w; });
+    if(c) r.push(c); return r;
+  });
+}
+function speakOnline(text,code,slow,my){
+  const parts=chunk(text,180), clients=['tw-ob','gtx']; let i=0, c=0;
+  const play=()=>{
+    if(my!==token||i>=parts.length){ curAudio=null; return; }
+    const a=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client='+clients[c]+'&tl='+encodeURIComponent(code)+'&q='+encodeURIComponent(parts[i]));
+    a.playbackRate=slow?0.65:1;
+    a.onended=()=>{ i++; play(); };
+    a.onerror=()=>{
+      if(my!==token) return;
+      if(c<clients.length-1){ c++; play(); }
+      else{ curAudio=null; setMsg('Giọng online bị chặn khi chạy trên web. Hãy dùng trình duyệt Microsoft Edge (có sẵn giọng Việt) hoặc cài giọng Việt trong Windows rồi chọn ở ô 🎙️ Giọng đọc.',true); }
+    };
+    curAudio=a;
+    a.play().catch(err=>{ if(my===token&&err&&err.name==='NotAllowedError') setMsg('Trình duyệt chặn tự phát âm thanh, hãy bấm 🔊 Nghe bản dịch.',true); });
+  };
+  play();
+}
+function speakLocal(text,code,slow,voice,my){
+  const parts=chunk(text,180); let started=false, failed=false;
+  const fallback=()=>{ if(failed||my!==token) return; failed=true; speechSynthesis.cancel(); speakOnline(text,code,slow,my); };
+  parts.forEach(p=>{
+    const u=new SpeechSynthesisUtterance(p);
+    u.lang=voice?voice.lang:info(code)[2]; if(voice) u.voice=voice;
+    u.rate=slow?0.55:0.9;
+    u.onstart=()=>{ started=true; };
+    u.onerror=e=>{ if(e.error==='canceled'||e.error==='interrupted') return; fallback(); };
+    speechSynthesis.speak(u);
+  });
+  setTimeout(()=>{ if(!started&&!speechSynthesis.speaking) fallback(); },2500);
+}
+function speak(text,code,opts){
+  text=(text||'').trim(); if(!text) return;
+  const slow=!!(opts&&opts.slow);
+  stopSpeak(); const my=token;
+  const pref=prefs[code]||'auto', list=voicesFor(code), hasTTS='speechSynthesis' in window;
+  let voice=null, mode='online';
+  if(pref!=='online'&&hasTTS){
+    voice=pref!=='auto'?list.find(v=>vKey(v)===pref):null;
+    if(!voice&&list.length) voice=list[0];
+    if(voice) mode='local';
+  }
+  if(mode==='online'&&pref==='auto') setMsg('Máy chưa có giọng đọc '+info(code)[1]+', đang dùng giọng online.');
+  // đợi một nhịp sau cancel() để Chrome không bỏ qua lệnh đọc
+  setTimeout(()=>{
+    if(my!==token) return;
+    if(mode==='local') speakLocal(text,code,slow,voice,my); else speakOnline(text,code,slow,my);
+  },120);
+}
+function unlockSpeech(){ // iOS/Safari: "mở khóa" âm thanh ngay trong lúc bấm nút
+  if(!('speechSynthesis' in window)) return;
+  const u=new SpeechSynthesisUtterance(' '); u.volume=0; speechSynthesis.speak(u);
+}
+
+/* ---------- dịch ---------- */
+async function viaMyMemory(text,src,dst){
+  const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+encodeURIComponent(src+'|'+dst));
+  const j=await r.json();
+  if(String(j.responseStatus)!=='200') throw new Error('mymemory '+j.responseStatus);
+  const o=decodeHtml(j.responseData.translatedText||'');
+  if(!o||/MYMEMORY WARNING/i.test(o)) throw new Error('mymemory quota');
+  return o;
+}
+async function viaGoogle(text,src,dst){
+  const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl='+encodeURIComponent(src)+'&tl='+encodeURIComponent(dst)+'&dt=t&q='+encodeURIComponent(text));
+  if(!r.ok) throw new Error('google '+r.status);
+  const j=await r.json();
+  return j[0].map(x=>x[0]).join('');
+}
+async function doTranslate(text,src,dst){
+  const errs=[];
+  for(const fn of [viaMyMemory,viaGoogle]){
+    try{ const o=await fn(text,src,dst); if(o) return o; }catch(e){ errs.push(e); console.warn('Dịch lỗi:',fn.name,e); }
+  }
+  if(errs.every(e=>e instanceof TypeError)) throw new TypeError('blocked');
+  throw new Error('Không dịch được: các dịch vụ dịch đang từ chối hoặc hết lượt hôm nay. Hãy thử lại sau.');
+}
+async function translate(){
+  const text=input.value.trim();
+  if(!text){ setMsg('Hãy gõ từ cần dịch.',true); input.focus(); return; }
+  let src=from.value==='auto'?detect(text):from.value;
+  let dst=to.value;
+  if(src===dst){
+    if(from.value==='auto'){ dst=src==='vi'?'en':'vi'; to.value=dst; } else { setMsg('Ngôn ngữ gốc và ngôn ngữ dịch đang giống nhau.',true); return; }
+  }
+  unlockSpeech();
+  const btn=$('trGo'); btn.disabled=true; setMsg('Đang dịch…');
+  try{
+    const out=await doTranslate(text,src,dst);
+    last={src:text,srcLang:src,out:out,outLang:dst}; refreshVoices();
+    $('trResult').textContent=out; $('trOut').style.display='block'; setMsg('');
+    addHist(last);
+    speak(out,dst);
+  }catch(e){
+    setMsg(e instanceof TypeError?'Không kết nối được dịch vụ dịch: mất mạng, hoặc bị tiện ích chặn quảng cáo / mạng chặn. Hãy thử tắt tiện ích chặn cho trang này.':e.message,true);
+  }finally{ btn.disabled=false; }
+}
+
+/* ---------- lịch sử ---------- */
+let hist=[]; try{ hist=JSON.parse(localStorage.getItem('trHist')||'[]'); }catch(e){}
+function saveHist(){ try{ localStorage.setItem('trHist',JSON.stringify(hist)); }catch(e){} }
+function addHist(h){
+  hist=hist.filter(x=>!(x.src===h.src&&x.outLang===h.outLang));
+  hist.unshift(h); hist=hist.slice(0,12); saveHist(); renderHist();
+}
+function renderHist(){
+  $('trHistWrap').style.display=hist.length?'block':'none';
+  const box=$('trHist'); box.innerHTML='';
+  hist.forEach(h=>{
+    const row=document.createElement('div'); row.className='trh';
+    const s=document.createElement('span'); s.textContent=h.src+' → '; const em=document.createElement('em'); em.textContent=h.out; s.appendChild(em);
+    const b=document.createElement('button'); b.textContent='🔊'; b.title='Nghe bản dịch';
+    b.onclick=e=>{ e.stopPropagation(); speak(h.out,h.outLang); };
+    row.onclick=()=>{ input.value=h.src; from.value=h.srcLang; to.value=h.outLang; last=h; refreshVoices(); $('trResult').textContent=h.out; $('trOut').style.display='block'; setMsg(''); };
+    row.append(s,b); box.appendChild(row);
+  });
+}
+
+$('trGo').onclick=translate;
+input.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); translate(); } });
+$('trSpeak').onclick=()=>speak(last.out,last.outLang);
+$('trSlow').onclick=()=>speak(last.out,last.outLang,{slow:true});
+$('trSpeakSrc').onclick=()=>{ const t=input.value.trim(); if(!t){ setMsg('Hãy gõ từ cần nghe.',true); return; } speak(t,from.value==='auto'?detect(t):from.value); };
+$('trClear').onclick=()=>{ input.value=''; $('trOut').style.display='none'; setMsg(''); input.focus(); };
+$('trSwap').onclick=()=>{
+  const a=from.value==='auto'?last.srcLang:from.value, b=to.value;
+  from.value=b; to.value=a;
+  if(last.out){ input.value=last.out; }
+  refreshVoices();
+  $('trOut').style.display='none';
+};
+$('trHistClear').onclick=()=>{ hist=[]; saveHist(); renderHist(); };
+renderHist();
+refreshVoices();
+
+/* ---------- bảng dịch nổi giữa màn hình ---------- */
+const trModal=$('trModal');
+function openTr(){ trModal.classList.add('open'); setTimeout(()=>input.focus(),60); }
+function closeTr(){ trModal.classList.remove('open'); stopSpeak(); }
+$('trOpenBtn').onclick=openTr;
+$('trClose').onclick=closeTr;
+trModal.addEventListener('click',e=>{ if(e.target===trModal) closeTr(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&trModal.classList.contains('open')) closeTr(); });
+})();
+</script>
+<script>
+/* ===== Video đã tải về máy: thanh điều khiển riêng nằm DƯỚI video.
+        Video YouTube: dùng bộ chơi gốc của YouTube. ===== */
+(function(){
+const $=id=>document.getElementById(id);
+const lv=$('localVideo'), shield=$('shield'), stage=$('stage');
+const bPlay=$('cPlay'), bMute=$('cMute'), seek=$('cSeek'), time=$('cTime'), rateSel=$('cRate'), bFs=$('cFs');
+let dragging=false;
+const isLocal=()=>lv.style.display==='block';
+lv.addEventListener('loadedmetadata',()=>{ lv.playbackRate=+rateSel.value; });
+const fmt=t=>{ t=Math.max(0,Math.floor(t||0)); const h=Math.floor(t/3600), m=Math.floor(t%3600/60), s=t%60;
+  return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0'); };
+
+function tick(){
+  const loc=isLocal();
+  stage.classList.toggle('yt',!loc);          // YouTube: ẩn thanh riêng, dùng thanh của YouTube
+  shield.style.display=loc?'block':'none';
+  if(!loc) return;
+  bPlay.textContent=(!lv.paused&&!lv.ended)?'⏸':'▶';
+  bMute.textContent=lv.muted?'🔇':'🔊';
+  const d=lv.duration||0, c=lv.currentTime||0;
+  time.textContent=fmt(c)+' / '+fmt(d);
+  if(!dragging&&d>0) seek.value=Math.round(c/d*1000);
+}
+setInterval(tick,250);
+
+function toggle(){ lv.paused||lv.ended?lv.play():lv.pause(); setTimeout(tick,60); }
+bPlay.onclick=toggle;
+shield.onclick=toggle;
+bMute.onclick=()=>{ lv.muted=!lv.muted; tick(); };
+rateSel.onchange=()=>{ lv.playbackRate=+rateSel.value; };
+seek.addEventListener('input',()=>{ dragging=true; time.textContent=fmt(seek.value/1000*(lv.duration||0))+' / '+fmt(lv.duration||0); });
+seek.addEventListener('change',()=>{ if(lv.duration>0) lv.currentTime=seek.value/1000*lv.duration; dragging=false; });
+
+function toggleFs(){
+  const fsEl=document.fullscreenElement||document.webkitFullscreenElement;
+  if(fsEl){ (document.exitFullscreen||document.webkitExitFullscreen).call(document); }
+  else{
+    const req=stage.requestFullscreen||stage.webkitRequestFullscreen;
+    if(req) req.call(stage); else if(lv.webkitEnterFullscreen) lv.webkitEnterFullscreen();
+  }
+}
+bFs.onclick=toggleFs;
+shield.ondblclick=toggleFs;
 })();
 </script>
 </body>
