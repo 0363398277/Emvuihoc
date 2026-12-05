@@ -1162,7 +1162,7 @@ function applyMode(){
   $('dlCard').style.display = (canDl && unlocked) ? "" : "none";
   $('unlockBox').style.display = (canDl && !unlocked) ? "" : "none";
   note.textContent = useLocal ? "💾 Đang phát video đã tải trên máy" :
-    (serverOn ? "" : "ℹ️ Chưa kết nối máy chủ tải (chạy start.bat để tải video về máy).");
+    (serverOn ? "" : "");
   mb.style.display = hasLocal ? "inline-block" : "none";
   mb.textContent = useLocal ? "🌐 Xem bằng link YouTube" : "💾 Xem bản đã tải";
 }
