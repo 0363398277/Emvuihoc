@@ -356,8 +356,9 @@ iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:18px}
 @media(max-width:768px){#cSeek{order:9;flex:1 1 100%}}
 
 /* ===== Nút + bảng dịch nổi giữa màn hình ===== */
-#trOpenBtn{position:fixed;top:12px;right:68px;z-index:90;height:46px;padding:0 18px;border:0;border-radius:23px;background:#fff;color:#1565C0;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:.2s}
-#trOpenBtn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#trOpenBtn{position:fixed;top:12px;left:12px;z-index:90;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:#fff;color:#1565C0;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:.3s}
+#trOpenBtn:hover{transform:rotate(-60deg);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#trOpenBtn:active{transform:rotate(-60deg) scale(.92)}
 #trModal{display:none;position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.35);align-items:center;justify-content:center;padding:16px}
 #trModal.open{display:flex}
 .tr-box{position:relative;width:100%;max-width:560px;max-height:90vh;overflow:auto;background:#fff;border-radius:18px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
@@ -416,7 +417,7 @@ Tiếng Anh 4
 <button onclick="location.href='https://online.flipbuilder.com/sdtta/nhxm/'">📚 Sách học English</button>
 <button onclick="location.href='English_quiz.html'">🎯 Đấu Trường English</button>
 </div>
-<button id="trOpenBtn" title="Dịch từ & nghe phát âm" aria-label="Mở bảng dịch">🌐 Dịch</button>
+<button id="trOpenBtn" title="Dịch từ & nghe phát âm" aria-label="Mở bảng dịch">🌐</button>
 <div id="trModal"><div class="tr-box" role="dialog" aria-modal="true" aria-labelledby="trTitle">
 <button id="trClose" aria-label="Đóng">✕</button>
 <h3 id="trTitle">🌐 Dịch từ & nghe phát âm</h3>
