@@ -252,6 +252,12 @@
     '.ttsx-p{position:fixed;display:none;z-index:2147483647;right:12px;bottom:12px;width:340px;max-width:calc(100vw - 24px);max-height:82vh;overflow:auto;background:#fff;color:#222;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:14px;font:14px/1.4 Arial,sans-serif;box-sizing:border-box;}' +
     '.ttsx-p *{box-sizing:border-box;font-family:Arial,sans-serif;}' +
     '.ttsx-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:15px;}' +
+    '.ttsx-p .ttsx-h{position:sticky;top:-14px;background:#fff;margin:-14px -14px 8px;padding:14px 14px 6px;z-index:1;}' +
+    '.ttsx-ld{position:relative;color:transparent!important;}' +
+    '.ttsx-ld::after,.ttsx-wait::before{content:"";width:18px;height:18px;border:3px solid rgba(128,128,128,.35);border-top-color:#ffb300;border-radius:50%;animation:ttsx-spin .8s linear infinite;box-sizing:border-box;}' +
+    '.ttsx-ld::after{position:absolute;left:calc(50% - 9px);top:calc(50% - 9px);}' +
+    '.ttsx-wait::before{display:inline-block;vertical-align:middle;margin-right:8px;}' +
+    '@keyframes ttsx-spin{to{transform:rotate(360deg);}}' +
     '.ttsx-x{border:0;background:#eceff1;border-radius:6px;width:28px;height:28px;cursor:pointer;font-size:14px;}' +
     '.ttsx-p label{display:block;margin:10px 0 0;font-size:13px;color:#455a64;font-weight:bold;}' +
     '.ttsx-p select{display:block;width:100%;margin-top:4px;padding:7px;border:1px solid #b0bec5;border-radius:6px;font-size:14px;background:#fff;color:#222;}' +
@@ -293,7 +299,7 @@
   toastEl.className = 'ttsx-t';
 
   root.appendChild(group); root.appendChild(panel); root.appendChild(toastEl);
-  document.body.appendChild(root);
+  document.documentElement.appendChild(root); /* ngoài <body> để không bị phóng to theo trang */
 
   function $k(k){ return panel.querySelector('[data-k="' + k + '"]'); }
   function opt(sel, value, label, selected){
@@ -339,7 +345,7 @@
 
   /* ================= Phát âm ================= */
   var TL = {vi: 'vi', en: 'en', zh: 'zh-CN', ja: 'ja', ko: 'ko', fr: 'fr', es: 'es', de: 'de', ru: 'ru', th: 'th', ar: 'ar', hi: 'hi'};
-  var session = 0, speaking = false, lastText = '', timer = null, held = [], replay = null, panelOpen = false, curAudio = null;
+  var session = 0, speaking = false, lastText = '', timer = null, held = [], replay = null, panelOpen = false, curAudio = null, loading = false;
 
   function langName(b){
     for(var i = 0; i < LANGS.length; i++){ if(LANGS[i][0] === b) return LANGS[i][1]; }
@@ -347,13 +353,18 @@
   }
   function setIcon(){
     btn.textContent = speaking ? '\u23F9' : '\uD83D\uDD0A';
-    btn.title = speaking ? 'Dừng đọc' : 'Nghe đọc đoạn đã chọn';
+    var wait = speaking && loading;
+    btn.title = wait ? 'Đang tải âm thanh… (bấm để hủy)' : (speaking ? 'Dừng đọc' : 'Nghe đọc đoạn đã chọn');
+    [btn, root.querySelector('[data-a="trspeak"]'), root.querySelector('[data-a="test"]')].forEach(function(el){
+      if(el) el.classList.toggle('ttsx-ld', wait);
+    });
   }
+  function setLoading(v){ loading = v; setIcon(); }
   function stopNow(){
     session++;
     try{ synth.cancel(); }catch(e){}
     if(curAudio){ try{ curAudio.pause(); }catch(e){} curAudio = null; }
-    speaking = false; held = []; setIcon();
+    speaking = false; loading = false; held = []; setIcon();
   }
   /* iOS/Safari: "mở khóa" âm thanh ngay trong lúc bấm nút */
   function unlock(){
@@ -395,6 +406,8 @@
       }
       a.volume = prefs.volume;
       a.playbackRate = Math.min(2, Math.max(0.5, prefs.rate / 0.9));
+      a.onplaying = function(){ if(my === session) setLoading(false); };
+      a.onwaiting = function(){ if(my === session) setLoading(true); };
       a.onended = function(){ fin(true); };
       a.onerror = function(){ fin(false); };
       curAudio = a;
@@ -423,7 +436,7 @@
       if(finished) return; finished = true; clear();
       if(my === session){ try{ synth.cancel(); }catch(e){} fail(); }
     }
-    u.onstart = function(){ started = true; };
+    u.onstart = function(){ started = true; if(my === session) setLoading(false); };
     u.onend = fin;
     u.onerror = function(e){
       if(e && (e.error === 'canceled' || e.error === 'interrupted')) fin(); else bad();
@@ -439,8 +452,9 @@
     var i = 0;
     function next(ok){
       if(my !== session) return;
-      if(ok === false || i >= items.length){ speaking = false; setIcon(); return; }
+      if(ok === false || i >= items.length){ speaking = false; loading = false; setIcon(); return; }
       var item = items[i++], eng = engineFor(item.lang);
+      setLoading(true);
       if(eng.voice){
         playLocal(item, eng.voice, my, function(){ next(true); }, function(){ playOnline(item, my, next); });
       } else {
@@ -454,7 +468,7 @@
     stopNow();
     if(!items.length) return;
     var my = session;
-    speaking = true; setIcon();
+    speaking = true; loading = true; setIcon();
     unlock();
     items.forEach(function(it){
       var b = baseOf(it.lang);
@@ -582,20 +596,25 @@
 
   function closeTr(){
     if(!trOpen) return;
-    trOpen = false; trToken++;
+    trOpen = false; trToken++; trBusy(false);
     trCard.style.display = 'none';
     later();
+  }
+  function trBusy(v){
+    trBtn.classList.toggle('ttsx-ld', v);
+    $t('trout').classList.toggle('ttsx-wait', v);
   }
   function showOut(text, isErr){
     var o = $t('trout');
     o.textContent = text; o.className = 'ttsx-trout' + (isErr ? ' err' : '');
+    trBusy(false);
   }
   function runTr(){
     if(!trSrc) return;
     var from = trDetect(trSrc), to = trSel.value;
     if(from === to){ to = (from === 'vi') ? 'en' : 'vi'; trSel.value = to; }
     var my = ++trToken;
-    trOutText = ''; showOut('Đang dịch…');
+    trOutText = ''; showOut('Đang dịch…'); trBusy(true);
     trTranslate(trSrc, from, to).then(function(out){
       if(my !== trToken) return;
       trOutText = out; trOutLang = to; showOut(out);
@@ -642,7 +661,8 @@
   ['mouseup', 'keyup', 'touchend'].forEach(function(n){
     trCard.addEventListener(n, function(e){ e.stopPropagation(); });
   });
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeTr(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ closeTr(); if(panelOpen) openPanel(false); } });
+  document.addEventListener('pointerdown', function(e){ if(panelOpen && !root.contains(e.target)) openPanel(false); });
 
   var restartTimer = null;
   function changed(restart){
