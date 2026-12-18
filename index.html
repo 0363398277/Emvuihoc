@@ -404,6 +404,15 @@ iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:18px}
 .lg.c2 .lg-menu button{color:#1B5E20}
 .lg.c2 .lg-menu button:hover{background:#E8F5E9}
 @media(max-width:768px){.lg-head{font-size:14px;padding:10px 12px}.lg-menu{max-width:86vw}}
+
+/* ===== Nút trong Cài đặt ===== */
+.setrow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.setbtn{flex:1 1 180px;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 18px;border:0;border-radius:12px;color:#fff;font-size:16px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#42A5F5,#1E88E5);box-shadow:0 4px 12px rgba(30,136,229,.28);transition:.2s}
+.setbtn.th{background:linear-gradient(135deg,#66BB6A,#2E7D32);box-shadow:0 4px 12px rgba(46,125,50,.28)}
+.setbtn:hover{transform:translateY(-2px)}
+.setbtn:active{transform:scale(.97)}
+.setbtn i{font-style:normal;font-size:13px;transition:transform .2s}
+.setbtn.open i{transform:rotate(180deg)}
 </style>
 </head>
 <body>
@@ -497,13 +506,19 @@ Tiếng Anh 4
 <div id="settingsModal"><div class="modal-box">
 <button id="closeSettings" aria-label="Đóng">✕</button>
 <div class="dl">
-  <h3>⚙️ Cài đặt · 🎞️ Video đã tải</h3>
-  <div id="folderInfo"></div>
-  <div class="dlrow" style="margin-top:0">
-    <button id="reloadLib" class="gray">🔄 Làm mới</button>
+  <h3>⚙️ Cài đặt</h3>
+  <div class="setrow">
+    <button id="libToggle" class="setbtn" aria-expanded="false">🎞️ Video đã tải <i>▼</i></button>
+    <button id="thBtn" class="setbtn th" onclick="location.href='TH.html'">💻 Tin học</button>
   </div>
-  <div id="libList"></div>
-  <div id="localPlayer"></div>
+  <div id="libWrap" style="display:none">
+    <div id="folderInfo"></div>
+    <div class="dlrow" style="margin-top:0">
+      <button id="reloadLib" class="gray">🔄 Làm mới</button>
+    </div>
+    <div id="libList"></div>
+    <div id="localPlayer"></div>
+  </div>
 </div>
 </div></div>
 
@@ -1266,7 +1281,9 @@ $('reloadLib').onclick = async () => { await loadLibrary(); renderList(); applyM
 
 // ---------- Cài đặt (cửa sổ) ----------
 const modal=$('settingsModal');
-$('settingsBtn').onclick = async () => { modal.classList.add('open'); await loadLibrary(); renderList(); applyMode(); };
+function setLib(open){ $('libWrap').style.display=open?'block':'none'; $('libToggle').classList.toggle('open',open); $('libToggle').setAttribute('aria-expanded',open); }
+$('libToggle').onclick = () => setLib($('libWrap').style.display==='none');
+$('settingsBtn').onclick = async () => { setLib(false); modal.classList.add('open'); await loadLibrary(); renderList(); applyMode(); };
 function closeSettings(){
   modal.classList.remove('open');
   const m=$('localPlayer').querySelector('video,audio'); if(m) m.pause();
