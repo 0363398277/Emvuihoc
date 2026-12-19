@@ -17,7 +17,8 @@ h2{font-size:20px;margin:0 0 12px}
 .sub h3{margin:0;font-size:22px;color:var(--c)}
 .sub p{margin:2px 0 0;color:var(--mut);font-size:14px}
 .go{margin-left:auto;flex:none;background:var(--c);color:#fff;font-weight:700;padding:10px 20px;border-radius:12px}
-.en{--c:#2563eb;--c2:#dbeafe}.th{--c:#4f46e5;--c2:#e0e7ff}.cn{--c:#16a34a;--c2:#dcfce7}
+.en{--c:#2563eb;--c2:#dbeafe}.th{--c:#4f46e5;--c2:#e0e7ff}.cn{--c:#16a34a;--c2:#dcfce7}.kh{--c:#0891b2;--c2:#cffafe}.l3{--c:#0d9488;--c2:#ccfbf1}.l4{--c:#4f46e5;--c2:#e0e7ff}.l5{--c:#ea580c;--c2:#ffedd5}
+.ic.num{font-weight:800;color:var(--c);font-size:36px}.back{display:inline-block;margin:0 0 14px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer;color:var(--ink)}.back:hover{border-color:#4f46e5;color:#4f46e5}
 
 .logo{display:block;margin:0 auto 18px;width:220px;max-width:70%;height:auto}
 footer{text-align:center;color:var(--mut);font-size:13px;margin-top:28px}
@@ -25,17 +26,33 @@ footer{text-align:center;color:var(--mut);font-size:13px;margin-top:28px}
 </style></head><body>
 <main class="w">
 <canvas id="logo" class="logo" role="img" aria-label="Logo An Long Châu: cuốn sách mở và cây bút lông"></canvas>
-<section class="hero"><h1>Học tập thật vui 🌟</h1><p>Chọn môn em muốn ôn hôm nay, luyện từng câu và thi thử nhé!</p></section>
-<h2>Chọn môn học</h2>
-<div class="list">
-<a class="sub en" href="Tieng_Anh.html"><span class="ic">🔤</span><div><h3>Tiếng Anh</h3><p>Ôn từ vựng, ngữ pháp và làm bài thi thử</p></div><span class="go">Bắt đầu</span></a>
-<a class="sub th" href="Tin_Hoc.html"><span class="ic">💻</span><div><h3>Tin học</h3><p>Máy tính, chuột, bàn phím, thư mục và tệp</p></div><span class="go">Bắt đầu</span></a>
-<a class="sub cn" href="Cong_Nghe.html"><span class="ic">🌱</span><div><h3>Công nghệ</h3><p>Trồng và chăm sóc hoa, cây cảnh trong chậu</p></div><span class="go">Bắt đầu</span></a>
-</div>
-<footer>Đặt file index.html cùng thư mục với Tieng_Anh.html, Tin_Hoc.html và Cong_Nghe.html</footer>
+<section class="hero"><h1>Học tập thật vui 🌟</h1><p>Chọn lớp, rồi chọn môn em muốn ôn hôm nay, luyện từng câu và thi thử nhé!</p></section>
+<div id="view"></div>
+<footer>Đặt file index.html cùng thư mục với Tieng_Anh.html, Tin_Hoc.html, Cong_Nghe.html và Khoa_Hoc.html</footer>
 </main>
 
 <script>
+
+/* ---- Chọn lớp -> chọn môn ---- */
+const SB={
+ en:{t:'Tiếng Anh',d:'Ôn từ vựng, ngữ pháp và làm bài thi thử',i:'🔤',u:()=>'Tieng_Anh.html'},
+ th:{t:'Tin học',d:g=>g==3?'Thông tin, máy tính, chuột, bàn phím, thư mục và tệp':'Ôn thi học kì 1: luyện tập, thi thử, tự luận và thực hành',i:'💻',u:g=>'Tin_Hoc.html#'+g},
+ cn:{t:'Công nghệ',d:'Trồng và chăm sóc hoa, cây cảnh trong chậu',i:'🌱',u:()=>'Cong_Nghe.html'},
+ kh:{t:'Khoa học',d:'Nước, không khí, ánh sáng, âm thanh, nhiệt, thực vật và động vật',i:'🔬',u:()=>'Khoa_Hoc.html'}
+};
+const CL={3:['th'],4:['en','th','cn','kh'],5:['th']};
+const $v=document.getElementById('view');
+function show(){
+ const m=/^#lop([345])$/.exec(location.hash),g=m&&+m[1];
+ if(!g){
+  $v.innerHTML='<h2>Chọn lớp của em</h2><div class="list">'+Object.keys(CL).map(k=>`<a class="sub l${k}" href="#lop${k}"><span class="ic num">${k}</span><div><h3>Lớp ${k}</h3><p>${CL[k].length} môn: ${CL[k].map(x=>SB[x].t).join(', ')}</p></div><span class="go">Chọn lớp</span></a>`).join('')+'</div>';
+ }else{
+  $v.innerHTML=`<a class="back" href="#">⬅ Chọn lớp khác</a><h2>Lớp ${g} – Chọn môn học</h2><div class="list">`+CL[g].map(x=>{const s=SB[x],d=typeof s.d=='function'?s.d(g):s.d;return `<a class="sub ${x}" href="${s.u(g)}"><span class="ic">${s.i}</span><div><h3>${s.t}</h3><p>${d}</p></div><span class="go">Bắt đầu</span></a>`}).join('')+'</div>';
+ }
+ scrollTo(0,0);
+}
+addEventListener('hashchange',show);show();
+
 /* Vẽ lại logo An Long Châu bằng canvas (toạ độ gốc 1020 x 788) */
 function drawLogo(cv,cssW){
  const W=1020,H=788,dpr=window.devicePixelRatio||1,k=cssW*dpr/W;

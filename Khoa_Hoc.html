@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khoa học Vui – Ôn thi Khoa học lớp 4</title>
+<style>
+:root{--c:#4f46e5;--c2:#e0e7ff;--ink:#1e293b;--mut:#64748b;--bg:#f4f6fb;--ok:#16a34a;--no:#dc2626;--line:#e2e8f0;--r:16px}
+body.g3{--c:#0d9488;--c2:#ccfbf1}body.g4{--c:#4f46e5;--c2:#e0e7ff}body.g5{--c:#ea580c;--c2:#ffedd5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.w{max-width:960px;margin:0 auto;padding:0 16px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar{display:flex;justify-content:space-between;align-items:center;height:58px}
+.brand{cursor:pointer;display:flex;align-items:center;gap:8px;font-size:18px}.brand small{color:var(--mut);margin-left:4px}
+.pill{background:var(--c2);color:var(--c);font-weight:700;padding:4px 14px;border-radius:99px}
+main{padding:20px 16px 60px}h1,h2,h3,h4{line-height:1.25;margin:0 0 10px}h2{font-size:20px;margin-top:26px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}button:disabled{opacity:.45;cursor:default}
+.hero{background:linear-gradient(135deg,#4338ca,#0ea5e9);color:#fff;border-radius:24px;padding:36px 28px;margin-bottom:8px}
+.hero h1{font-size:34px}.hero p{max-width:520px;opacity:.92;margin:0}
+.gc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.gcard{background:#fff;border:2px solid var(--line);border-radius:20px;padding:20px;text-align:left;transition:.2s;display:block}
+.gcard:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 10px 24px #0001}
+.gcard.g3{--c:#0d9488}.gcard.g4{--c:#4f46e5}.gcard.g5{--c:#ea580c}
+.ic{font-size:34px}.gcard h3{font-size:24px;color:var(--c);margin:6px 0 2px}.gcard p{margin:0 0 14px;color:var(--mut);font-size:14px;min-height:42px}
+.bar2{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:4px 0}.bar2 i{display:block;height:100%;background:var(--c);border-radius:9px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:10px}.feat div{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line)}.feat b{display:block}.feat span{color:var(--mut);font-size:14px}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:12px}.top h1{margin:0;font-size:26px}
+.ghost{border:1.5px solid var(--line);background:#fff;padding:8px 16px;border-radius:12px;font-weight:600}.ghost:hover:not(:disabled){border-color:var(--c);color:var(--c)}
+.pri{background:var(--c);color:#fff;padding:10px 22px;border-radius:12px;font-weight:700}.pri:hover:not(:disabled){filter:brightness(1.1)}.big{padding:14px 34px;font-size:18px;margin-top:10px}
+.tabs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);padding:6px;border-radius:16px;margin-bottom:16px;overflow-x:auto}
+.tabs button{flex:1;padding:10px 14px;border-radius:11px;font-weight:600;white-space:nowrap;color:var(--mut)}.tabs .on{background:var(--c);color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.ctr .chips{justify-content:center}
+.chips button{padding:6px 14px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-size:14px;font-weight:600}.chips .on{background:var(--c2);border-color:var(--c);color:var(--c)}
+.grid{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.grid button{width:38px;height:38px;border-radius:10px;background:#fff;border:1.5px solid var(--line);font-weight:700;font-size:14px}
+.grid .cur{border-color:var(--c);box-shadow:0 0 0 3px var(--c2)}.grid .ok{background:var(--ok);border-color:var(--ok);color:#fff}.grid .no{background:var(--no);border-color:var(--no);color:#fff}.grid .dn{background:var(--c);border-color:var(--c);color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:16px}.ctr{text-align:center}
+.qh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.mut{color:var(--mut);font-size:14px}
+.lv{font-size:13px;font-weight:700;padding:3px 12px;border-radius:99px}.l1{background:#dcfce7;color:#15803d}.l2{background:#fef3c7;color:#b45309}.l3{background:#fee2e2;color:#b91c1c}
+.st{font-size:18px;font-weight:600;margin:0 0 10px}.st.x{font-weight:400;font-size:16px}
+figure{margin:10px 0;text-align:center}figure img{max-width:100%;max-height:340px;border-radius:12px;border:1px solid var(--line);cursor:zoom-in;background:#fff}
+.cap{color:var(--mut);font-size:13px;font-style:italic;text-align:center;margin:0 0 10px}
+.opts{display:grid;gap:10px;margin-top:12px}.opt{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;transition:.15s}
+.opt b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--c2);color:var(--c);display:grid;place-items:center}
+.opt:hover:not(:disabled){border-color:var(--c);background:var(--c2)}.opt.sel{border-color:var(--c);background:var(--c2)}.opt.sel b{background:var(--c);color:#fff}
+.opt.ok{border-color:var(--ok);background:#dcfce7;opacity:1}.opt.ok b{background:var(--ok);color:#fff}.opt.no{border-color:var(--no);background:#fee2e2;opacity:1}.opt.no b{background:var(--no);color:#fff}
+.fb{margin-top:14px;padding:12px 16px;border-radius:12px;font-weight:600}.fb.ok{background:#dcfce7;color:#166534}.fb.no{background:#fee2e2;color:#991b1b}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 16px}.ctr .nav{justify-content:center}
+.exbar{position:sticky;top:58px;z-index:4;display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 14px;margin-bottom:12px}#tm{font-size:20px;color:var(--c)}
+.score{font-size:22px;color:var(--mut)}.score b{font-size:64px;color:var(--c)}.big-e{font-size:60px}
+.lvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;max-width:520px;margin:12px auto}
+textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:12px;padding:10px;font:inherit;margin:10px 0;resize:vertical}textarea:focus{outline:0;border-color:var(--c)}
+.sol{display:none;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:12px 18px;margin-top:12px}.sol.open{display:block}.sol p{margin:6px 0}.sol h4{color:#166534}
+.steps h5{margin:14px 0 4px;color:var(--c)}.step{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1.5px solid var(--line);border-radius:12px;margin:6px 0;cursor:pointer}.step input{margin-top:6px;width:18px;height:18px;accent-color:var(--c)}.step:has(input:checked){background:#f0fdf4;border-color:#86efac;text-decoration:line-through;color:var(--mut)}
+.note{background:#fffbeb;border-left:4px solid #f59e0b;padding:8px 12px;border-radius:8px;margin:8px 0;font-size:15px}
+.card.fin{border-color:var(--ok)}details{margin-top:12px}summary{cursor:pointer;font-weight:700;color:var(--c)}details p{margin:6px 0}
+#zm{display:none;position:fixed;inset:0;background:#000c;z-index:20;place-items:center;padding:20px;cursor:zoom-out}#zm.on{display:grid}#zm img{max-width:100%;max-height:100%;border-radius:12px;background:#fff}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}footer button{text-decoration:underline;font-size:13px;color:var(--mut)}
+@media(max-width:560px){.hero h1{font-size:26px}.st{font-size:17px}.card{padding:16px}.tabs button{padding:9px 10px;font-size:14px}.top h1{font-size:21px}}
+@media print{header,.tabs,.nav,footer,.exbar{display:none}}
+
+:root{--c:#16a34a;--c2:#dcfce7}
+body.d1{--c:#16a34a;--c2:#dcfce7}body.d2{--c:#db2777;--c2:#fce7f3}body.d3{--c:#0d9488;--c2:#ccfbf1}body.d4{--c:#ea580c;--c2:#ffedd5}body.d5{--c:#7c3aed;--c2:#ede9fe}body.d6{--c:#2563eb;--c2:#dbeafe}body.d7{--c:#d97706;--c2:#fef3c7}
+.hero{background:linear-gradient(135deg,#0369a1,#7c3aed)}
+.grid .pt{background:#f59e0b;border-color:#f59e0b;color:#fff}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.bank span{background:var(--c2);color:var(--c);font-weight:700;padding:4px 14px;border-radius:99px;font-size:15px}
+.fl{line-height:2.4}.fl b{color:var(--c);margin-left:4px}
+.bl{font:inherit;padding:5px 10px;border:2px solid var(--line);border-radius:10px;margin:0 4px;background:#fff;max-width:100%;color:var(--ink)}
+.bl:focus{outline:0;border-color:var(--c)}.bl.ok{border-color:var(--ok);background:#dcfce7}.bl.no{border-color:var(--no);background:#fee2e2}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}.mrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.mB div{padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}.mB b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--c2);color:var(--c);margin-right:6px}
+.tfr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}.tfb{display:flex;gap:8px;flex:none}
+.tfx{width:46px;height:42px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:18px}
+.tfx.sel{border-color:var(--c);background:var(--c2);color:var(--c)}.tfx.ok{border-color:var(--ok);background:#dcfce7;color:var(--ok);opacity:1}.tfx.no{border-color:var(--no);background:#fee2e2;color:var(--no);opacity:1}
+@media(max-width:560px){.mt{grid-template-columns:1fr}.tfr{flex-direction:column;align-items:flex-start}}
+.hb{display:flex;gap:8px;align-items:center}a.ghost{text-decoration:none;color:inherit;display:inline-block}@media(max-width:560px){.brand small{display:none}.hb .ghost{padding:6px 10px;font-size:14px}}
+</style></head><body>
+<header><div class="w bar"><div class="brand" onclick="go('home')">🔬 <b>Khoa học Vui</b><small>Lớp 4</small></div><div class="hb"><a class="ghost" id="mb" href="index.html#lop4">⬅ Menu chính</a><div id="hr"></div></div></div></header>
+<main class="w" id="app"></main>
+<footer>Nội dung theo 7 đề ôn tập Khoa học lớp 4 – Nước, không khí, ánh sáng, âm thanh, nhiệt, thực vật và động vật<br><button onclick="if(confirm('Xoá toàn bộ tiến độ đã lưu?')){ST={q:{},best:{}};S.ans={};S.rev={};save();go('home')}">Xoá tiến độ học</button></footer>
+<script>
+const INTRO="Chọn từ trong ngoặc điền vào chỗ trống cho phù hợp:";
+const NOI="Nối mỗi hiện tượng, vật ở cột A với đặc điểm hoặc giải thích phù hợp ở cột B.";
+const TF1="Đúng ghi Đ, sai ghi S vào ô trống:";
+const TFK="Đúng ghi Đ, sai ghi S vào ô trống về việc bảo vệ bầu không khí trong lành:";
+const QM=["Những việc làm nào sau đây giúp bảo vệ mắt?",["Không học, đọc sách ở nơi thiếu ánh sáng.","Không học, đọc sách ở nơi có ánh sáng quá mạnh.","Không nhìn quá gần, quá lâu vào màn hình điện thoại, máy tính, ti vi.","Cả A, B, C."],"D"];
+const QC=["Vì sao khi nuôi cá trong bể kính, người ta thường dùng máy sục khí?",["Để cá có thêm thức ăn trong nước.","Để cá không cần uống nước nữa.","Để cung cấp thêm khí ô-xi cho cá hô hấp.","Để nước trong bể luôn nóng lên."],"C"];
+const QD=["Vật nào sau đây tự phát ra ánh sáng?",["Bóng đèn điện đang sáng.","Chiếc gương trên bàn học.","Quyển sách đặt gần cửa sổ.","Mặt Trăng vào ban đêm."],"A"];
+const QT=["Thực vật cần những yếu tố nào để sống và phát triển?",["Nước, không khí, ánh sáng và nhiệt độ thích hợp.","Chỉ cần nước.","Chỉ cần ánh sáng.","Chỉ cần không khí."],"A"];
+const QK=["Nhiệt kế dùng để đo:",["Mức độ nặng, nhẹ của vật.","Mức độ nóng, lạnh của vật.","Mức độ dài, ngắn của vật.","Mức độ cao, thấp của vật."],"B"];
+const M2={A:["Mặt trống rung khi được gõ.","Nghe được tiếng chuông từ xa.","Áp tai vào mặt bàn, nghe được tiếng bạn gõ ở đầu bàn bên kia.","Đứng càng xa, nghe tiếng chuông càng nhỏ."],B:["Âm thanh có thể truyền qua chất rắn.","Vật rung động phát ra âm thanh.","Ở càng xa nguồn âm, nghe âm thanh càng nhỏ.","Âm thanh truyền qua không khí."],a:"BDAC"};
+const MB=["Giúp con người nhìn rõ mọi vật, nhận biết hình ảnh, màu sắc.","Là vật được chiếu sáng.","Giúp con người giao tiếp, thưởng thức âm nhạc."];
+const FQ={b:["quang hợp","hô hấp","thoát hơi nước"],a:["quang hợp","hô hấp"]};
+const RAW={
+1:{m:[
+["Nội dung nào dưới đây là sai?",["Nước có thể thấm qua một số vật.","Con người chỉ cần thức ăn để sống.","Nước không có hình dạng nhất định mà có hình dạng của vật chứa nó.","Có thể dùng giấy vệ sinh hoặc vải bông để thấm nước."],"B"],
+["Việc làm nào dưới đây không làm ô nhiễm nguồn nước?",["Xả rác bừa bãi xuống ao, hồ.","Sử dụng thuốc trừ sâu hoá học trong nông nghiệp.","Nước thải từ nhà máy chưa qua xử lí thải xuống sông, biển.","Sử dụng xe đạp làm phương tiện giao thông."],"D"],
+["Không khí có ở đâu?",["Có ở xung quanh chúng ta.","Chỉ có ở dưới biển.","Chỉ có ở trong lòng đất.","Chỉ có ở trên mặt đất."],"A"],
+["Vì sao trước khi bão đến, cần cưa bớt những cành cây to gần nhà?",["Để cây mau lớn hơn.","Để lấy củi đun nấu.","Để cây không bị gãy, đổ đè lên nhà cửa và con người.","Để bão yếu đi."],"C"],
+["Ta nhìn thấy các vật là nhờ:",["Ánh sáng truyền từ không khí đến các vật.","Ánh sáng từ các vật truyền tới mắt.","Ánh sáng truyền từ mắt đến các vật.","Ánh sáng từ nước truyền vào mắt."],"B"],
+["Nhiệt độ cho ta biết:",["Mức độ nặng, nhẹ của vật.","Mức độ nóng, lạnh của vật.","Mức độ dài, ngắn của vật.","Mức độ cao, thấp của vật."],"B"],
+["Vì sao mùa đông mặc áo len, ta thấy ấm hơn?",["Vì len dẫn nhiệt tốt.","Vì áo len có màu đẹp.","Vì len dẫn nhiệt kém, giữ được hơi ấm của cơ thể.","Vì áo len rất nặng."],"C"],
+QM,
+["Thực vật cần những yếu tố nào để sống và phát triển?",["Nước, không khí, ánh sáng và nhiệt độ thích hợp.","Chỉ cần nước.","Chỉ cần ánh sáng.","Chỉ cần không khí."],"A"],
+["Vì sao không nên để vật nuôi ở nơi quá nóng hoặc quá lạnh?",["Vì vật nuôi thích ở một mình.","Vì ở đó có ít thức ăn.","Vì vật nuôi không cần nhiệt độ.","Vì động vật cần nhiệt độ thích hợp để sống và phát triển."],"D"]],
+f:{b:FQ.b,s:"Thực vật trao đổi khí với môi trường. Quá trình {1} diễn ra chủ yếu ở lá và cần có ánh sáng. Quá trình {2} diễn ra suốt ngày đêm, ở tất cả các bộ phận rễ, thân, lá.",a:FQ.a},
+j:{A:["Ánh sáng","Âm thanh","Chiếc thìa kim loại","Mặt Trăng"],B:["Dẫn nhiệt tốt, nhúng vào nước nóng sẽ nhanh nóng.",MB[0],MB[1],MB[2]],a:"BDAC"},
+v:{q:TF1,s:[["Không khí chuyển động từ nơi lạnh đến nơi nóng, sự chuyển động này gây ra gió.","Đ"],["Không khí chuyển động từ nơi nóng đến nơi lạnh, sự chuyển động này gây ra gió.","S"]]}},
+2:{m:[
+["Tính chất nào sau đây không phải của nước nguyên chất?",["Trong suốt, không màu.","Không mùi, không vị.","Có hình dạng nhất định.","Chảy từ cao xuống thấp, lan ra mọi phía."],"C"],
+["Nguồn nước bị ô nhiễm có thể gây ra tác hại nào sau đây?",["Làm cây cối phát triển xanh tốt hơn.","Gây ra các bệnh về đường tiêu hóa, da liễu cho con người.","Giúp cá tôm sinh sản nhanh hơn.","Làm cho không khí xung quanh mát mẻ hơn."],"B"],
+["Không khí có vai trò gì đối với sự sống của con người, thực vật và động vật?",["Giúp mọi vật phát sáng vào ban đêm.","Chứa khí ô-xi cần cho sự hô hấp để duy trì sự sống.","Làm cho nước chuyển sang màu xanh.","Ngăn cản hoàn toàn ánh sáng Mặt Trời chiếu xuống đất."],"B"],
+["Khi có gió mạnh, bão đổ bộ, việc làm nào sau đây giúp phòng chống bão?",["Chằng chống nhà cửa, chặt tỉa bớt cành cây lớn gần nhà.","Ra bờ biển hoặc cầu phao để ngắm sóng lớn.","Trú mưa dưới gốc cây to ngoài trời trống.","Mở rộng cửa kính lớn hướng ra phía gió thổi."],"A"],
+["Vật nào sau đây tự phát ra ánh sáng?",["Bóng đèn điện đang sáng.","Chiếc gương trên bàn học.","Quyển sách đặt gần cửa sổ.","Mặt Trăng vào ban đêm."],"A"],
+["Nhiệt độ cơ thể người bình thường là bao nhiêu độ?",["20","30","37","40"],"C"],
+["Khi chạm tay vào cốc nước nóng, nhiệt truyền như thế nào?",["Truyền từ tay sang cốc nước nóng.","Không có sự truyền nhiệt.","Nhiệt tự sinh ra trong tay.","Truyền từ cốc nước nóng sang tay."],"D"],
+["Khi chiếu ánh sáng từ đèn pin qua một tấm bìa cứng đục (không trong suốt), điều gì xảy ra?",["Ánh sáng truyền xuyên qua tấm bìa như qua tấm kính trong.","Ánh sáng bị tấm bìa cản lại, phía sau tấm bìa có vùng tối.","Tấm bìa biến thành nguồn phát sáng mới.","Ánh sáng đổi thành màu xanh lam."],"B"],
+["Thực vật cần những yếu tố nào sau đây để sống và phát triển?",["Ánh sáng, không khí, nước, chất dinh dưỡng.","Ánh sáng, tiếng ồn, cát khô, muối ăn.","Khói bụi, nước mặn, bóng tối hoàn toàn.","Đá sỏi, gió mạnh liên tục, thiếu nước."],"A"],
+QC],
+f:{b:["ngày đêm","hô hấp","quang hợp"],s:"Thực vật trao đổi khí với môi trường để thực hiện quá trình {1} và {2}. Quang hợp diễn ra chủ yếu ở lá và cần có ánh sáng. Hô hấp diễn ra suốt {3} và ở tất cả các bộ phận rễ, thân, lá.",a:["quang hợp","hô hấp","ngày đêm"],sw:[0,1]},
+j:M2,
+v:{q:TF1,s:[["Nước không quan trọng cho sự sống của con người, động vật và thực vật.","S"],["Giữ gìn bầu không khí trong lành giúp bảo vệ sức khỏe và góp phần bảo vệ môi trường.","Đ"]]}},
+3:{m:[
+["Vật nào sau đây cho nước thấm qua?",["Tấm nilon.","Tấm kính.","Khăn vải hoặc giấy ăn.","Thìa inox."],"C"],
+["Hành động nào thể hiện việc sử dụng nước tiết kiệm, hợp lí?",["Mở vòi nước liên tục khi đang đánh răng.","Khoá chặt vòi nước sau khi sử dụng.","Để rò rỉ nước ở đường ống.","Cả ba ý trên đều đúng."],"B"],
+["Nguyên nhân nào sau đây gây ô nhiễm không khí?",["Khói xe cộ và nhà máy.","Đốt rơm rạ, vứt rác bừa bãi.","Hoạt động xây dựng.","Tất cả các ý trên."],"D"],
+["Việc làm nào không nên làm để phòng chống bão?",["Theo dõi dự báo thời tiết.","Gia cố nhà cửa, cưa tỉa cành cây to.","Đưa tàu thuyền vào nơi neo đậu an toàn.","Đi du lịch bằng tàu thuyền trên biển khi có bão."],"D"],
+["Vật nào sau đây là vật phát ra ánh sáng?",["Tấm kính thuỷ tinh trong.","Mặt trời, đèn điện đang sáng.","Quyển sách, bầu trời.","Con mắt, cửa sổ."],"B"],
+["Dụng cụ nào sau đây được dùng để đo nhiệt độ?",["Nhiệt kế","Cái thước","Hơi nóng","Đồng hồ"],"A"],
+["Vì sao tay cầm của nồi, chảo thường được làm bằng nhựa hoặc gỗ?",["Vì nhựa, gỗ dẫn nhiệt kém giúp tránh bị bỏng khi cầm.","Vì nhựa, gỗ dẫn nhiệt tốt nhanh chín thức ăn.","Vì nhựa, gỗ có màu đẹp nên nồi trông đẹp hơn.","Vì nhựa, gỗ có nhiệt độ thấp."],"A"],
+["Việc làm nào sau đây giúp bảo vệ mắt khi học tập và sử dụng thiết bị điện tử?",["Học ở nơi đèn mờ sẽ không chói mắt.","Nhìn sát màn hình điện tử để thấy rõ hơn.","Ngồi học ở nơi có ánh sáng vừa đủ, cho mắt nghỉ ngơi hợp lí.","Buổi trưa nhìn lên trời."],"C"],
+["Yếu tố nào sau đây cần cho sự sống và phát triển của thực vật?",["Không cần bất kì yếu tố nào.","Cần nước, ánh sáng.","Cần chất khoáng, không khí.","Nước, không khí, ánh sáng và nhiệt độ thích hợp."],"D"],
+["Vì sao khi nuôi cá trong bể kính, người ta thường dùng máy sục khí?",["Để cá có thêm thức ăn trong nước.","Để nổi bong bóng cho đẹp.","Để cung cấp thêm khí ô-xi cho cá hô hấp.","Để bể luôn sạch sẽ."],"C"]],
+f:{b:["khí ô-xi","khí các-bô-níc","ánh sáng mặt trời","chất dinh dưỡng"],s:"Trong quá trình quang hợp, cây dùng năng lượng {1} để tổng hợp {2}. Đồng thời lấy {3} và thải ra {4}.",a:["ánh sáng mặt trời","chất dinh dưỡng","khí các-bô-níc","khí ô-xi"]},
+j:{A:["Vật phát ra âm thanh.","Khi con người nói hoặc hát.","Âm thanh truyền qua chất rắn.","Khi lại gần nguồn âm."],B:["Truyền nhanh hơn chất lỏng và chất khí.","Luôn có sự rung động.","Dây thanh quản rung động.","Âm thanh nghe to và rõ hơn."],a:"BCAD"},
+v:{q:TFK,s:[["Con người, động vật, thực vật cần không khí để duy trì sự sống.","Đ"],["Đốt rơm rạ sau khi thu hoạch lúa và rác thải công nghiệp giúp không khí trong lành.","S"]]}},
+4:{m:[
+["Tính chất nào sau đây không phải là tính chất của nước?",["Nước có thể nén lại hoặc giãn ra.","Nước không có màu, không có mùi, không có vị.","Nước không có hình dạng nhất định mà có hình dạng của vật chứa nó.","Nước có thể thấm qua một số vật."],"A"],
+["Nguyên nhân nào làm ô nhiễm nguồn nước?",["Xả rác bừa bãi xuống ao, hồ.","Sử dụng thuốc trừ sâu hoá học trong nông nghiệp.","Nước thải từ nhà máy chưa qua xử lí thải xuống sông, biển.","Tất cả các ý trên."],"D"],
+["Không khí có những tính chất gì?",["Không khí không có màu, không có mùi, không có vị.","Không khí không có hình dạng nhất định, có thể nén lại hoặc giãn ra.","Cả A và B đều đúng.","Cả A và B đều sai."],"C"],
+["Vì sao cần chằng chống nhà cửa trước khi bão đến?",["Để nhà cửa trông đẹp hơn.","Để nhà không bị tốc mái, đổ sập khi gió mạnh.","Để không khí trong nhà mát hơn.","Để bão không xảy ra."],"B"],
+["Trong không khí, ánh sáng truyền theo:",["Đường thẳng.","Đường cong.","Đường nào cũng được.","Tất cả đều sai."],"A"],
+QK,
+["Vì sao xoong, nồi thường được làm bằng nhôm hoặc inox?",["Vì nhôm, inox dẫn nhiệt kém nên giữ nhiệt lâu.","Vì nhôm, inox dẫn nhiệt tốt nên thức ăn nhanh chín.","Vì nhôm, inox có màu đẹp.","Vì nhôm, inox rất nặng nên nồi đứng vững."],"B"],
+QM,
+["Cây xanh sẽ như thế nào nếu bị thiếu ánh sáng lâu ngày?",["Cây phát triển nhanh hơn.","Cây yếu ớt, lá vàng úa, có thể chết.","Cây ra nhiều hoa, nhiều quả hơn.","Cây không thay đổi gì."],"B"],
+["Động vật cần ánh sáng để làm gì?",["Để tự tổng hợp chất dinh dưỡng như thực vật.","Để tránh bị các loài động vật khác ăn thịt.","Chỉ để sưởi ấm khi cơ thể bị lạnh.","Để di chuyển, tìm kiếm thức ăn và sưởi ấm cơ thể."],"D"]],
+f:{b:FQ.b,s:"Quá trình {1} của thực vật diễn ra chủ yếu ở lá và cần có ánh sáng. Quá trình {2} diễn ra suốt ngày đêm, ở tất cả các bộ phận rễ, thân, lá.",a:FQ.a},
+j:{A:["Ánh sáng","Âm thanh","Áo len, áo bông","Mặt Trăng"],B:["Giữ ấm cơ thể vì dẫn nhiệt kém.",MB[0],MB[1],MB[2]],a:"BDAC"},
+v:{q:TF1,s:[["Không khí chuyển động từ nơi lạnh đến nơi nóng, sự chuyển động này gây ra gió.","Đ"],["Không khí chuyển động càng yếu thì gió càng lớn.","S"]]}},
+5:{m:[
+["Tính chất nào sau đây đúng với nước ở thể lỏng?",["Có hình dạng nhất định.","Không chảy được.","Chảy được, có hình dạng của vật chứa.","Luôn có màu xanh, mùi thơm."],"C"],
+["Việc làm nào sau đây gây ô nhiễm nguồn nước?",["Xả rác, nước thải xuống sông, hồ.","Trồng cây xanh ven hồ.","Thu gom, xử lí rác thải.","Đóng vòi nước khi không dùng."],"A"],
+["Khi thấy lá cây đung đưa, cờ bay phấp phới, em biết đang có gió. Gió được tạo ra do hiện tượng nào sau đây?",["Nước chảy trên mặt đất.","Không khí chuyển động.","Ánh sáng chiếu xuống đất.","Hơi nước bay lên cao."],"B"],
+["Vì sao trước mùa bão, người dân thường chằng chống nhà cửa và tỉa bớt cành cây?",["Để nhà trông đẹp hơn.","Để ngăn bão không xảy ra.","Để mưa không rơi xuống nhà.","Để hạn chế tốc mái, đổ nhà, gãy cây."],"D"],
+["Vật nào sau đây cho ánh sáng truyền qua gần như hoàn toàn?",["Tấm kính trong","Tấm gỗ","Quyển sách","Tấm bìa các-tông"],"A"],
+["Khi hai vật có nhiệt độ khác nhau tiếp xúc nhau, nhiệt truyền như thế nào?",["Từ vật lạnh sang vật nóng.","Nhiệt không truyền.","Từ vật nóng sang vật lạnh.","Cả hai vật cùng lạnh đi."],"C"],
+["Vì sao người ta thường dùng nồi nhôm, nồi inox để nấu thức ăn?",["Vì kim loại rất nhẹ.","Vì kim loại dẫn nhiệt tốt.","Vì kim loại dẫn nhiệt kém.","Vì kim loại có màu sáng đẹp."],"B"],
+["Vì sao ban đêm tắt đèn, ta không nhìn thấy các đồ vật trong phòng?",["Vì đồ vật biến mất khi tối.","Vì ban đêm mắt không nhìn được.","Vì ánh sáng không đi trong tối.","Vì không có ánh sáng từ vật vào mắt."],"D"],
+["Yếu tố nào sau đây cần cho sự sống và phát triển của động vật?",["Chỉ cần thức ăn.","Nước, không khí, thức ăn, nhiệt độ.","Chỉ cần ánh sáng.","Không cần yếu tố nào."],"B"],
+["Vì sao không nên nuôi quá nhiều gà trong một chuồng chật chội?",["Vì gà không ăn được thức ăn.","Vì gà sẽ không bao giờ lớn.","Vì thiếu không khí, thức ăn, dễ bệnh.","Vì gà không cần uống nước."],"C"]],
+f:{b:["nước","hơi nước","khí ô-xi"],s:"Rễ cây hút {1} và các chất khoáng hoà tan trong đất để đưa lên thân, lá. Một phần nước được lá cây thải ra môi trường dưới dạng {2}.",a:["nước","hơi nước"]},
+j:{A:["Gõ thìa vào cốc, cốc kêu.","Nghe tiếng qua điện thoại lon sữa.","Cá giật mình khi gõ vào thành bể.","Càng xa loa, nghe càng nhỏ."],B:["Âm thanh truyền qua chất rắn.","Vật rung động phát ra âm thanh.","Âm thanh truyền qua chất lỏng.","Càng xa nguồn âm, nghe càng nhỏ."],a:"BACD"},
+v:{q:TFK,s:[["Khói bụi từ xe cộ, nhà máy làm ô nhiễm không khí.","Đ"],["Đốt rơm rạ sau thu hoạch không ảnh hưởng đến chất lượng không khí.","S"]]}},
+6:{m:[
+["Tính chất nào sau đây là tính chất của nước sạch?",["Có màu trắng đục và mùi thơm nhẹ.","Không màu, không mùi, không vị và trong suốt.","Có hình dạng cố định khi đựng trong chai.","Không thể hòa tan bất kì chất nào khác."],"B"],
+["Nước có vai trò nào sau đây đối với đời sống con người?",["Thay thế không khí để con người hô hấp.","Cung cấp ánh sáng cho mọi hoạt động trong nhà.","Là thức ăn duy nhất giúp cơ thể phát triển.","Cần cho sự sống, dùng để uống, nấu ăn và vệ sinh."],"D"],
+["Khí nào trong không khí cần cho sự hô hấp của con người?",["Khí ô-xi.","Khí ni-tơ.","Khí các-bô-níc.","Hơi nước."],"A"],
+["Khi có bão, việc làm nào sau đây giúp em giữ an toàn?",["Ra ngoài sân chơi để ngắm gió.","Đứng gần cây to, cột điện để tránh mưa.","Ở trong nhà chắc chắn, tránh xa cửa kính.","Đi tắm biển hoặc đi thuyền ra xa bờ."],"C"],
+QD,
+["Dụng cụ nào sau đây được dùng để đo nhiệt độ?",["Cái cân","Cái thước","Nhiệt kế","Đồng hồ"],"C"],
+["Vì sao tay cầm của nồi, chảo thường được làm bằng nhựa chịu nhiệt hoặc gỗ?",["Vì nhựa, gỗ dẫn nhiệt tốt nên thức ăn nhanh chín hơn.","Vì nhựa, gỗ rất nặng nên nồi đứng vững trên bếp.","Vì nhựa, gỗ có màu đẹp nên nồi trông đẹp hơn.","Vì nhựa, gỗ dẫn nhiệt kém nên tay cầm không bị nóng."],"D"],
+["Khi đọc sách dưới ánh đèn, cách nào sau đây giúp bảo vệ mắt?",["Đặt đèn phía sau lưng làm bóng che trang sách.","Đặt đèn chiếu sáng phù hợp, không gây chói mắt.","Đặt đèn quá sát khiến trang sách bị chói sáng.","Chỉ dùng ánh sáng yếu từ hành lang chiếu vào."],"B"],
+["Yếu tố nào sau đây cần cho sự sống và phát triển của thực vật?",["Nước, không khí, ánh sáng và nhiệt độ thích hợp.","Chỉ cần nước, không cần ánh sáng.","Chỉ cần ánh sáng, không cần nước.","Không cần bất kì yếu tố nào."],"A"],
+QC],
+f:{b:["khí ô-xi","khí các-bô-níc","khí ni-tơ"],s:"Trong quá trình quang hợp, lá cây sử dụng ánh sáng mặt trời, lấy {1} từ không khí và nước do rễ hút lên để tạo ra chất dinh dưỡng nuôi cây. Đồng thời, cây thải ra {2} ra môi trường.",a:["khí các-bô-níc","khí ô-xi"]},
+j:M2,
+v:{q:TFK,s:[["Trồng nhiều cây xanh giúp làm sạch không khí.","Đ"],["Đốt rác thải ngoài trời giúp không khí trong lành hơn.","S"]]}},
+7:{m:[
+["Không khí có tính chất nào sau đây?",["Màu trắng đục, có mùi thơm.","Không màu, không mùi, không vị.","Có hình dạng nhất định.","Tan hết trong nước."],"B"],
+["Không khí gồm hai thành phần chính nào?",["Khí ô-xi và khí các-bô-níc.","Khí các-bô-níc và khí ni-tơ.","Khí ô-xi và hơi nước.","Khí ô-xi và khí ni-tơ."],"D"],
+["Trong các chất sau, chất nào tan trong nước?",["Cát","Gạo","Đường","Gỗ"],"C"],
+["Quần áo ướt phơi ngoài nắng một lúc thì khô. Nước trong quần áo đã chuyển thành thể nào, bằng hiện tượng gì?",["Thể khí, do bay hơi.","Thể rắn, do đông đặc.","Thể lỏng, do ngưng tụ.","Thể rắn, do nóng chảy."],"A"],
+["Trong không khí, ánh sáng truyền theo đường:",["Đường cong.","Đường thẳng.","Đường tròn.","Đường xiên."],"B"],
+["Nhiệt kế là dụng cụ dùng để đo:",["Độ cao","Độ dài","Nhiệt độ","Độ rộng"],"C"],
+["Khi em bị sốt, mẹ đắp khăn mát lên trán, một lúc sau khăn ấm lên. Điều đó cho thấy:",["Khăn tự sinh ra nhiệt.","Nhiệt truyền từ khăn sang trán.","Khăn hút nhiệt từ không khí.","Nhiệt truyền từ trán sang khăn."],"D"],
+["Khi ánh sáng Mặt Trời chiếu từ phía sau lưng em, bóng của em đổ về phía nào?",["Bên trái.","Bên phải.","Phía sau lưng.","Phía trước mặt."],"D"],
+["Động vật lấy những gì từ môi trường để sống?",["Thức ăn, nước, khí ô-xi.","Thức ăn, nước, khí các-bô-níc.","Chỉ lấy thức ăn.","Chỉ lấy nước."],"A"],
+["Bể cá nhà Lan có nhiều cá, cá thường nổi đầu lên mặt nước. Lan nên làm gì?",["Cho cá ăn thêm thật nhiều.","Bật máy sục khí và bớt số cá trong bể.","Đậy kín nắp bể cá.","Đổ thêm nước nóng vào bể."],"B"]],
+f:{b:FQ.b,s:"Ban ngày, lá cây cần ánh sáng mặt trời để {1}. Cả ban ngày và ban đêm, cây đều {2} ở tất cả các bộ phận rễ, thân, lá.",a:FQ.a},
+j:{A:["Áp tai xuống bàn, nghe rõ tiếng gõ ở đầu bàn bên kia.","Đặt tay lên loa đang phát nhạc, thấy loa rung.","Mở ti vi quá to lúc đêm khuya.","Đứng xa nghe tiếng chuông nhỏ hơn đứng gần."],B:["Vật phát ra âm thanh thì rung động.","Âm thanh nhỏ dần khi ra xa nguồn âm.","Âm thanh truyền qua chất rắn.","Gây tiếng ồn, ảnh hưởng giấc ngủ."],a:"CADB"},
+v:{q:TF1,s:[["Nước ở thể lỏng khi gặp lạnh sẽ đông đặc thành nước đá.","Đ"],["Quá trình nước chuyển từ thể lỏng sang thể rắn gọi là bay hơi.","S"]]}}
+};
+const E=[
+[1,1,"Nhà bạn Lan ở gần đường lớn, xe cộ qua lại nhiều nên không khí có nhiều khói bụi. Em hãy nêu hai việc gia đình Lan có thể làm để bảo vệ sức khoẻ và góp phần làm cho không khí trong lành hơn.",["– Đeo khẩu trang khi ra đường; đóng cửa khi xe cộ qua lại nhiều.","– Trồng nhiều cây xanh quanh nhà để lọc bụi, làm mát không khí.","– Thường xuyên lau dọn nhà cửa cho sạch bụi.","– Hạn chế đi xe máy, ô tô; đi bộ, xe đạp khi có thể."]],
+[1,2,"Vì sao buổi tối không nên để nhiều cây xanh trong phòng ngủ đóng kín cửa? Em sẽ khuyên người thân làm gì?",["– Vì ban đêm cây không quang hợp nhưng vẫn hô hấp: cây lấy khí ô-xi và thải ra khí các-bô-níc; phòng đóng kín sẽ thiếu ô-xi, dễ gây ngột ngạt, khó thở.","– Khuyên người thân: buổi tối đưa cây ra ngoài phòng ngủ hoặc mở cửa cho thoáng khí."]],
+[4,3,"Trên đường đi học về, Minh thấy một số người đốt rác ven đường. Khói bay lên có mùi khó chịu, Minh bị cay mắt và ho nhẹ. Em có đồng ý với việc đốt rác ven đường không? Vì sao? Nếu là Minh, em sẽ làm gì để góp phần bảo vệ bầu không khí trong lành?",["– Không đồng ý. Vì khói đốt rác chứa khí độc và bụi bẩn, gây ô nhiễm không khí, hại sức khoẻ.","– Việc làm: nhắc nhở, tuyên truyền mọi người không đốt rác; bỏ rác đúng nơi quy định; trồng và chăm sóc cây xanh."]],
+[5,4,"Nhà bác Hùng nuôi lợn gần kênh và xả trực tiếp chất thải xuống kênh. Vài ngày sau, nước kênh đen, bốc mùi hôi, cá chết nhiều. Em hãy giải thích vì sao và khuyên bác làm gì để bảo vệ nguồn nước.",["– Nước kênh bị ô nhiễm vì chất thải chăn nuôi chứa nhiều chất bẩn, vi khuẩn bị xả trực tiếp xuống kênh, làm nước đục, có mùi hôi và cá chết.","– Khuyên bác không xả trực tiếp chất thải xuống kênh; thu gom, xử lí chất thải (hầm biogas, ủ phân…) trước khi thải ra môi trường."]],
+[5,5,"Bạn Hoa gieo hạt đậu vào hai cốc: cốc 1 tưới nước, đặt chỗ sáng; cốc 2 không tưới, để trong tủ kín. Sau một tuần, cây ở cốc 2 vàng úa. Hoa nói: “Cây chỉ cần có đất là sống tốt.” Em có đồng ý không? Vì sao? Em sẽ chăm sóc cây thế nào cho khoẻ mạnh?",["– Không đồng ý. Vì ngoài đất, cây còn cần nước, không khí, ánh sáng và nhiệt độ thích hợp; cốc 2 thiếu nước và ánh sáng nên cây vàng úa, yếu ớt.","– Chăm sóc: tưới nước đủ, đặt cây nơi có ánh sáng, thoáng khí, nhổ cỏ, bón phân hợp lí."]],
+[6,6,"Sau trận mưa lớn, nước giếng nhà Mai bị đục và có nhiều cặn bẩn. Mai cho rằng chỉ cần để nước lắng trong là có thể dùng nấu ăn ngay. Em có đồng ý với ý kiến của Mai không? Vì sao? Em hãy nêu cách làm sạch nước để dùng an toàn.",["– Không đồng ý. Vì nước sau khi lắng trong vẫn có thể chứa các chất bẩn hoặc vi sinh vật gây bệnh mà mắt thường không nhìn thấy.","– Đề xuất xử lí nước bằng cách lọc phù hợp, khử trùng và đun sôi trước khi uống; nếu nguồn nước nghi bị nhiễm hóa chất hoặc ô nhiễm nghiêm trọng thì không sử dụng cho ăn uống cho đến khi được kiểm tra, xử lí an toàn."]],
+[6,7,"Vào ngày mùa đông lạnh, đàn gà con đứng túm tụm, ít hoạt động và kêu nhiều. Một bạn nói: “Gà con chỉ cần được cho ăn đầy đủ là lớn tốt, không cần quan tâm đến nhiệt độ.” Em có đồng ý với ý kiến đó không? Vì sao? Em sẽ làm gì để giúp đàn gà con khoẻ mạnh khi trời lạnh?",["– Không đồng ý. Vì ngoài thức ăn, gà con còn cần nước, không khí và nhiệt độ thích hợp để sống và phát triển. Khi trời quá lạnh, gà con có thể bị ảnh hưởng đến sức khỏe.","– Đề xuất che chắn chuồng tránh gió lùa, giữ chuồng khô ráo, sạch sẽ, sử dụng biện pháp sưởi ấm an toàn và cho gà ăn uống đầy đủ."]],
+[7,8,"Săm xe đạp nhà em bị thủng nhưng chưa biết chỗ thủng ở đâu. Với bơm xe đạp và chậu nước, em sẽ làm thế nào để tìm ra chỗ thủng?",["– Bơm căng săm xe rồi nhúng từng đoạn săm vào chậu nước.","– Bóp nhẹ săm, chỗ nào nổi bọt khí là chỗ bị thủng."]],
+[7,9,"Đàn gà con nuôi trong chuồng kín, không có ánh sáng lâu ngày thì còi cọc, chậm lớn. Theo em, ánh sáng có vai trò gì đối với động vật? Em sẽ làm gì để giúp đàn gà?",["– Ánh sáng giúp động vật khoẻ mạnh, nhìn rõ mọi vật để tìm thức ăn, di chuyển; giúp thực vật xanh tốt làm thức ăn cho động vật.","– Việc làm: mở cửa cho ánh sáng vào chuồng, cho gà ra sân phơi nắng nhẹ, giữ chuồng thoáng sạch."]],
+[7,10,"Khi bưng một bát canh nóng, tay ta thấy nóng lên. Nhiệt đã truyền như thế nào?",["– Nhiệt truyền từ bát canh nóng (vật nóng hơn) sang tay (vật lạnh hơn).","– Vì vậy tay ta nóng lên, còn bát canh nguội dần đi."]]
+].map(([d,n,q,a])=>({d,n,q,a}));
+
+/* ---- dựng dữ liệu ---- */
+const D={};
+for(let d=1;d<=7;d++){const r=RAW[d],L=[];
+ const cp=(x,n)=>Object.assign({},x,{d,n,k:d+'-'+n});
+ r.m.forEach((m,i)=>{let o;
+  if(m=='#8')o={t:'mcq',q:Q8,o:{A:S8[0],B:S8[1],C:S8[2],D:S8[3]},a:'B'};
+  else if(typeof m=='string'){const[a,b]=m.slice(1).split('.');o=D[a][b-1]}
+  else o={t:'mcq',q:m[0],o:{A:m[1][0],B:m[1][1],C:m[1][2],D:m[1][3]},a:m[2]};
+  L.push(cp(o,i+1))});
+ const rf=(x,t)=>typeof x=='string'?D[x.slice(1)][t=='fill'?10:t=='match'?11:12]:x;
+ L.push(cp(Object.assign({t:'fill',q:INTRO},rf(r.f,'fill')),11));
+ const j=rf(r.j,'match');L.push(cp(j.t?j:{t:'match',q:NOI,A:j.A,B:j.B,a:j.a.split('')},12));
+ const v=rf(r.v,'tf');L.push(cp(v.t?v:{t:'tf',q:v.q,s:v.s},13));
+ D[d]=L}
+
+/* ---- trạng thái ---- */
+const $=s=>document.querySelector(s),LS='khoahoc_lop4_v1';
+let ST={q:{},best:{}},S={ans:{},ea:{},rev:{}},T;
+try{Object.assign(ST,JSON.parse(localStorage.getItem(LS)))}catch(e){}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(ST))}catch(e){}};
+const IT=k=>{const[d,n]=k.split('-');return D[d][n-1]};
+const AM=()=>S.v=='exam'?S.ea:S.ans;
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const IC=['','💧','🌬️','☀️','🌡️','🔊','🌱','🔬'];
+function sc(it,a){const v=a&&a.v;if(it.t=='mcq')return[v==it.a?1:0,1];const A=it.t=='tf'?it.s.map(x=>x[1]):it.a;let o=0;A.forEach((w,i)=>{if(v&&v[i]==w)o++});if(it.sw&&v&&v[it.sw[0]]==A[it.sw[1]]&&v[it.sw[1]]==A[it.sw[0]]&&A[it.sw[0]]!=A[it.sw[1]])o+=2;return[o,A.length]}
+const fr=(it,a)=>{const[o,t]=sc(it,a);return o/t};
+const answered=(it,a)=>a&&a.v&&(it.t=='mcq'?!!a.v:a.v.some(x=>x));
+const cnt=d=>D[d].filter(i=>ST.q[i.k]===1).length;
+
+function go(v){clearInterval(T);S.v=v;S.ex=null;if(v=='prac')setF(S.f||1);else render();scrollTo(0,0)}
+function setF(f){S.f=f;S.i=0;
+ S.L=f=='w'?Object.keys(ST.q).filter(k=>ST.q[k]<1).sort((x,y)=>{const[a,b]=x.split('-'),[c,d]=y.split('-');return a-c||b-d}):D[f].map(i=>i.k);
+ if(f=='w')S.L.forEach(k=>{delete S.ans[k];delete S.rev[k]});
+ render();scrollTo(0,0)}
+function render(){document.body.className=S.v=='prac'&&typeof S.f=='number'?'d'+S.f:'';
+ $('#hr').innerHTML=S.v=='home'?'':`<button class="ghost" onclick="go('home')">🏠 Trang chủ</button>`;
+ $('#app').innerHTML=(S.v=='home'?'':tabs())+({home,prac,exam,essay}[S.v])()}
+const tabs=()=>`<nav class="tabs">${[['prac','📝 Luyện tập'],['exam','⏱️ Thi thử'],['essay','✍️ Tự luận']].map(([k,l])=>`<button class="${S.v==k?'on':''}" onclick="go('${k}')">${l}</button>`).join('')}</nav>`;
+
+function home(){const w=Object.keys(ST.q).filter(k=>ST.q[k]<1).length;
+return `<section class="hero"><h1>Ôn thi Khoa học<br>Lớp 4 🔬</h1><p>Luyện từng câu, thi thử có bấm giờ và ôn tự luận về nước, không khí, ánh sáng, âm thanh, nhiệt, thực vật và động vật — gồm 7 đề ôn tập.</p></section><h2>Chọn đề để luyện</h2><div class="gc">`+
+[1,2,3,4,5,6,7].map(d=>`<button class="gcard" style="--c:${['','#16a34a','#db2777','#0d9488','#ea580c','#7c3aed','#2563eb','#d97706'][d]}" onclick="S.f=${d};go('prac')"><span class="ic">${IC[d]}</span><h3>Đề ${d}</h3><p>10 trắc nghiệm · điền từ · nối cột · đúng/sai</p><div class="bar2"><i style="width:${cnt(d)/13*100}%"></i></div><small>Đã đúng ${cnt(d)}/13 câu${ST.best[d]?' · Thi thử cao nhất: '+ST.best[d]+'/10':''}</small></button>`).join('')+
+`</div><div class="feat"><div><b>📝 Luyện tập</b><span>Chọn đáp án là biết đúng sai ngay</span></div><div><b>⏱️ Thi thử</b><span>Có đồng hồ, chấm điểm /10${ST.best.mix?' · cao nhất (trộn): '+ST.best.mix+'/10':''}</span></div><div><b>✍️ Tự luận</b><span>10 câu, tự viết rồi so với đáp án mẫu</span></div><div><b>💪 Câu chưa đúng</b><span>${w?`Có ${w} câu cần ôn lại — <a href="#" onclick="S.f='w';go('prac');return false">ôn ngay</a>`:'Làm bài để lưu các câu sai'}</span></div></div>`}
+
+const sel=(k,i,v,opts,ph,cls,R)=>`<select class="bl ${cls}" ${R?'disabled':''} onchange="setA('${k}',${i},this.value)"><option value="">${ph}</option>${opts.map(o=>`<option ${v==o?'selected':''}>${o}</option>`).join('')}</select>`;
+function card(it,m){const k=it.k,a=AM()[k]||{},v=a.v,R=m=='r'||(m=='p'&&S.rev[k]),[o,t]=sc(it,a),TY={mcq:'Trắc nghiệm',fill:'Điền từ',match:'Nối cột',tf:'Đúng – Sai'}[it.t];
+ let b='',fb='',ans='';
+ const cl=(i,w)=>R?((v&&(v[i]==w||(it.sw&&it.sw.includes(i)&&v[it.sw[0]]==it.a[it.sw[1]]&&v[it.sw[1]]==it.a[it.sw[0]])))?'ok':'no'):'';
+ if(it.t=='mcq'){
+  b=`<p class="st">${it.q}</p><div class="opts">${Object.entries(it.o).map(([L,x])=>{const c=R?(L==it.a?'ok':L==v?'no':''):(v==L?'sel':'');return `<button class="opt ${c}" ${R?'disabled':''} onclick="pickM('${k}','${L}')"><b>${L}</b><span>${x}</span></button>`}).join('')}</div>`;
+  if(R)fb=`<div class="fb ${v==it.a?'ok':'no'}">${v==it.a?'🎉 Chính xác! Giỏi lắm!':(v?`💡 Em chọn ${v} – chưa đúng rồi. `:'Em chưa trả lời. ')+'Đáp án đúng là <b>'+it.a+'. '+it.o[it.a]+'</b>'}</div>`}
+ else if(it.t=='fill'){
+  b=`<p class="st">${it.q}</p><div class="bank">${it.b.map(w=>`<span>${w}</span>`).join('')}</div><p class="st x fl">${it.s.replace(/\{(\d)\}/g,(_,n)=>`<b>(${n})</b>`+sel(k,n-1,(v||[])[n-1],it.b,'— chọn —',cl(n-1,it.a[n-1]),R))}</p>`;
+  ans=it.a.map((w,i)=>`(${i+1}) ${w}`).join(' · ')}
+ else if(it.t=='match'){
+  b=`<p class="st">${it.q}</p><div class="mt"><div>${it.A.map((x,i)=>`<div class="mrow"><span>${i+1}. ${x}</span>${sel(k,i,(v||[])[i],['A','B','C','D'],'Nối với…',cl(i,it.a[i]),R)}</div>`).join('')}</div><div class="mB">${it.B.map((x,i)=>`<div><b>${'ABCD'[i]}</b> ${x}</div>`).join('')}</div></div>`;
+  ans=it.a.map((L,i)=>`${i+1} – ${L}`).join(' · ')}
+ else{
+  b=`<p class="st">${it.q}</p>`+it.s.map((s,i)=>{const x=(v||[])[i];return `<div class="tfr"><span>${'abcd'[i]}) ${s[0]}</span><span class="tfb">${['Đ','S'].map(y=>`<button class="tfx${x==y?' sel':''}${R&&y==s[1]?' ok':''}${R&&x==y&&y!=s[1]?' no':''}" ${R?'disabled':''} onclick="setA('${k}',${i},'${y}')">${y}</button>`).join('')}</span></div>`}).join('');
+  ans=it.s.map((s,i)=>`${'abcd'[i]} – ${s[1]}`).join(' · ')}
+ if(R&&it.t!='mcq')fb=`<div class="fb ${o==t?'ok':'no'}">${o==t?'🎉 Đúng hết rồi! Giỏi quá!':`💡 Em đúng ${o}/${t} ý. Đáp án: <b>${ans}</b>`}</div>`;
+ const bt=!R&&m=='p'&&it.t!='mcq'?`<button class="pri" style="margin-top:12px" onclick="chk('${k}')">✔ Kiểm tra</button>`:'';
+ return `<article class="card"><div class="qh"><span class="lv l${{mcq:1,fill:2,match:2,tf:3}[it.t]}">${TY}</span><span class="mut">Đề ${it.d} · Câu ${it.n}</span></div>${b}${bt}${fb}</article>`}
+
+function pickM(k,v){if(S.v=='prac'&&S.rev[k])return;const A=AM();(A[k]=A[k]||{}).v=v;if(S.v=='prac')rev(k);render()}
+function setA(k,i,v){if(S.v=='prac'&&S.rev[k])return;const A=AM(),a=A[k]=A[k]||{};a.v=a.v||[];a.v[i]=v;render()}
+function rev(k){S.rev[k]=1;ST.q[k]=+fr(IT(k),S.ans[k]).toFixed(2);save()}
+function chk(k){rev(k);render()}
+
+function prac(){const F=[1,2,3,4,5,6,7].map(d=>[d,'Đề '+d]).concat([['w','Câu chưa đúng']]);
+ let h=`<div class="chips">${F.map(([k,l])=>`<button class="${S.f==k?'on':''}" onclick="setF(${typeof k=='number'?k:"'w'"})">${l}</button>`).join('')}</div>`;
+ if(!S.L.length)return h+`<div class="card ctr"><h3>🎉 Chưa có câu nào ở mục này</h3><p>Em hãy luyện tập hoặc thi thử, những câu làm sai sẽ được lưu lại để em ôn.</p></div>`;
+ const it=IT(S.L[S.i]);
+ h+=`<div class="grid">${S.L.map((k,i)=>{const f=S.rev[k]?fr(IT(k),S.ans[k]):-1;return `<button class="${i==S.i?'cur ':''}${f==1?'ok':f>0?'pt':f==0?'no':''}" onclick="S.i=${i};render()">${S.f=='w'?i+1:IT(k).n}</button>`}).join('')}</div>`;
+ return h+card(it,'p')+`<div class="nav"><button class="ghost" ${S.i?'':'disabled'} onclick="S.i--;render()">← Câu trước</button><span class="mut">${S.i+1}/${S.L.length}</span><button class="pri" ${S.i<S.L.length-1?'':'disabled'} onclick="S.i++;render()">Câu sau →</button></div>`}
+
+function exam(){const e=S.ex;
+ if(!e){const X=[1,2,3,4,5,6,7].map(d=>[d,'Đề '+d]).concat([['mix','🎲 Trộn ngẫu nhiên']]),b=ST.best[S.xd||1];
+  return `<div class="card ctr"><h2>⏱️ Thi thử</h2><p>Mỗi bài gồm 13 câu (10 trắc nghiệm, 1 điền từ, 1 nối cột, 1 đúng/sai) trong <b>20 phút</b>. Làm xong bấm <b>Nộp bài</b> để xem điểm và các câu cần ôn lại.</p><div class="chips">${X.map(([k,l])=>`<button class="${(S.xd||1)==k?'on':''}" onclick="S.xd=${typeof k=='number'?k:"'mix'"};render()">${l}</button>`).join('')}</div><p class="mut">Điểm cao nhất: <b>${b?b+'/10':'chưa có'}</b></p><button class="pri big" onclick="begin()">Bắt đầu làm bài</button></div>`}
+ if(e.done)return result();
+ return `<div class="exbar"><span>⏱️ <b id="tm">${fmt(e.t)}</b></span><span class="mut">Đã làm ${e.L.filter(i=>answered(i,S.ea[i.k])).length}/${e.L.length}</span><button class="pri" onclick="submit()">Nộp bài</button></div><div class="grid">${e.L.map((it,i)=>`<button class="${i==e.i?'cur ':''}${answered(it,S.ea[it.k])?'dn':''}" onclick="S.ex.i=${i};render()">${i+1}</button>`).join('')}</div>`+card(e.L[e.i],'e')+`<div class="nav"><button class="ghost" ${e.i?'':'disabled'} onclick="S.ex.i--;render()">← Câu trước</button><span class="mut">${e.i+1}/${e.L.length}</span><button class="pri" ${e.i<e.L.length-1?'':'disabled'} onclick="S.ex.i++;render()">Câu sau →</button></div>`}
+function begin(){const x=S.xd||1,pk=a=>a[Math.random()*a.length|0],all=[].concat(D[1],D[2],D[3],D[4],D[5],D[6],D[7]);
+ const L=x=='mix'?all.filter(i=>i.t=='mcq').sort(()=>Math.random()-.5).slice(0,10).concat(['fill','match','tf'].map(t=>pk(all.filter(i=>i.t==t)))):D[x].slice();
+ S.xk=x;S.ea={};S.ex={L,i:0,t:1200,done:0};
+ T=setInterval(()=>{if(!S.ex||S.ex.done)return;S.ex.t--;const el=$('#tm');if(el)el.textContent=fmt(S.ex.t);if(S.ex.t<=0)submit(1)},1000);render();scrollTo(0,0)}
+function submit(auto){const e=S.ex,un=e.L.filter(i=>!answered(i,S.ea[i.k])).length;if(!auto&&un&&!confirm(`Em còn ${un} câu chưa làm. Vẫn nộp bài?`))return;
+ clearInterval(T);e.done=1;let tot=0;e.L.forEach(i=>{const f=fr(i,S.ea[i.k]);tot+=f;ST.q[i.k]=+f.toFixed(2)});
+ e.sc=+(tot/e.L.length*10).toFixed(1);ST.best[S.xk]=Math.max(ST.best[S.xk]||0,e.sc);save();render();scrollTo(0,0)}
+function result(){const e=S.ex,s=e.sc,m=s>=9?['🏆','Xuất sắc!']:s>=7?['🌟','Rất tốt!']:s>=5?['👍','Khá ổn, cố gắng thêm nhé!']:['💪','Đừng nản, ôn lại các câu sai rồi thử lại nhé!'],bad=e.L.filter(i=>fr(i,S.ea[i.k])<1);
+ const TY=[['mcq','Trắc nghiệm'],['fill','Điền từ'],['match','Nối cột'],['tf','Đúng – Sai']];
+ return `<div class="card ctr"><div class="big-e">${m[0]}</div><h2>${m[1]}</h2><div class="score"><b>${s}</b>/10</div><p>Đúng hoàn toàn ${e.L.length-bad.length}/${e.L.length} câu</p><div class="lvs">${TY.map(([t,l])=>{const a=e.L.filter(i=>i.t==t),b=a.reduce((z,i)=>z+fr(i,S.ea[i.k]),0);return `<div><small>${l}</small><div class="bar2"><i style="width:${b/a.length*100}%"></i></div><b>${+b.toFixed(1)}/${a.length}</b></div>`}).join('')}</div><div class="nav"><button class="pri" onclick="S.ex=null;render()">Làm lại</button><button class="ghost" onclick="S.f='w';go('prac')">Luyện các câu sai</button></div></div>`+(bad.length?`<h2>Các câu cần xem lại (${bad.length})</h2>`+bad.map(i=>card(i,'r')).join(''):'<h2 class="ctr">Em làm đúng tất cả! 🎉</h2>')}
+
+function essay(){const F=[0,1,4,5,6,7];
+ return `<div class="chips">${F.map(d=>`<button class="${(S.ef||0)==d?'on':''}" onclick="S.ef=${d};render()">${d?'Đề '+d:'Tất cả'}</button>`).join('')}</div>`+
+ E.filter(e=>!S.ef||e.d==S.ef).map(e=>`<article class="card"><div class="qh"><span class="lv l2">Tự luận · Đề ${e.d}</span><span class="mut">Câu ${e.n}</span></div><p class="st">${e.q}</p><textarea placeholder="Em viết câu trả lời của mình ở đây…"></textarea><button class="pri" onclick="this.nextElementSibling.classList.toggle('open')">👀 Xem đáp án mẫu</button><div class="sol"><h4>Đáp án mẫu</h4>${e.a.map(x=>`<p>${x}</p>`).join('')}</div></article>`).join('')}
+
+S.f=1;go('home');
+
+</script></body></html>

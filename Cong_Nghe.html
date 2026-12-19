@@ -70,8 +70,9 @@ body.d1{--c:#16a34a;--c2:#dcfce7}body.d2{--c:#db2777;--c2:#fce7f3}body.d3{--c:#0
 .tfx{width:46px;height:42px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:18px}
 .tfx.sel{border-color:var(--c);background:var(--c2);color:var(--c)}.tfx.ok{border-color:var(--ok);background:#dcfce7;color:var(--ok);opacity:1}.tfx.no{border-color:var(--no);background:#fee2e2;color:var(--no);opacity:1}
 @media(max-width:560px){.mt{grid-template-columns:1fr}.tfr{flex-direction:column;align-items:flex-start}}
+.hb{display:flex;gap:8px;align-items:center}a.ghost{text-decoration:none;color:inherit;display:inline-block}@media(max-width:560px){.brand small{display:none}.hb .ghost{padding:6px 10px;font-size:14px}}
 </style></head><body>
-<header><div class="w bar"><div class="brand" onclick="go('home')">🌸 <b>Công nghệ Vui</b><small>Hoa &amp; cây cảnh</small></div><div id="hr"></div></div></header>
+<header><div class="w bar"><div class="brand" onclick="go('home')">🌸 <b>Công nghệ Vui</b><small>Hoa &amp; cây cảnh</small></div><div class="hb"><a class="ghost" id="mb" href="index.html#lop4">⬅ Menu chính</a><div id="hr"></div></div></div></header>
 <main class="w" id="app"></main>
 <footer>Nội dung theo 7 đề ôn tập Công nghệ – Trồng và chăm sóc hoa, cây cảnh trong chậu<br><button onclick="if(confirm('Xoá toàn bộ tiến độ đã lưu?')){ST={q:{},best:{}};S.ans={};S.rev={};save();go('home')}">Xoá tiến độ học</button></footer>
 <script>

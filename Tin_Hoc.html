@@ -55,8 +55,9 @@ textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:1
 footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}footer button{text-decoration:underline;font-size:13px;color:var(--mut)}
 @media(max-width:560px){.hero h1{font-size:26px}.st{font-size:17px}.card{padding:16px}.tabs button{padding:9px 10px;font-size:14px}.top h1{font-size:21px}}
 @media print{header,.tabs,.nav,footer,.exbar{display:none}}
+.hb{display:flex;gap:8px;align-items:center}a.ghost{text-decoration:none;color:inherit;display:inline-block}@media(max-width:560px){.brand small{display:none}.hb .ghost{padding:6px 10px;font-size:14px}}
 </style></head><body>
-<header><div class="w bar"><div class="brand" onclick="go()">💻 <b>Tin học Vui</b><small>Ôn thi học kì 1</small></div><div id="hr"></div></div></header>
+<header><div class="w bar"><div class="brand" onclick="go()">💻 <b>Tin học Vui</b><small>Ôn thi học kì 1</small></div><div class="hb"><a class="ghost" id="mb" href="index.html#lop4">⬅ Menu chính</a><div id="hr"></div></div></div></header>
 <main class="w" id="app"></main>
 <footer>Nội dung theo đề cương ôn tập Tin học học kì 1 · SGK Kết nối tri thức với cuộc sống<br><button onclick="if(confirm('Xoá toàn bộ tiến độ đã lưu?')){P={};save();go()}">Xoá tiến độ học</button></footer>
 <div id="zm"><img alt=""></div>
@@ -72,7 +73,7 @@ const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 function go(g){clearInterval(T);S={g:g||null,tab:'prac',pa:{},ex:null,nq:20};if(g)setF('all');render();scrollTo(0,0)}
 function tab(t){clearInterval(T);S.tab=t;S.ex=null;S.pa={};t=='prac'?setF('all'):render();scrollTo(0,0)}
 function setF(k){S.f=k;S.i=0;const d=gp(S.g).d;S.L=D[S.g].mcq.filter(q=>k=='all'||(k=='w'?d[q.n]===0:q.lv==k)).map(q=>q.n);render()}
-function render(){document.body.className=S.g?'g'+S.g:'';$('#hr').innerHTML=S.g?`<span class="pill">${GN[S.g]}</span>`:'';$('#app').innerHTML=S.g?grade():home();chk()}
+function render(){document.body.className=S.g?'g'+S.g:'';$('#mb').href='index.html'+(S.g?'#lop'+S.g:'');$('#hr').innerHTML=S.g?`<span class="pill">${GN[S.g]}</span>`:'';$('#app').innerHTML=S.g?grade():home();chk()}
 function home(){return `<section class="hero"><h1>Ôn thi Tin học<br>học kì 1 thật vui</h1><p>Luyện từng câu, thi thử có bấm giờ, ôn tự luận và thực hành theo đúng đề cương của lớp em.</p></section><h2>Chọn lớp của em</h2><div class="gc">`+[3,4,5].map(g=>{const p=gp(g),n=D[g].mcq.length,ok=Object.values(p.d).filter(v=>v).length;return `<button class="gcard g${g}" onclick="go(${g})"><span class="ic">${IC[g]}</span><h3>${GN[g]}</h3><p>${SUB[g]}</p><div class="bar2"><i style="width:${ok/n*100}%"></i></div><small>Đã đúng ${ok}/${n} câu · Thi thử cao nhất: ${p.best?p.best+'/10':'chưa có'}</small></button>`}).join('')+`</div><div class="feat"><div><b>📝 Luyện tập</b><span>Chọn đáp án là biết đúng sai ngay</span></div><div><b>⏱️ Thi thử</b><span>Đề xáo ngẫu nhiên, có đồng hồ, chấm điểm /10</span></div><div><b>✍️ Tự luận</b><span>Tự viết rồi so với đáp án mẫu</span></div><div><b>🖥️ Thực hành</b><span>Làm theo từng bước, tick khi xong</span></div></div>`}
 function grade(){const TB=[['prac','📝 Luyện tập'],['exam','⏱️ Thi thử'],['essay','✍️ Tự luận'],['lab','🖥️ Thực hành']];return `<div class="top"><button class="ghost" onclick="go()">← Đổi lớp</button><h1>Tin học ${GN[S.g]}</h1></div><nav class="tabs">${TB.map(([k,l])=>`<button class="${S.tab==k?'on':''}" onclick="tab('${k}')">${l}</button>`).join('')}</nav>`+({prac,exam,essay,lab}[S.tab])()}
 const figs=(g,k,cap)=>[].concat(k||[]).map(i=>`<figure><img data-z src="${D[g].img[i]}" alt="Hình minh hoạ"></figure>`).join('')+(cap?`<p class="cap">${cap}</p>`:'');
@@ -97,5 +98,5 @@ const steps=a=>a.map(l=>/^Bước/.test(l)?`<label class="step"><input type="che
 function lab(){return D[S.g].lab.map((e,i)=>`<article class="card" data-lab><div class="qh"><span class="lv l3">Thực hành ${i+1}${e.meta?' · '+e.meta:''}</span><small class="pgc mut"></small></div>${stem(e.stem)}${figs(S.g,e.img,e.cap)}<h4>Các bước thực hiện</h4><div class="steps">${steps(e.steps)}</div>${e.grade.length?`<details><summary>📋 Thang điểm của bài này</summary>${e.grade.map(g=>`<p>${g}</p>`).join('')}</details>`:''}</article>`).join('')}
 function chk(){document.querySelectorAll('[data-lab]').forEach(c=>{const a=[...c.querySelectorAll('input')],b=a.filter(x=>x.checked).length;c.querySelector('.pgc').textContent=a.length?`Đã xong ${b}/${a.length} bước`:'';c.classList.toggle('fin',a.length>0&&a.length==b)})}
 document.addEventListener('click',e=>{if(e.target.dataset&&e.target.dataset.z!==undefined){$('#zm img').src=e.target.src;$('#zm').classList.add('on')}else if(e.target.closest('#zm'))$('#zm').classList.remove('on')});
-go();
+go(+location.hash.slice(1)||undefined);
 </script></body></html>
