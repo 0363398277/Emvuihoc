@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Công nghệ Vui – Ôn thi Hoa và cây cảnh</title>
+<style>
+:root{--c:#4f46e5;--c2:#e0e7ff;--ink:#1e293b;--mut:#64748b;--bg:#f4f6fb;--ok:#16a34a;--no:#dc2626;--line:#e2e8f0;--r:16px}
+body.g3{--c:#0d9488;--c2:#ccfbf1}body.g4{--c:#4f46e5;--c2:#e0e7ff}body.g5{--c:#ea580c;--c2:#ffedd5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.w{max-width:960px;margin:0 auto;padding:0 16px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar{display:flex;justify-content:space-between;align-items:center;height:58px}
+.brand{cursor:pointer;display:flex;align-items:center;gap:8px;font-size:18px}.brand small{color:var(--mut);margin-left:4px}
+.pill{background:var(--c2);color:var(--c);font-weight:700;padding:4px 14px;border-radius:99px}
+main{padding:20px 16px 60px}h1,h2,h3,h4{line-height:1.25;margin:0 0 10px}h2{font-size:20px;margin-top:26px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}button:disabled{opacity:.45;cursor:default}
+.hero{background:linear-gradient(135deg,#4338ca,#0ea5e9);color:#fff;border-radius:24px;padding:36px 28px;margin-bottom:8px}
+.hero h1{font-size:34px}.hero p{max-width:520px;opacity:.92;margin:0}
+.gc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.gcard{background:#fff;border:2px solid var(--line);border-radius:20px;padding:20px;text-align:left;transition:.2s;display:block}
+.gcard:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 10px 24px #0001}
+.gcard.g3{--c:#0d9488}.gcard.g4{--c:#4f46e5}.gcard.g5{--c:#ea580c}
+.ic{font-size:34px}.gcard h3{font-size:24px;color:var(--c);margin:6px 0 2px}.gcard p{margin:0 0 14px;color:var(--mut);font-size:14px;min-height:42px}
+.bar2{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:4px 0}.bar2 i{display:block;height:100%;background:var(--c);border-radius:9px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:10px}.feat div{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line)}.feat b{display:block}.feat span{color:var(--mut);font-size:14px}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:12px}.top h1{margin:0;font-size:26px}
+.ghost{border:1.5px solid var(--line);background:#fff;padding:8px 16px;border-radius:12px;font-weight:600}.ghost:hover:not(:disabled){border-color:var(--c);color:var(--c)}
+.pri{background:var(--c);color:#fff;padding:10px 22px;border-radius:12px;font-weight:700}.pri:hover:not(:disabled){filter:brightness(1.1)}.big{padding:14px 34px;font-size:18px;margin-top:10px}
+.tabs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);padding:6px;border-radius:16px;margin-bottom:16px;overflow-x:auto}
+.tabs button{flex:1;padding:10px 14px;border-radius:11px;font-weight:600;white-space:nowrap;color:var(--mut)}.tabs .on{background:var(--c);color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.ctr .chips{justify-content:center}
+.chips button{padding:6px 14px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-size:14px;font-weight:600}.chips .on{background:var(--c2);border-color:var(--c);color:var(--c)}
+.grid{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.grid button{width:38px;height:38px;border-radius:10px;background:#fff;border:1.5px solid var(--line);font-weight:700;font-size:14px}
+.grid .cur{border-color:var(--c);box-shadow:0 0 0 3px var(--c2)}.grid .ok{background:var(--ok);border-color:var(--ok);color:#fff}.grid .no{background:var(--no);border-color:var(--no);color:#fff}.grid .dn{background:var(--c);border-color:var(--c);color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:16px}.ctr{text-align:center}
+.qh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.mut{color:var(--mut);font-size:14px}
+.lv{font-size:13px;font-weight:700;padding:3px 12px;border-radius:99px}.l1{background:#dcfce7;color:#15803d}.l2{background:#fef3c7;color:#b45309}.l3{background:#fee2e2;color:#b91c1c}
+.st{font-size:18px;font-weight:600;margin:0 0 10px}.st.x{font-weight:400;font-size:16px}
+figure{margin:10px 0;text-align:center}figure img{max-width:100%;max-height:340px;border-radius:12px;border:1px solid var(--line);cursor:zoom-in;background:#fff}
+.cap{color:var(--mut);font-size:13px;font-style:italic;text-align:center;margin:0 0 10px}
+.opts{display:grid;gap:10px;margin-top:12px}.opt{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;transition:.15s}
+.opt b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--c2);color:var(--c);display:grid;place-items:center}
+.opt:hover:not(:disabled){border-color:var(--c);background:var(--c2)}.opt.sel{border-color:var(--c);background:var(--c2)}.opt.sel b{background:var(--c);color:#fff}
+.opt.ok{border-color:var(--ok);background:#dcfce7;opacity:1}.opt.ok b{background:var(--ok);color:#fff}.opt.no{border-color:var(--no);background:#fee2e2;opacity:1}.opt.no b{background:var(--no);color:#fff}
+.fb{margin-top:14px;padding:12px 16px;border-radius:12px;font-weight:600}.fb.ok{background:#dcfce7;color:#166534}.fb.no{background:#fee2e2;color:#991b1b}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 16px}.ctr .nav{justify-content:center}
+.exbar{position:sticky;top:58px;z-index:4;display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 14px;margin-bottom:12px}#tm{font-size:20px;color:var(--c)}
+.score{font-size:22px;color:var(--mut)}.score b{font-size:64px;color:var(--c)}.big-e{font-size:60px}
+.lvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;max-width:520px;margin:12px auto}
+textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:12px;padding:10px;font:inherit;margin:10px 0;resize:vertical}textarea:focus{outline:0;border-color:var(--c)}
+.sol{display:none;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:12px 18px;margin-top:12px}.sol.open{display:block}.sol p{margin:6px 0}.sol h4{color:#166534}
+.steps h5{margin:14px 0 4px;color:var(--c)}.step{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1.5px solid var(--line);border-radius:12px;margin:6px 0;cursor:pointer}.step input{margin-top:6px;width:18px;height:18px;accent-color:var(--c)}.step:has(input:checked){background:#f0fdf4;border-color:#86efac;text-decoration:line-through;color:var(--mut)}
+.note{background:#fffbeb;border-left:4px solid #f59e0b;padding:8px 12px;border-radius:8px;margin:8px 0;font-size:15px}
+.card.fin{border-color:var(--ok)}details{margin-top:12px}summary{cursor:pointer;font-weight:700;color:var(--c)}details p{margin:6px 0}
+#zm{display:none;position:fixed;inset:0;background:#000c;z-index:20;place-items:center;padding:20px;cursor:zoom-out}#zm.on{display:grid}#zm img{max-width:100%;max-height:100%;border-radius:12px;background:#fff}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}footer button{text-decoration:underline;font-size:13px;color:var(--mut)}
+@media(max-width:560px){.hero h1{font-size:26px}.st{font-size:17px}.card{padding:16px}.tabs button{padding:9px 10px;font-size:14px}.top h1{font-size:21px}}
+@media print{header,.tabs,.nav,footer,.exbar{display:none}}
+
+:root{--c:#16a34a;--c2:#dcfce7}
+body.d1{--c:#16a34a;--c2:#dcfce7}body.d2{--c:#db2777;--c2:#fce7f3}body.d3{--c:#0d9488;--c2:#ccfbf1}body.d4{--c:#ea580c;--c2:#ffedd5}body.d5{--c:#7c3aed;--c2:#ede9fe}body.d6{--c:#2563eb;--c2:#dbeafe}body.d7{--c:#d97706;--c2:#fef3c7}
+.hero{background:linear-gradient(135deg,#15803d,#ec4899)}
+.grid .pt{background:#f59e0b;border-color:#f59e0b;color:#fff}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.bank span{background:var(--c2);color:var(--c);font-weight:700;padding:4px 14px;border-radius:99px;font-size:15px}
+.fl{line-height:2.4}.fl b{color:var(--c);margin-left:4px}
+.bl{font:inherit;padding:5px 10px;border:2px solid var(--line);border-radius:10px;margin:0 4px;background:#fff;max-width:100%;color:var(--ink)}
+.bl:focus{outline:0;border-color:var(--c)}.bl.ok{border-color:var(--ok);background:#dcfce7}.bl.no{border-color:var(--no);background:#fee2e2}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}.mrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.mB div{padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}.mB b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--c2);color:var(--c);margin-right:6px}
+.tfr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}.tfb{display:flex;gap:8px;flex:none}
+.tfx{width:46px;height:42px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:18px}
+.tfx.sel{border-color:var(--c);background:var(--c2);color:var(--c)}.tfx.ok{border-color:var(--ok);background:#dcfce7;color:var(--ok);opacity:1}.tfx.no{border-color:var(--no);background:#fee2e2;color:var(--no);opacity:1}
+@media(max-width:560px){.mt{grid-template-columns:1fr}.tfr{flex-direction:column;align-items:flex-start}}
+</style></head><body>
+<header><div class="w bar"><div class="brand" onclick="go('home')">🌸 <b>Công nghệ Vui</b><small>Hoa &amp; cây cảnh</small></div><div id="hr"></div></div></header>
+<main class="w" id="app"></main>
+<footer>Nội dung theo 7 đề ôn tập Công nghệ – Trồng và chăm sóc hoa, cây cảnh trong chậu<br><button onclick="if(confirm('Xoá toàn bộ tiến độ đã lưu?')){ST={q:{},best:{}};S.ans={};S.rev={};save();go('home')}">Xoá tiến độ học</button></footer>
+<script>
+const S8=["(1) → (3) → (4) → (2)","(3) → (1) → (4) → (2)","(3) → (4) → (1) → (2)","(1) → (4) → (3) → (2)"];
+const Q8="Các bước trồng cây con vào chậu: (1) Đặt cây vào chậu; (2) Tưới nước; (3) Cho giá thể vào chậu; (4) Lấp giá thể, ấn nhẹ quanh gốc. Thứ tự đúng là:";
+const INTRO="Chọn từ trong ngoặc điền vào chỗ trống cho phù hợp:";
+const TF1="Đúng ghi Đ, sai ghi S về việc gieo hạt hoa, cây cảnh trong chậu:";
+const NOI="Nối tên các loại hoa, cây cảnh ở cột A với đặc điểm tương ứng ở cột B cho phù hợp.";
+const RAW={
+1:{m:[
+["Lợi ích của hoa, cây cảnh đối với đời sống là gì?",["Trang trí nhà ở, trường học, đường phố,…","Mang lại không gian xanh mát, nhiều màu sắc, hương thơm.","Giúp con người gần gũi với thiên nhiên.","Tất cả các ý trên đều đúng."],"D"],
+["Vì sao nên trồng hoa và cây cảnh ở nhà, trường học?",["Vì hoa và cây cảnh không cần chăm sóc.","Vì giúp không gian sống đẹp hơn, góp phần làm sạch không khí.","Vì hoa và cây cảnh có thể thay thế cây lương thực.","Vì cây cảnh không cần ánh sáng để phát triển."],"B"],
+["Loại cây nào sau đây thường được trồng làm cây cảnh?",["Cây lúa","Cây ngô","Cây xương rồng","Cây khoai lang"],"C"],
+["Vật liệu nào sau đây thường được dùng để trồng hoa, cây cảnh trong chậu?",["Đất trồng tơi xốp.","Cát xây dựng khô.","Sỏi đá nguyên khối.","Mùn cưa mục, ô nhiễm."],"A"],
+["Mai muốn trồng cây hoa vào chậu. Chiếc chậu nào sau đây phù hợp nhất?",["Chậu kín, không có lỗ thoát nước.","Chậu bị nứt vỡ nhiều chỗ.","Chậu có lỗ thoát nước ở đáy.","Chậu quá nhỏ so với cây."],"C"],
+["Trước khi gieo, hạt giống thường được xử lí bằng cách nào?",["Ngâm trong nước ấm một thời gian.","Phơi dưới nắng gắt cả ngày.","Ngâm trong nước sôi.","Để nguyên, không xử lí."],"A"],
+["Nam trồng cây vào chậu nhưng đặt cây sát mép chậu, nghiêng hẳn về một bên. Điều gì có thể xảy ra?",["Cây đứng vững hơn.","Cây ra hoa nhiều hơn.","Cây không cần tưới nước.","Cây dễ đổ, rễ không có chỗ phát triển đều."],"D"],
+"#8",
+["Việc làm nào sau đây giúp hoa, cây cảnh phát triển tốt?",["Tưới nước vừa đủ và đặt cây nơi có ánh sáng phù hợp.","Đặt cây nơi thiếu ánh sáng trong thời gian dài.","Không cần kiểm tra tình trạng của cây.","Tưới nước liên tục cho đất luôn ngập úng."],"A"],
+["Khi phát hiện lá cây bị sâu ăn, em nên làm gì?",["Bỏ mặc cây.","Ngắt bỏ tất cả lá của cây.","Bắt sâu, cắt bỏ lá bị hại và chăm sóc cây tiếp.","Tưới thật nhiều nước lên lá."],"C"]],
+f:{b:["xẻng nhỏ","bình tưới cây","chậu"],s:"Khi trồng cây, dùng {1} để xúc giá thể cho vào chậu. Sau khi trồng xong, dùng {2} để tưới nước nhẹ nhàng cho cây.",a:["xẻng nhỏ","bình tưới cây"]},
+j:{A:["Hoa hồng","Cây xương rồng","Hoa sen","Cây lưỡi hổ"],B:["Thân mọng nước, thường có gai.","Hoa nhiều màu sắc, thường có hương thơm.","Lá dài, cứng, mọc thành bụi.","Sống ở môi trường nước, lá to, hoa đẹp."],a:"BADC"},
+v:{q:TF1,s:[["Gieo hạt cách nhau vừa phải giúp cây con có chỗ phát triển tốt.","Đ"],["Sau khi gieo hạt, không cần quan tâm đến độ ẩm của đất.","S"]]}},
+2:{m:[
+["Hoa và cây cảnh có lợi ích nào sau đây đối với đời sống con người?",["Làm tăng khói bụi trong không khí.","Trang trí cảnh quan, làm đẹp môi trường sống.","Làm chật hẹp không gian sinh hoạt.","Làm hỏng bề mặt tường nhà."],"B"],
+["Vì sao trồng nhiều hoa và cây cảnh ở trường học, công viên giúp không khí trong lành hơn?",["Vì cây xanh hấp thụ một số khí độc, bụi bẩn và nhả khí ô-xi trong quá trình quang hợp.","Vì cây xanh hút khí ô-xi và nhả ra khí các-bô-níc suốt ngày đêm.","Vì hoa và cây cảnh tỏa ra hương thơm làm át mùi khói bụi.","Vì cây cảnh che nắng làm tăng nhiệt độ cao."],"A"],
+["Trong các loài hoa sau đây, loài hoa nào thường được trồng bằng củ hoặc thân rễ và nở rộ vào dịp Tết?",["Hoa hướng dương.","Hoa mười giờ.","Hoa lay-ơn (hoa dơn).","Hoa cúc đại."],"C"],
+["Chậu trồng hoa, cây cảnh không được làm từ vật liệu nào sau đây?",["Sứ","Xi măng","Nhựa","Giấy"],"D"],
+["Vì sao chậu trồng hoa, cây cảnh cần có lỗ thoát nước ở đáy chậu?",["Để rễ cây chui hết ra ngoài chậu.","Để giá thể tự chảy ra khỏi chậu.","Để nước thừa thoát ra ngoài, rễ cây không bị úng.","Để cây không cần tưới nước."],"C"],
+["Khi gieo hạt hoa, cây cảnh trong chậu, bước đầu tiên em cần làm là gì?",["Tưới nước thật đẫm làm ngập chậu.","Đặt chậu ở nơi có nắng gắt trực tiếp cả ngày.","Bón thật nhiều phân hóa học lên mặt đất.","Chuẩn bị chậu, giá thể và hạt giống."],"D"],
+["Tại sao sau khi gieo hạt vào chậu, ta chỉ phủ một lớp giá thể mỏng lên hạt và tưới nước nhẹ bằng bình phun sương?",["Để hạt không bị trôi, không bị vùi quá sâu khó nảy mầm và không bị dập.","Để tiết kiệm giá thể và tiết kiệm nước tưới.","Để hạt mau bị khô và rụng ra ngoài.","Để côn trùng dễ tìm thấy hạt."],"A"],
+"#8",
+["Thời điểm nào trong ngày tưới nước cho hoa và cây cảnh trong chậu là phù hợp nhất?",["Buổi trưa nắng gắt (11h – 13h).","Bất cứ lúc nào cũng được, kể cả lúc trời đang mưa lớn.","Buổi sáng sớm hoặc chiều mát.","Nửa đêm."],"C"],
+["Khi chăm sóc hoa, cây cảnh trong chậu, việc làm cỏ, xới nhẹ đất quanh gốc có tác dụng gì?",["Giúp đất tơi xốp, thoáng khí, hạn chế cỏ dại tranh chất dinh dưỡng và nước với cây.","Làm đứt rễ cây để cây ngừng phát triển.","Làm đất nén chặt lại để giữ nước không thoát được.","Làm cây rụng bớt lá vàng."],"A"]],
+f:{b:["giá thể","bình tưới cây","xẻng nhỏ"],s:"Khi trồng hoa, cây cảnh trong chậu, cần cho {1} vào chậu để giữ cây và cung cấp chất dinh dưỡng. Sau khi trồng xong, dùng {2} để tưới nước nhẹ nhàng cho cây.",a:["giá thể","bình tưới cây"]},
+j:{A:["Hoa hồng","Hoa mười giờ","Hoa đào","Cây xương rồng"],B:["Thân mọng nước, có gai, chịu hạn tốt.","Hoa màu hồng, đặc trưng cho Tết ở miền Bắc.","Thân có gai, hoa nhiều màu và thường có hương thơm.","Hoa thường nở vào khoảng 10 giờ sáng, có nhiều màu."],a:"CDBA"},
+v:{q:TF1,s:[["Khi gieo hạt, cần rắc hạt đều trên mặt giá thể, tránh rắc dồn vào một chỗ.","Đ"],["Sau khi gieo hạt, cần tưới nước thật nhiều cho ngập mặt giá thể.","S"]]}},
+3:{m:[
+["Lợi ích của hoa, cây cảnh đối với đời sống là gì?",["Trang trí nhà ở, trường học, nơi làm việc, khu vui chơi, đường phố...","Mang lại không gian xanh mát, nhiều màu sắc, hương thơm cho con người.","Giúp con người gần gũi với thiên nhiên.","Tất cả các đáp án trên đều đúng."],"D"],
+["Loài hoa có thể làm thuốc chữa bệnh là?",["Hoa cúc","Hoa sen","Hoa phượng","Hoa hướng dương"],"B"],
+["Lá hoa hồng có đặc điểm nào dưới đây?",["Mép hình răng cưa.","Màu trắng.","Có gai.","Mọc đơn lẻ."],"A"],
+["Em hãy sử dụng dụng cụ phù hợp để tưới nước cho hoa, cây cảnh ở nhà?",["Xẻng nhỏ.","Bình tưới cây nhỏ.","Cái bay.","Kéo cắt tỉa cành."],"B"],
+["Găng tay làm vườn có tác dụng gì?",["Bảo vệ đôi tay trong quá trình làm vườn khỏi đất bẩn.","Bảo vệ đôi tay trong quá trình làm vườn khỏi các hoá chất từ phân bón, thuốc trừ sâu, thuốc diệt cỏ.","Tránh những tổn thương do va chạm với các vật sắc nhọn, cành cây trong quá trình làm vườn.","Tất cả các đáp án trên đều đúng."],"D"],
+["Sau khi gieo hạt, chúng ta cần làm gì?",["Tưới đều đặn 5-10 lần bằng bình nước nhỏ.","Tưới thật nhiều nước mỗi ngày.","Tưới đều đặn 1 ngày 2 lần bằng bình phun sương.","Để hạt giống dưới ánh nắng mặt trời."],"C"],
+["Bước đầu tiên cần làm khi trồng hoa, cây cảnh trong chậu là?",["Tưới nhẹ nước quanh gốc cây.","Sử dụng một tấm lưới nhỏ hay một viên sỏi có kích thước lớn hơn lỗ thoát nước đặt lên trên lỗ thoát nước ở đáy chậu.","Đặt cây đứng thẳng ở giữa chậu, cho thêm giá thể vào chậu cho đến khi lấp kín gốc và rễ, dùng tay ấn nhẹ quanh gốc cây cho chắc chắn.","Chuẩn bị vật liệu, vật dụng và dụng cụ trồng hoa, cây cảnh."],"D"],
+"#8",
+["Đâu không phải là cách bón phân cho hoa, cây cảnh?",["Bón phân xung quanh gốc cây.","Bón phân vào ngọn cây.","Pha với nước và tưới vào gốc cây.","Pha với nước và phun lên lá cây."],"B"],
+["Nếu hoa, cây cảnh không được tưới đủ nước thì sẽ ảnh hưởng đến cái gì của hoa, cây cảnh?",["Sự sống của hoa, cây cảnh.","Sự phát triển của hoa, cây cảnh.","Sự đơm hoa, kết trái của hoa, cây cảnh.","Sự sống và sự phát triển của hoa, cây cảnh."],"D"]],
+f:{b:["thoát nước","ánh sáng","giá thể","tưới"],s:"Khi trồng cây, chậu dùng để chứa {1}, trước khi cho giá thể vào ta lót một viên sỏi lớn hơn lỗ thoát nước để giúp {2} tốt hơn, tránh úng rễ. Sau khi trồng xong cần {3} đủ nước cho cây và đặt chậu ở nơi có {4} phù hợp với từng loại cây.",a:["giá thể","thoát nước","tưới","ánh sáng"]},
+j:{A:["Hoa hồng","Hoa sen","Hoa mai","Cây lan ý"],B:["Trang trí cảnh quan, trưng bày ngày Tết.","Làm sạch không khí, trang trí cảnh quan.","Trang trí cảnh quan, thể hiện tình cảm, làm nước hoa.","Sống dưới nước, hoa màu hồng hoặc trắng."],a:"CDAB"},
+v:{q:"Đúng ghi Đ, sai ghi S cho mỗi nhận định sau về chăm sóc hoa, cây cảnh trong chậu:",s:[["Hoa và cây cảnh trong chậu cần đủ ánh sáng để quang hợp.","Đ"],["Chỉ cần ánh sáng, nước, không khí, chất khoáng cây phát triển tốt.","S"]]}},
+4:{m:[
+["Hoa, cây cảnh thường không được dùng để trang trí ở nơi nào?",["Đường phố","Trường học","Nhà kho","Công viên"],"C"],
+["Vì sao trồng hoa, cây cảnh giúp không khí trong lành hơn?",["Vì khi quang hợp, cây lấy khí các-bô-níc và thải ra khí ô-xi.","Vì khi quang hợp, cây lấy khí ô-xi và thải ra khí các-bô-níc.","Vì cây lấy khí ni-tơ và thải ra hơi nước.","Vì cây không lấy khí nào từ không khí."],"A"],
+["Vào dịp Tết Nguyên đán, loài hoa nào đặc trưng nhất cho mùa xuân ở miền Nam?",["Hoa sen","Hoa mai","Hoa cúc","Hoa hồng"],"B"],
+"=2.4","=2.5",
+["Cách xử lí hạt giống trước khi gieo nào sau đây là đúng?",["Ngâm hạt giống trong nước lạnh từ 2 đến 3 giờ.","Ngâm hạt giống trong nước sôi từ 2 đến 5 giờ.","Ngâm hạt giống trong nước ấm từ 2 đến 5 giờ.","Gieo hạt ngay, không cần xử lí."],"C"],
+["Nam cho giá thể đầy sát miệng chậu rồi mới tưới nước cho cây. Điều gì có thể xảy ra?",["Cây lớn nhanh hơn.","Rễ cây không cần nước nữa.","Giá thể được giữ chặt trong chậu.","Nước dễ tràn ra ngoài và làm trôi giá thể."],"D"],
+"#8",
+["Vì sao cần cắt bỏ những cành, lá già, héo úa hoặc bị sâu bệnh của cây cảnh?",["Để cây không cần nước và ánh sáng nữa.","Để cây nhanh khô héo hơn.","Để cây gọn đẹp, hạn chế sâu bệnh và nảy chồi mới tốt hơn.","Để cây không còn rễ."],"C"],
+["Khi bón phân cho hoa, cây cảnh trong chậu, việc làm nào sau đây là đúng?",["Bón thật nhiều phân để cây lớn nhanh.","Đổ phân trực tiếp lên lá và hoa.","Bón phân liên tục mỗi ngày.","Bón đúng loại phân và đúng lượng phù hợp với cây."],"D"]],
+f:"=2",j:"=2",v:"=2"},
+5:{m:[
+["Vào các dịp lễ như 8/3, 20/10, 20/11,… mọi người thường tặng hoa nhằm mục đích nào sau đây?",["Chỉ để làm đồ ăn.","Chỉ để bán lấy tiền.","Chỉ để che mưa, che nắng.","Bày tỏ tình cảm, lòng biết ơn."],"D"],
+["Vì sao hoa, cây cảnh được trồng nhiều ở công viên, đường phố, khuôn viên trường học?",["Vì để cung cấp lương thực chính cho mọi người.","Vì giúp trang trí, tạo cảnh quan đẹp và làm sạch không khí.","Vì để làm đồ dùng học tập cho học sinh.","Vì để thay thế hoàn toàn nhà cửa."],"B"],
+["Loại hoa nào sau đây sống dưới nước và nở vào mùa hè?",["Hoa hồng","Hoa đào","Hoa mai","Hoa sen"],"D"],
+["Dụng cụ nào sau đây dùng để xúc giá thể cho vào chậu?",["Xẻng nhỏ","Kéo cắt cành","Bình tưới cây","Găng tay"],"A"],
+["Vì sao nên chọn chậu có móc treo để trồng hoa, cây cảnh ở ban công, cửa sổ?",["Vì chậu rất nặng, đứng vững.","Vì không cần giá thể.","Vì chậu treo được, tiết kiệm diện tích.","Vì không cần tưới nước."],"C"],
+["Khi gieo hạt, cần cho giá thể vào chậu cho đến khi giá thể cách miệng chậu bao nhiêu xăng-ti-mét?",["1 cm","Từ 2 cm đến 5 cm","Từ 7 cm đến 10 cm","Từ 10 cm đến 15 cm"],"B"],
+["Vì sao sau khi trồng cây vào chậu cần tưới nhẹ nước quanh gốc cây?",["Để giá thể đủ ẩm, cung cấp nước cho cây.","Để giá thể bay ra ngoài chậu.","Để rễ cây bị cắt ngắn.","Để cây héo nhanh hơn."],"A"],
+["Thứ tự đúng các bước trồng hoa, cây cảnh trong chậu (sau khi đã chuẩn bị vật liệu, dụng cụ) là: (1) Cho giá thể vừa đủ vào chậu; (2) Đặt lưới nhỏ hoặc sỏi lên lỗ thoát nước ở đáy chậu; (3) Tưới nhẹ nước quanh gốc cây; (4) Đặt cây vào giữa chậu, thêm giá thể, ấn nhẹ quanh gốc.",["(1) → (2) → (3) → (4)","(2) → (1) → (4) → (3)","(1) → (4) → (2) → (3)","(2) → (1) → (3) → (4)"],"B"],
+["Vì sao cần đặt chậu hoa, cây cảnh ở nơi đủ ánh sáng như gần cửa sổ, ban công?",["Để cây nhanh bị héo.","Để lá cây bị cháy.","Để cây không cần tưới nước.","Để cây quang hợp, sinh trưởng và phát triển tốt."],"D"],
+["Khi tưới nước cho hoa, cây cảnh trong chậu, việc làm nào sau đây là đúng?",["Dùng bình tưới, tưới nhẹ, đều, đủ ẩm giá thể.","Dùng máy bơm tưới thật mạnh.","Tưới thật nhiều cho ngập gốc cây.","Không cần tưới khi cây bị héo."],"A"]],
+f:{b:["xơ dừa","găng tay làm vườn","kéo cắt cành","bình tưới cây"],s:"Giá thể trồng chậu có thể làm từ {1}, trấu hun, mùn cưa và đá. Khi làm vườn, em đeo {2} để bảo vệ tay, dùng {3} để cắt tỉa cành, lá và dùng {4} để tưới nước.",a:["xơ dừa","găng tay làm vườn","kéo cắt cành","bình tưới cây"]},
+j:{A:["Hoa đào","Cây cọ cảnh","Cây sống đời","Cây thiết mộc lan"],B:["Lá hình quạt, mép răng cưa, cuống lá dài có gai.","Hoa kép màu đỏ thẫm hoặc hồng nhạt, nở vào mùa xuân.","Thân gỗ dạng cột, khi bị cắt sẽ đâm chồi quanh vết cắt.","Thân tròn nhẵn, lá dày mọng nước, hoa đỏ hoặc hồng nở thành cụm ở đầu cành."],a:"BADC"},
+v:{q:"Đúng ghi Đ, sai ghi S cho mỗi nhận định sau về gieo hạt hoa, cây cảnh trong chậu:",s:[["Hạt giống cần được xử lí trước khi gieo vào chậu.","Đ"],["Sau khi gieo hạt, cần tưới nhiều nước cho ngập mặt giá thể.","S"],["Khi gieo hạt, cần chuẩn bị chậu, giá thể, hạt giống, xẻng nhỏ, bình tưới cây.","Đ"],["Gieo hạt xong, không cần thu dọn dụng cụ và vệ sinh sạch sẽ.","S"]]}},
+6:{m:[
+["Hoa, cây cảnh được sử dụng để trang trí ở những nơi nào sau đây?",["Chỉ ở những nơi tổ chức lễ hội.","Chỉ ở trường học.","Nhà ở, trường học, nơi làm việc và các khu vực công cộng.","Chỉ ở công viên."],"C"],
+["Vì sao trồng hoa, cây cảnh giúp không khí trong lành hơn?",["Vì khi quang hợp, cây hấp thụ khí các-bon đi-ô-xít (CO₂) và thải ra khí ô-xi (O₂).","Vì khi quang hợp, cây hấp thụ khí ô-xi (O₂) và thải ra khí các-bon đi-ô-xít (CO₂).","Vì cây hấp thụ khí ni-tơ (N₂) và thải ra khí hi-đrô (H₂).","Vì cây không cần hấp thụ khí nào từ không khí."],"A"],
+["Vào dịp Tết Nguyên đán, ở miền Bắc nhiều gia đình thường chưng loại hoa nào sau đây?",["Hoa sen.","Hoa đào.","Hoa phượng.","Cây xương rồng."],"B"],
+["Dụng cụ nào sau đây dùng để cắt tỉa cành, lá của hoa, cây cảnh?",["Bình tưới cây.","Xẻng nhỏ.","Chậu trồng cây.","Kéo cắt cành."],"D"],
+"=2.5",
+["Bước nào sau đây cần làm đầu tiên khi gieo hạt hoa, cây cảnh trong chậu?",["Tưới nước.","Chuẩn bị vật liệu, vật dụng và dụng cụ.","Cho giá thể vào chậu.","Gieo hạt."],"B"],
+["Khi trồng cây vào chậu, vì sao cần dùng tay ấn nhẹ giá thể xung quanh gốc cây?",["Để cây đứng vững trong chậu.","Để rễ cây bị cắt ngắn.","Để giá thể bay ra khỏi chậu.","Để cây ra hoa ngay."],"A"],
+"#8","=4.9","=4.10"],
+f:{b:["chậu","giá thể","xẻng nhỏ","bình tưới cây"],s:"Khi trồng hoa, cây cảnh, cần chọn {1} phù hợp với cây. Cho {2} vào chậu để cây sinh trưởng. Dùng {3} để xúc giá thể và {4} để tưới nước.",a:["chậu","giá thể","xẻng nhỏ","bình tưới cây"]},
+j:{A:["Hoa hồng","Hoa sen","Hoa mai","Cây xương rồng"],B:["Thân mọng nước, có gai, chịu hạn tốt.","Hoa màu vàng, phổ biến ở miền Nam dịp Tết.","Thân có gai, hoa nhiều màu và thường có hương thơm.","Sống dưới nước, hoa màu hồng hoặc trắng."],a:"CDBA"},
+v:{q:TF1,s:[["Hạt giống được ngâm trong nước ấm trước khi gieo giúp hạt hút nước, dễ nảy mầm.","Đ"],["Gieo hạt xong không cần lấp giá thể, để hạt nằm trên mặt chậu.","S"],["Giá thể cho vào chậu đầy sát miệng chậu để dễ tưới nước.","S"],["Sau khi gieo hạt, cần tưới nhẹ nước để giá thể đủ ẩm cho hạt nảy mầm.","Đ"]]}},
+7:{m:[
+["Hoa và cây cảnh mang lại lợi ích nào sau đây cho con người?",["Làm nhà ở.","Trang trí, làm đẹp môi trường sống.","Làm phương tiện đi lại.","Làm đồ dùng học tập."],"B"],
+["Vì sao lớp học nên có vài chậu cây cảnh?",["Vì cây cảnh có thể thay thế bàn ghế.","Vì cây cảnh dùng làm đồ dùng học tập.","Vì cây cảnh làm lớp học tối hơn.","Vì cây làm đẹp lớp học và giúp không khí trong lành."],"D"],
+["Hoa hồng, hoa cúc, cây lưỡi hổ thuộc nhóm nào sau đây?",["Hoa, cây cảnh.","Cây lương thực.","Cây ăn quả.","Cây công nghiệp."],"A"],
+["Vật dụng nào giúp bảo vệ đôi tay khi trồng và chăm sóc cây?",["Khẩu trang.","Găng tay làm vườn.","Ủng đi mưa.","Kính râm."],"B"],
+["Muốn giá thể vừa tơi xốp, giữ được ẩm, vừa thoát nước tốt, Nam nên chọn hỗn hợp nào?",["Đất sét nén chặt.","Cát khô nguyên chất.","Sỏi đá nguyên khối.","Đất trộn xơ dừa, trấu hun hoặc phân hữu cơ."],"D"],
+["Khi gieo hạt hoa vào chậu, việc làm nào sau đây là đúng?",["Gieo hạt thật sâu dưới lớp giá thể dày.","Gieo hạt sát mặt chậu, không lấp giá thể.","Gieo hạt vừa phải, phủ một lớp giá thể mỏng.","Gieo hạt xong không cần tưới nước."],"C"],
+"=4.7","#8",
+["Trời nắng nóng, em nên tưới nước cho chậu hoa vào lúc nào là tốt nhất?",["Đúng 12 giờ trưa.","Giữa trưa nắng gắt.","Sáng sớm hoặc chiều mát.","Không cần tưới."],"C"],
+["Dấu hiệu nào sau đây không phải là biểu hiện của cây thiếu ánh sáng?",["Cháy lá do nắng gắt.","Lá cây bị vàng.","Cây yếu, vươn dài.","Cây lớn chậm."],"A"]],
+f:{b:["kéo cắt tỉa","bình tưới cây","găng tay"],s:"Để cắt bỏ cành, lá già, em dùng {1}. Để tưới nước nhẹ nhàng cho cây con, em dùng {2}.",a:["kéo cắt tỉa","bình tưới cây"]},
+j:{A:["Hoa hướng dương","Hoa cúc","Cây trầu bà","Cây sen đá"],B:["Lá mọng nước, xếp như bông hoa, chịu hạn tốt.","Thân leo, lá hình trái tim.","Hoa to, màu vàng, hướng về phía Mặt Trời.","Nhiều cánh nhỏ, màu vàng, trắng, tím,…"],a:"CDBA"},
+v:{q:"Đúng ghi Đ, sai ghi S về các bước gieo hạt hoa, cây cảnh trong chậu:",s:[["Bước đầu tiên là chuẩn bị vật liệu, vật dụng và dụng cụ.","Đ"],["Tưới nước được làm trước khi cho giá thể vào chậu.","S"]]}}
+};
+const E=[
+[1,1,"Chậu lưỡi hổ nhà Mai đã trồng hơn một năm. Gần đây cây ngừng lớn, rễ mọc chằng chịt, đâm cả ra lỗ thoát nước dưới đáy chậu. Em hãy đề xuất cách xử lí để cây tiếp tục phát triển tốt.",["– Thay sang chậu mới to hơn để bộ rễ có chỗ phát triển.","– Bổ sung giá thể tơi xốp, giàu dinh dưỡng khi sang chậu; tưới nước vừa đủ để cây nhanh bén rễ."]],
+[1,2,"Cây hoa nhà em có lá vàng, có sâu bám, đất trong chậu lúc nào cũng ướt sũng. Em sẽ làm hai việc gì để cứu cây? Vì sao?",["– Ngừng tưới nước, để đất khô bớt; kiểm tra lỗ thoát nước, đặt chậu nơi thoáng. Vì đất quá ướt làm rễ bị úng, cây dễ vàng lá.","– Bắt sâu, cắt bỏ lá vàng, lá bị hại. Vì sâu phá hại cây, lá hỏng làm cây yếu và dễ lây bệnh."]],
+[2,3,"Gia đình em muốn trồng một chậu hoa nhỏ để đặt ở bệ cửa sổ có nắng nhẹ. Em hãy nêu ngắn gọn các bước trồng hoa vào chậu (từ chuẩn bị đến hoàn thiện).",["– Bước 1: Chuẩn bị chậu có lỗ thoát nước, giá thể (đất trộn phân hữu cơ, xơ dừa,…), cây hoa con và dụng cụ (xẻng nhỏ, bình tưới,…).","– Bước 2: Lót vật liệu thoát nước (nếu cần), cho một lớp giá thể vào đáy chậu.","– Bước 3: Đặt cây hoa thẳng đứng vào giữa chậu, lấp giá thể kín gốc và ấn nhẹ xung quanh để giữ cây vững.","– Bước 4: Tưới nước nhẹ quanh gốc, vệ sinh khu vực trồng và đặt chậu ở vị trí phù hợp."]],
+[2,4,"Sau một tuần đi vắng, em thấy chậu cây cảnh ở ban công có một số lá úa vàng, gốc hơi có cỏ dại và đất mặt hơi se cứng. Em sẽ làm gì để chăm sóc lại chậu cây đó?",["– Nhổ bỏ cỏ dại quanh gốc, xới nhẹ lớp đất mặt cho tơi xốp, thoáng khí.","– Cắt tỉa, nhặt bỏ các lá úa vàng, héo để tránh sâu bệnh và tập trung dinh dưỡng cho cây.","– Tưới nước vừa đủ ẩm (nên tưới vào sáng sớm hoặc chiều mát) và giữ chậu ở vị trí ánh sáng phù hợp."]],
+[3,5,"Làm thế nào để biết chậu hoa và cây cảnh sau khi trồng đã đạt yêu cầu?",["Cây đứng thẳng và chắc chắn; giá thể nén vừa, phủ kín gốc; cây được tưới đủ ẩm, không đọng nước."]],
+[3,6,"Nêu các công việc chăm sóc hoa và cây cảnh trong lớp học của em.",["– Để cây nơi có ánh sáng phù hợp.","– Tưới nước vào buổi sáng sớm hoặc chiều mát.","– Vệ sinh, cắt tỉa lá vàng, lá héo, lau bụi trên lá và bắt sâu.","– Bón đúng loại phân, đúng liều lượng và đúng thời điểm theo nhu cầu của cây."]],
+[4,7,"Chậu cây lưỡi hổ nhà Mai đã trồng hơn một năm. Gần đây cây ngừng lớn, rễ mọc chằng chịt, đâm cả ra lỗ thoát nước dưới đáy chậu. Em hãy đề xuất cách xử lí để cây tiếp tục phát triển tốt.",["– Thay sang chậu mới to hơn để bộ rễ có chỗ phát triển.","– Bổ sung giá thể tơi xốp, giàu dinh dưỡng; tưới nước vừa đủ để cây nhanh bén rễ."]],
+[4,8,"Chậu cây cảnh đặt ở góc lớp ít ánh sáng, giá thể trong chậu rất khô nên lá cây bị vàng, héo. Nếu được giao chăm sóc chậu cây này, em sẽ làm hai việc gì để giúp cây tươi tốt trở lại? Vì sao?",["– Chuyển chậu đến nơi có ánh sáng phù hợp: giúp cây nhận đủ ánh sáng để quang hợp, phát triển.","– Tưới nước nhẹ nhàng, vừa đủ làm ẩm giá thể: giúp cây không thiếu nước và tránh úng."]],
+[5,9,"Bạn Nam trồng cây vào chậu nhưng khi tưới nước, giá thể bị trôi ra ngoài qua lỗ thoát nước ở đáy chậu. Em hãy nêu hai việc làm để trồng lại cây cho đúng cách.",["– Đặt tấm lưới nhỏ hoặc viên sỏi có kích thước lớn hơn lỗ thoát nước lên lỗ thoát nước ở đáy chậu để giữ giá thể, nước thừa vẫn thoát được.","– Cho lượng giá thể vừa đủ, đặt cây đứng thẳng giữa chậu, lấp kín gốc và rễ, ấn nhẹ quanh gốc rồi tưới nhẹ nước quanh gốc."]],
+[5,10,"Nhà bạn Mai có một chậu hoa hồng đặt ở ban công. Mấy hôm nay, bạn thấy trên cây có nhiều hoa đã tàn, nhiều lá già úa vàng, lá bám bụi bẩn và có những con sâu đang ăn lá làm lá thủng lỗ chỗ. Nếu em là bạn Mai, em sẽ làm hai việc gì để chăm sóc cây? Giải thích lí do.",["– Cắt bỏ hoa tàn, lá già và vệ sinh lá cây: giúp cây gọn đẹp, sạch sẽ, hạn chế sâu bệnh và nảy chồi mới tốt hơn.","– Bắt sâu cho cây: bảo vệ lá, hoa khỏi sâu phá hoại, giúp cây phát triển tốt."]],
+[6,11,"Cây hoa lan trồng trong chậu bị nghiêng, gốc không đứng vững vì giá thể còn quá ít. Em hãy nêu hai việc làm để giúp cây đứng vững.",["– Bổ sung giá thể vào chậu, bảo đảm giá thể vừa kín gốc và rễ cây, cách miệng chậu từ 2 cm đến 5 cm.","– Điều chỉnh cây đứng thẳng, dùng tay ấn nhẹ giá thể xung quanh gốc để cây đứng vững."]],
+[6,12,"Chậu cây cảnh ở góc lớp thiếu ánh sáng, giá thể rất khô nên lá bị vàng, héo. Em sẽ làm hai việc gì để giúp cây tươi trở lại? Vì sao?",["– Chuyển chậu đến nơi có ánh sáng phù hợp: giúp cây nhận đủ ánh sáng để quang hợp, phát triển.","– Tưới nước nhẹ nhàng, vừa đủ làm ẩm giá thể: giúp cây không thiếu nước và tránh úng."]],
+[7,13,"Lớp em có “Góc xanh”. Em được phân công trồng một cây hoa con vào chậu. Em hãy nêu các việc em sẽ làm theo thứ tự (ít nhất 4 việc).",["HS nêu được các việc theo thứ tự hợp lí. Gợi ý:","(1) Chuẩn bị chậu, giá thể, cây con, dụng cụ (xẻng nhỏ, bình tưới, găng tay).","(2) Đậy bớt lỗ thoát nước, cho giá thể vào chậu.","(3) Đặt cây vào giữa chậu, lấp giá thể, ấn nhẹ quanh gốc.","(4) Tưới nước nhẹ nhàng, đặt chậu nơi có ánh sáng phù hợp."]],
+[7,14,"Cuối tuần, cả nhà em đi vắng 3 ngày, em lo chậu hoa trên ban công bị khô héo. Em sẽ làm gì để chậu hoa vẫn sống tốt?",["– Tưới đủ nước trước khi đi; đặt chậu nơi mát, tránh nắng gắt.","– Nhờ người thân, hàng xóm tưới giúp; hoặc dùng chai nhựa đục lỗ cắm vào chậu để nước thấm dần."]]
+].map(([d,n,q,a])=>({d,n,q,a}));
+
+/* ---- dựng dữ liệu ---- */
+const D={};
+for(let d=1;d<=7;d++){const r=RAW[d],L=[];
+ const cp=(x,n)=>Object.assign({},x,{d,n,k:d+'-'+n});
+ r.m.forEach((m,i)=>{let o;
+  if(m=='#8')o={t:'mcq',q:Q8,o:{A:S8[0],B:S8[1],C:S8[2],D:S8[3]},a:'B'};
+  else if(typeof m=='string'){const[a,b]=m.slice(1).split('.');o=D[a][b-1]}
+  else o={t:'mcq',q:m[0],o:{A:m[1][0],B:m[1][1],C:m[1][2],D:m[1][3]},a:m[2]};
+  L.push(cp(o,i+1))});
+ const rf=(x,t)=>typeof x=='string'?D[x.slice(1)][t=='fill'?10:t=='match'?11:12]:x;
+ L.push(cp(Object.assign({t:'fill',q:INTRO},rf(r.f,'fill')),11));
+ const j=rf(r.j,'match');L.push(cp(j.t?j:{t:'match',q:NOI,A:j.A,B:j.B,a:j.a.split('')},12));
+ const v=rf(r.v,'tf');L.push(cp(v.t?v:{t:'tf',q:v.q,s:v.s},13));
+ D[d]=L}
+
+/* ---- trạng thái ---- */
+const $=s=>document.querySelector(s),LS='congnghe_hoa_v1';
+let ST={q:{},best:{}},S={ans:{},ea:{},rev:{}},T;
+try{Object.assign(ST,JSON.parse(localStorage.getItem(LS)))}catch(e){}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(ST))}catch(e){}};
+const IT=k=>{const[d,n]=k.split('-');return D[d][n-1]};
+const AM=()=>S.v=='exam'?S.ea:S.ans;
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const IC=['','🌹','🌼','🌷','🌵','🌸','🌿','🌻'];
+function sc(it,a){const v=a&&a.v;if(it.t=='mcq')return[v==it.a?1:0,1];const A=it.t=='tf'?it.s.map(x=>x[1]):it.a;let o=0;A.forEach((w,i)=>{if(v&&v[i]==w)o++});return[o,A.length]}
+const fr=(it,a)=>{const[o,t]=sc(it,a);return o/t};
+const answered=(it,a)=>a&&a.v&&(it.t=='mcq'?!!a.v:a.v.some(x=>x));
+const cnt=d=>D[d].filter(i=>ST.q[i.k]===1).length;
+
+function go(v){clearInterval(T);S.v=v;S.ex=null;if(v=='prac')setF(S.f||1);else render();scrollTo(0,0)}
+function setF(f){S.f=f;S.i=0;
+ S.L=f=='w'?Object.keys(ST.q).filter(k=>ST.q[k]<1).sort((x,y)=>{const[a,b]=x.split('-'),[c,d]=y.split('-');return a-c||b-d}):D[f].map(i=>i.k);
+ if(f=='w')S.L.forEach(k=>{delete S.ans[k];delete S.rev[k]});
+ render();scrollTo(0,0)}
+function render(){document.body.className=S.v=='prac'&&typeof S.f=='number'?'d'+S.f:'';
+ $('#hr').innerHTML=S.v=='home'?'':`<button class="ghost" onclick="go('home')">🏠 Trang chủ</button>`;
+ $('#app').innerHTML=(S.v=='home'?'':tabs())+({home,prac,exam,essay}[S.v])()}
+const tabs=()=>`<nav class="tabs">${[['prac','📝 Luyện tập'],['exam','⏱️ Thi thử'],['essay','✍️ Tự luận']].map(([k,l])=>`<button class="${S.v==k?'on':''}" onclick="go('${k}')">${l}</button>`).join('')}</nav>`;
+
+function home(){const w=Object.keys(ST.q).filter(k=>ST.q[k]<1).length;
+return `<section class="hero"><h1>Ôn thi Công nghệ<br>Hoa &amp; cây cảnh 🌱</h1><p>Luyện từng câu, thi thử có bấm giờ và ôn tự luận về trồng, chăm sóc hoa, cây cảnh trong chậu — gồm 7 đề ôn tập.</p></section><h2>Chọn đề để luyện</h2><div class="gc">`+
+[1,2,3,4,5,6,7].map(d=>`<button class="gcard" style="--c:${['','#16a34a','#db2777','#0d9488','#ea580c','#7c3aed','#2563eb','#d97706'][d]}" onclick="S.f=${d};go('prac')"><span class="ic">${IC[d]}</span><h3>Đề ${d}</h3><p>10 trắc nghiệm · điền từ · nối cột · đúng/sai</p><div class="bar2"><i style="width:${cnt(d)/13*100}%"></i></div><small>Đã đúng ${cnt(d)}/13 câu${ST.best[d]?' · Thi thử cao nhất: '+ST.best[d]+'/10':''}</small></button>`).join('')+
+`</div><div class="feat"><div><b>📝 Luyện tập</b><span>Chọn đáp án là biết đúng sai ngay</span></div><div><b>⏱️ Thi thử</b><span>Có đồng hồ, chấm điểm /10${ST.best.mix?' · cao nhất (trộn): '+ST.best.mix+'/10':''}</span></div><div><b>✍️ Tự luận</b><span>14 câu, tự viết rồi so với đáp án mẫu</span></div><div><b>💪 Câu chưa đúng</b><span>${w?`Có ${w} câu cần ôn lại — <a href="#" onclick="S.f='w';go('prac');return false">ôn ngay</a>`:'Làm bài để lưu các câu sai'}</span></div></div>`}
+
+const sel=(k,i,v,opts,ph,cls,R)=>`<select class="bl ${cls}" ${R?'disabled':''} onchange="setA('${k}',${i},this.value)"><option value="">${ph}</option>${opts.map(o=>`<option ${v==o?'selected':''}>${o}</option>`).join('')}</select>`;
+function card(it,m){const k=it.k,a=AM()[k]||{},v=a.v,R=m=='r'||(m=='p'&&S.rev[k]),[o,t]=sc(it,a),TY={mcq:'Trắc nghiệm',fill:'Điền từ',match:'Nối cột',tf:'Đúng – Sai'}[it.t];
+ let b='',fb='',ans='';
+ const cl=(i,w)=>R?((v&&v[i]==w)?'ok':'no'):'';
+ if(it.t=='mcq'){
+  b=`<p class="st">${it.q}</p><div class="opts">${Object.entries(it.o).map(([L,x])=>{const c=R?(L==it.a?'ok':L==v?'no':''):(v==L?'sel':'');return `<button class="opt ${c}" ${R?'disabled':''} onclick="pickM('${k}','${L}')"><b>${L}</b><span>${x}</span></button>`}).join('')}</div>`;
+  if(R)fb=`<div class="fb ${v==it.a?'ok':'no'}">${v==it.a?'🎉 Chính xác! Giỏi lắm!':(v?`💡 Em chọn ${v} – chưa đúng rồi. `:'Em chưa trả lời. ')+'Đáp án đúng là <b>'+it.a+'. '+it.o[it.a]+'</b>'}</div>`}
+ else if(it.t=='fill'){
+  b=`<p class="st">${it.q}</p><div class="bank">${it.b.map(w=>`<span>${w}</span>`).join('')}</div><p class="st x fl">${it.s.replace(/\{(\d)\}/g,(_,n)=>`<b>(${n})</b>`+sel(k,n-1,(v||[])[n-1],it.b,'— chọn —',cl(n-1,it.a[n-1]),R))}</p>`;
+  ans=it.a.map((w,i)=>`(${i+1}) ${w}`).join(' · ')}
+ else if(it.t=='match'){
+  b=`<p class="st">${it.q}</p><div class="mt"><div>${it.A.map((x,i)=>`<div class="mrow"><span>${i+1}. ${x}</span>${sel(k,i,(v||[])[i],['A','B','C','D'],'Nối với…',cl(i,it.a[i]),R)}</div>`).join('')}</div><div class="mB">${it.B.map((x,i)=>`<div><b>${'ABCD'[i]}</b> ${x}</div>`).join('')}</div></div>`;
+  ans=it.a.map((L,i)=>`${i+1} – ${L}`).join(' · ')}
+ else{
+  b=`<p class="st">${it.q}</p>`+it.s.map((s,i)=>{const x=(v||[])[i];return `<div class="tfr"><span>${'abcd'[i]}) ${s[0]}</span><span class="tfb">${['Đ','S'].map(y=>`<button class="tfx${x==y?' sel':''}${R&&y==s[1]?' ok':''}${R&&x==y&&y!=s[1]?' no':''}" ${R?'disabled':''} onclick="setA('${k}',${i},'${y}')">${y}</button>`).join('')}</span></div>`}).join('');
+  ans=it.s.map((s,i)=>`${'abcd'[i]} – ${s[1]}`).join(' · ')}
+ if(R&&it.t!='mcq')fb=`<div class="fb ${o==t?'ok':'no'}">${o==t?'🎉 Đúng hết rồi! Giỏi quá!':`💡 Em đúng ${o}/${t} ý. Đáp án: <b>${ans}</b>`}</div>`;
+ const bt=!R&&m=='p'&&it.t!='mcq'?`<button class="pri" style="margin-top:12px" onclick="chk('${k}')">✔ Kiểm tra</button>`:'';
+ return `<article class="card"><div class="qh"><span class="lv l${{mcq:1,fill:2,match:2,tf:3}[it.t]}">${TY}</span><span class="mut">Đề ${it.d} · Câu ${it.n}</span></div>${b}${bt}${fb}</article>`}
+
+function pickM(k,v){if(S.v=='prac'&&S.rev[k])return;const A=AM();(A[k]=A[k]||{}).v=v;if(S.v=='prac')rev(k);render()}
+function setA(k,i,v){if(S.v=='prac'&&S.rev[k])return;const A=AM(),a=A[k]=A[k]||{};a.v=a.v||[];a.v[i]=v;render()}
+function rev(k){S.rev[k]=1;ST.q[k]=+fr(IT(k),S.ans[k]).toFixed(2);save()}
+function chk(k){rev(k);render()}
+
+function prac(){const F=[1,2,3,4,5,6,7].map(d=>[d,'Đề '+d]).concat([['w','Câu chưa đúng']]);
+ let h=`<div class="chips">${F.map(([k,l])=>`<button class="${S.f==k?'on':''}" onclick="setF(${typeof k=='number'?k:"'w'"})">${l}</button>`).join('')}</div>`;
+ if(!S.L.length)return h+`<div class="card ctr"><h3>🎉 Chưa có câu nào ở mục này</h3><p>Em hãy luyện tập hoặc thi thử, những câu làm sai sẽ được lưu lại để em ôn.</p></div>`;
+ const it=IT(S.L[S.i]);
+ h+=`<div class="grid">${S.L.map((k,i)=>{const f=S.rev[k]?fr(IT(k),S.ans[k]):-1;return `<button class="${i==S.i?'cur ':''}${f==1?'ok':f>0?'pt':f==0?'no':''}" onclick="S.i=${i};render()">${S.f=='w'?i+1:IT(k).n}</button>`}).join('')}</div>`;
+ return h+card(it,'p')+`<div class="nav"><button class="ghost" ${S.i?'':'disabled'} onclick="S.i--;render()">← Câu trước</button><span class="mut">${S.i+1}/${S.L.length}</span><button class="pri" ${S.i<S.L.length-1?'':'disabled'} onclick="S.i++;render()">Câu sau →</button></div>`}
+
+function exam(){const e=S.ex;
+ if(!e){const X=[1,2,3,4,5,6,7].map(d=>[d,'Đề '+d]).concat([['mix','🎲 Trộn ngẫu nhiên']]),b=ST.best[S.xd||1];
+  return `<div class="card ctr"><h2>⏱️ Thi thử</h2><p>Mỗi bài gồm 13 câu (10 trắc nghiệm, 1 điền từ, 1 nối cột, 1 đúng/sai) trong <b>20 phút</b>. Làm xong bấm <b>Nộp bài</b> để xem điểm và các câu cần ôn lại.</p><div class="chips">${X.map(([k,l])=>`<button class="${(S.xd||1)==k?'on':''}" onclick="S.xd=${typeof k=='number'?k:"'mix'"};render()">${l}</button>`).join('')}</div><p class="mut">Điểm cao nhất: <b>${b?b+'/10':'chưa có'}</b></p><button class="pri big" onclick="begin()">Bắt đầu làm bài</button></div>`}
+ if(e.done)return result();
+ return `<div class="exbar"><span>⏱️ <b id="tm">${fmt(e.t)}</b></span><span class="mut">Đã làm ${e.L.filter(i=>answered(i,S.ea[i.k])).length}/${e.L.length}</span><button class="pri" onclick="submit()">Nộp bài</button></div><div class="grid">${e.L.map((it,i)=>`<button class="${i==e.i?'cur ':''}${answered(it,S.ea[it.k])?'dn':''}" onclick="S.ex.i=${i};render()">${i+1}</button>`).join('')}</div>`+card(e.L[e.i],'e')+`<div class="nav"><button class="ghost" ${e.i?'':'disabled'} onclick="S.ex.i--;render()">← Câu trước</button><span class="mut">${e.i+1}/${e.L.length}</span><button class="pri" ${e.i<e.L.length-1?'':'disabled'} onclick="S.ex.i++;render()">Câu sau →</button></div>`}
+function begin(){const x=S.xd||1,pk=a=>a[Math.random()*a.length|0],all=[].concat(D[1],D[2],D[3],D[4],D[5],D[6],D[7]);
+ const L=x=='mix'?all.filter(i=>i.t=='mcq').sort(()=>Math.random()-.5).slice(0,10).concat(['fill','match','tf'].map(t=>pk(all.filter(i=>i.t==t)))):D[x].slice();
+ S.xk=x;S.ea={};S.ex={L,i:0,t:1200,done:0};
+ T=setInterval(()=>{if(!S.ex||S.ex.done)return;S.ex.t--;const el=$('#tm');if(el)el.textContent=fmt(S.ex.t);if(S.ex.t<=0)submit(1)},1000);render();scrollTo(0,0)}
+function submit(auto){const e=S.ex,un=e.L.filter(i=>!answered(i,S.ea[i.k])).length;if(!auto&&un&&!confirm(`Em còn ${un} câu chưa làm. Vẫn nộp bài?`))return;
+ clearInterval(T);e.done=1;let tot=0;e.L.forEach(i=>{const f=fr(i,S.ea[i.k]);tot+=f;ST.q[i.k]=+f.toFixed(2)});
+ e.sc=+(tot/e.L.length*10).toFixed(1);ST.best[S.xk]=Math.max(ST.best[S.xk]||0,e.sc);save();render();scrollTo(0,0)}
+function result(){const e=S.ex,s=e.sc,m=s>=9?['🏆','Xuất sắc!']:s>=7?['🌟','Rất tốt!']:s>=5?['👍','Khá ổn, cố gắng thêm nhé!']:['💪','Đừng nản, ôn lại các câu sai rồi thử lại nhé!'],bad=e.L.filter(i=>fr(i,S.ea[i.k])<1);
+ const TY=[['mcq','Trắc nghiệm'],['fill','Điền từ'],['match','Nối cột'],['tf','Đúng – Sai']];
+ return `<div class="card ctr"><div class="big-e">${m[0]}</div><h2>${m[1]}</h2><div class="score"><b>${s}</b>/10</div><p>Đúng hoàn toàn ${e.L.length-bad.length}/${e.L.length} câu</p><div class="lvs">${TY.map(([t,l])=>{const a=e.L.filter(i=>i.t==t),b=a.reduce((z,i)=>z+fr(i,S.ea[i.k]),0);return `<div><small>${l}</small><div class="bar2"><i style="width:${b/a.length*100}%"></i></div><b>${+b.toFixed(1)}/${a.length}</b></div>`}).join('')}</div><div class="nav"><button class="pri" onclick="S.ex=null;render()">Làm lại</button><button class="ghost" onclick="S.f='w';go('prac')">Luyện các câu sai</button></div></div>`+(bad.length?`<h2>Các câu cần xem lại (${bad.length})</h2>`+bad.map(i=>card(i,'r')).join(''):'<h2 class="ctr">Em làm đúng tất cả! 🎉</h2>')}
+
+function essay(){const F=[0,1,2,3,4,5,6,7];
+ return `<div class="chips">${F.map(d=>`<button class="${(S.ef||0)==d?'on':''}" onclick="S.ef=${d};render()">${d?'Đề '+d:'Tất cả'}</button>`).join('')}</div>`+
+ E.filter(e=>!S.ef||e.d==S.ef).map(e=>`<article class="card"><div class="qh"><span class="lv l2">Tự luận · Đề ${e.d}</span><span class="mut">Câu ${e.n}</span></div><p class="st">${e.q}</p><textarea placeholder="Em viết câu trả lời của mình ở đây…"></textarea><button class="pri" onclick="this.nextElementSibling.classList.toggle('open')">👀 Xem đáp án mẫu</button><div class="sol"><h4>Đáp án mẫu</h4>${e.a.map(x=>`<p>${x}</p>`).join('')}</div></article>`).join('')}
+
+S.f=1;go('home');
+
+</script></body></html>
